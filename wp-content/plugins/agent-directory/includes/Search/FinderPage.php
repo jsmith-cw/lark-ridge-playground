@@ -16,8 +16,11 @@ defined( 'ABSPATH' ) || exit;
  * edit its prompt and settings with the page. On `agent_directory_setup_pages`
  * (fired by `wp agents setup-pages`), this:
  *
- * - creates the page at the finder URL with a short introduction and the
- *   finder block, if no page is there;
+ * - creates the page at the finder URL, if no page is there: a title tile
+ *   (the Lark Ridge theme's Deep tile, holding the page title and a short
+ *   introduction), then the finder block with the theme's Docked style,
+ *   which sets its search on the tile's bottom edge. The finder's own
+ *   prompt is left empty, because the introduction says what to search by;
  * - adds the finder block to the end of that page, if the page exists and
  *   doesn't have one yet;
  * - otherwise changes nothing. Existing content is never replaced or edited.
@@ -89,13 +92,24 @@ final class FinderPage {
 	}
 
 	/**
-	 * A new page's content: one editable introduction paragraph, then the finder.
+	 * A new page's content: the title tile, then the finder docked on it
+	 * with no prompt of its own (the introduction gives the instruction).
+	 *
+	 * The tile can't be moved or deleted, so the finder stays docked on it;
+	 * its words, its tile color and its background shapes stay editable.
+	 * The classes are the Lark Ridge theme's Deep tile and Fields shapes;
+	 * under another theme the tile is a plain group.
 	 */
 	public static function starting_content(): string {
-		return "<!-- wp:paragraph -->\n<p>"
-			. esc_html__( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' )
-			. "</p>\n<!-- /wp:paragraph -->\n\n"
-			. self::block_markup();
+		return '<!-- wp:group {"metadata":{"name":"Page header"},"align":"wide","className":"is-style-tile-deep has-shapes-fields","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"lock":{"move":true,"remove":true},"layout":{"type":"default"}} -->' . "\n"
+			. '<div class="wp-block-group alignwide is-style-tile-deep has-shapes-fields" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->' . "\n"
+			. '<div class="wp-block-group"><!-- wp:post-title {"level":1} /-->' . "\n\n"
+			. '<!-- wp:paragraph {"fontSize":"large"} -->' . "\n"
+			. '<p class="has-large-font-size">' . esc_html__( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' ) . '</p>' . "\n"
+			. '<!-- /wp:paragraph --></div>' . "\n"
+			. '<!-- /wp:group --></div>' . "\n"
+			. '<!-- /wp:group -->' . "\n\n"
+			. '<!-- wp:' . self::BLOCK . ' {"prompt":"","align":"wide","className":"is-style-docked"} /-->';
 	}
 
 	/**

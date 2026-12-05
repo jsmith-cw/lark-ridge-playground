@@ -544,6 +544,143 @@ body .wp-block-cover:is(.is-style-hero-split, .is-style-hero-plain, :not([class*
 	border-start-end-radius: 0;
 }
 
+/*
+ * Map lines: Section-line route (the dropdown in a Group's settings,
+ * assets/js/map-lines.js). A faint grid of square-mile section roads, as on
+ * a county map, behind the group, with one route in the Bright tile's color.
+ * The route starts behind the block above (so it seems to leave the Find an
+ * agent tile), turns at a dot just inside this group's top, runs left to a
+ * second dot and then down the page.
+ *
+ * Drawn with CSS gradients on ::before (::after is the editor's selection
+ * outline), so the grid stays square at every width. Grid and route are
+ * placed from the group's own width (cqi): the route's long run sits in the
+ * left page margin, or in the gap of a 40/60 Columns block such as Why a
+ * local agent's, so it never crosses words. The block above is lifted over
+ * the group (z-index), so its tile covers the start of the route.
+ */
+:has(+ [class*="has-map-"]) {
+	position: relative;
+	z-index: 1;
+}
+
+.wp-block-group[class*="has-map-"] {
+	position: relative;
+	isolation: isolate;
+	z-index: 0;
+	container-type: inline-size;
+}
+
+.has-map-section-route {
+	--lr-map-grid: 5.5rem;
+	--lr-map-rise: 12rem;
+	/*
+	 * The turn: halfway into the group's top padding (the section patterns
+	 * use spacing 70), so it sits in open space whether the block above
+	 * ends in its own padding (the Find an agent band) or in a background
+	 * that meets this group's edge (a Soft band).
+	 */
+	--lr-map-turn: calc(var(--lr-map-rise) + var(--wp--preset--spacing--70) / 2);
+	--lr-map-ink: color-mix(in srgb, var(--wp--preset--color--contrast) 13%, transparent);
+	--lr-map-route: var(--wp--custom--tile--bright--background);
+	/*
+	 * The content column, as the constrained layout draws it. 100cqi is the
+	 * group's content box (inside the page padding); ::before is placed from
+	 * the padding edge, so positions add the left padding back.
+	 */
+	--lr-map-width: min(100cqi, var(--wp--style--global--wide-size));
+	--lr-map-left: calc(var(--wp--style--root--padding-left) + (100cqi - var(--lr-map-width)) / 2);
+	--lr-map-right: calc(var(--lr-map-left) + var(--lr-map-width));
+	/* The long run: the middle of the left page margin. */
+	--lr-map-x: calc(var(--lr-map-left) - var(--wp--style--root--padding-left) / 2);
+	/* Where the route starts: the last grid line at least half a square in from the content's right edge. */
+	--lr-map-x1: calc(var(--lr-map-x) + round(down, var(--lr-map-right) - var(--lr-map-x) - var(--lr-map-grid) / 2, var(--lr-map-grid)));
+}
+
+/* Side by side, a 40/60 Columns block's gap takes the long run. */
+@media (min-width: 782px) {
+	.has-map-section-route:has(> .wp-block-columns > .wp-block-column:first-child[style*="flex-basis:40%"]) {
+		--lr-map-x: calc(var(--lr-map-left) + var(--lr-map-width) * 0.4 + var(--wp--preset--spacing--60) / 2);
+	}
+}
+
+.has-map-section-route::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: calc(-1 * var(--lr-map-rise));
+	right: 0;
+	bottom: 0;
+	left: 0;
+	pointer-events: none;
+	background-image:
+		radial-gradient(circle, var(--lr-map-route) 4.5px, transparent 5px),
+		radial-gradient(circle, var(--lr-map-route) 4.5px, transparent 5px),
+		linear-gradient(var(--lr-map-route), var(--lr-map-route)),
+		linear-gradient(var(--lr-map-route), var(--lr-map-route)),
+		linear-gradient(var(--lr-map-route), var(--lr-map-route)),
+		linear-gradient(to right, var(--lr-map-ink) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--lr-map-ink) 1px, transparent 1px);
+	background-size:
+		10px 10px,
+		10px 10px,
+		2px var(--lr-map-turn),
+		calc(var(--lr-map-x1) - var(--lr-map-x)) 2px,
+		2px 100%,
+		var(--lr-map-grid) var(--lr-map-grid),
+		var(--lr-map-grid) var(--lr-map-grid);
+	background-position:
+		calc(var(--lr-map-x1) - 5px) calc(var(--lr-map-turn) - 5px),
+		calc(var(--lr-map-x) - 5px) calc(var(--lr-map-turn) - 5px),
+		calc(var(--lr-map-x1) - 1px) 0,
+		var(--lr-map-x) calc(var(--lr-map-turn) - 1px),
+		calc(var(--lr-map-x) - 1px) var(--lr-map-turn),
+		var(--lr-map-x) 0,
+		0 var(--lr-map-turn);
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+	/* Fades in behind the block above and out toward the next section. */
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--lr-map-rise) - 3rem), #000 60%, transparent 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--lr-map-rise) - 3rem), #000 60%, transparent 100%);
+}
+
+/*
+ * Docked: a style on the Agent finder block (agent-directory plugin,
+ * registered in functions.php). Right after a filled tile, such as the
+ * Find an agent page's title tile, the finder's search panel turns into a
+ * card on the page color that sits on the tile's bottom edge, so the title,
+ * its intro and the search read as one unit. The results stay below, on the
+ * page. After anything else, the finder keeps its usual pale panel.
+ *
+ * The overlap is spacing 70 (2.5rem on phones, 4.5rem on wide screens). The
+ * tile gets the same space back under its last block, so the card never
+ * covers its words. From 40rem (where the search becomes one row) the card
+ * is set in by the tile's side padding, so its edges line up with the
+ * tile's words; on phones it is set in by 1rem only, so the stacked form
+ * keeps its width. Either way it is well clear of the tile's corners, so it
+ * keeps the large radius rather than a nested one. The Lift shadow sets it
+ * off both the tile and the page.
+ */
+[class*="is-style-tile-"] + .agent-finder.is-style-docked {
+	position: relative;
+	margin-block-start: calc(-1 * var(--wp--preset--spacing--70));
+}
+
+[class*="is-style-tile-"]:has(+ .agent-finder.is-style-docked) > :last-child {
+	margin-block-end: var(--wp--preset--spacing--70);
+}
+
+[class*="is-style-tile-"] + .agent-finder.is-style-docked .agent-finder__search {
+	margin-inline: var(--wp--preset--spacing--30);
+	background-color: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--lift);
+}
+
+@media (min-width: 40rem) {
+	[class*="is-style-tile-"] + .agent-finder.is-style-docked .agent-finder__search {
+		margin-inline: var(--wp--preset--spacing--50);
+	}
+}
+
 /* Quotes: no side stripe. */
 .wp-block-quote {
 	border: 0;

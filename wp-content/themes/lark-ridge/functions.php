@@ -81,6 +81,22 @@ function enqueue_background_shapes_control(): void {
 add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_background_shapes_control' );
 
 /**
+ * Every block editor: the "Map lines" dropdown for Group blocks, below
+ * Background shapes (see the script for how it stores the choice).
+ */
+function enqueue_map_lines_control(): void {
+	wp_enqueue_script(
+		'lark-ridge-map-lines',
+		get_theme_file_uri( 'assets/js/map-lines.js' ),
+		array( 'wp-hooks', 'wp-compose', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n' ),
+		VERSION,
+		true
+	);
+	wp_set_script_translations( 'lark-ridge-map-lines', 'lark-ridge' );
+}
+add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_map_lines_control' );
+
+/**
  * Plain-language descriptions for the page templates, shown where a marketer
  * picks or browses templates. Custom templates have no description field in
  * theme.json, so they are added here.
@@ -92,7 +108,7 @@ function describe_templates( $templates ) {
 	$descriptions = array(
 		'page'               => __( 'The standard page: the page title at the top, then your content. Use it for plain pages such as About or Contact.', 'lark-ridge' ),
 		'page-landing'       => __( 'No page title at the top, because the hero holds it. Use it for pages built from a starter layout. New pages switch to it on their own when you pick a starter.', 'lark-ridge' ),
-		'page-find-an-agent' => __( 'The agent finder page: the page title, a short intro you write, then the agent finder.', 'lark-ridge' ),
+		'page-find-an-agent' => __( 'The agent finder page: no page title at the top, because the page content starts with its own title tile, with the agent finder docked on its bottom edge.', 'lark-ridge' ),
 	);
 
 	$list = is_array( $templates ) ? $templates : array( $templates );
@@ -173,6 +189,18 @@ function register_block_styles(): void {
 			'name'        => 'soft-panel',
 			'label'       => __( 'Soft panel', 'lark-ridge' ),
 			'description' => __( 'A rounded pale panel behind the top of this section. Right under a Split or Plain hero, the hero joins the panel, so the two read as one shape. Use it for the first section under the hero.', 'lark-ridge' ),
+		)
+	);
+
+	// The Agent finder (agent-directory plugin) right after a filled tile,
+	// such as the Find an agent page's title tile. Looks live in
+	// assets/css/theme.css.
+	register_block_style(
+		'agent-directory/finder',
+		array(
+			'name'        => 'docked',
+			'label'       => __( 'Docked', 'lark-ridge' ),
+			'description' => __( 'The search sits on the bottom edge of the filled tile above it, as a white card, so the two read as one. Use it when the finder comes right after a Deep, Warm or Bright tile, such as the page\'s title tile.', 'lark-ridge' ),
 		)
 	);
 
