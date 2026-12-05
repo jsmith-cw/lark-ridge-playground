@@ -4,6 +4,17 @@
  * style variations restyle these rules too.
  */
 
+/*
+ * Keep the scrollbar's space reserved, so a page that grows taller (finder
+ * results coming in, an FAQ opening) doesn't shift sideways when a
+ * scrollbar appears. Only browsers with space-taking scrollbars are
+ * affected; on a short page they show an empty strip at the right edge.
+ * Jeffrey chose site-wide over the finder page only (Dec 5).
+ */
+html {
+	scrollbar-gutter: stable;
+}
+
 /* Focus: one visible ring everywhere, keyboard only. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
 	outline: 3px solid currentColor;
