@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/quote-button",
+  "version": "0.1.0",
+  "title": "Get a quote button",
+  "category": "agent-directory",
+  "icon": "button",
+  "description": "A button to the Get a quote page. On an agent's profile it carries that agent's ID, and any campaign tags in the page address, so the request is credited to the agent and the campaign.",
+  "keywords": [
+    "quote",
+    "lead",
+    "call to action",
+    "cta",
+    "button"
+  ],
+  "textdomain": "agent-directory",
+  "attributes": {
+    "text": {
+      "type": "string",
+      "default": "Get a quote"
+    },
+    "line": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "example": {
+    "attributes": {
+      "text": "Get a quote"
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "styles": [
+    {
+      "name": "fill",
+      "label": "Fill",
+      "isDefault": true
+    },
+    {
+      "name": "outline",
+      "label": "Outline"
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "style": [
+    "wp-block-button",
+    "file:./style-index.css"
+  ],
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

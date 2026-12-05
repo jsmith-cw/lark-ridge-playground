@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "agent-directory/promotion",
+	"version": "0.1.0",
+	"title": "Promotion callout",
+	"category": "agent-directory",
+	"icon": "megaphone",
+	"description": "Spotlight a promotion, an event or a job opening. Pick a starting design, write it in your own words, and set an end date so it hides itself when it's over.",
+	"keywords": [
+		"promotion",
+		"event",
+		"hiring",
+		"careers",
+		"offer",
+		"callout"
+	],
+	"textdomain": "agent-directory",
+	"attributes": {
+		"kind": {
+			"type": "string",
+			"enum": [ "promotion", "hiring", "event" ],
+			"default": "promotion"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"endDate": {
+			"type": "string",
+			"default": ""
+		},
+		"showEndDate": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"styles": [
+		{ "name": "highlight", "label": "Highlight", "isDefault": true },
+		{ "name": "bold", "label": "Bold" },
+		{ "name": "quiet", "label": "Quiet" }
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

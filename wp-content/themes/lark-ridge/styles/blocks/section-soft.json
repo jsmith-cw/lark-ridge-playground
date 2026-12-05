@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "section-soft",
+	"title": "Soft band",
+	"description": "A light background that sets this section apart from the ones around it.",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base-2",
+			"text": "var:preset|color|contrast"
+		}
+	}
+}

@@ -1,0 +1,26 @@
+/*
+ * Editor canvas only: badge the synced section so editors can see which
+ * content comes from the agent system. The label text is added inline from
+ * PHP so it can be translated.
+ */
+.agent-directory-synced {
+	position: relative;
+	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 0.75rem;
+}
+
+.agent-directory-synced::before {
+	position: absolute;
+	top: -1.75rem;
+	left: -0.75rem;
+	padding: 0.125rem 0.5rem;
+	border-radius: 2px;
+	background: var(--wp-admin-theme-color, #3858e9);
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	pointer-events: none;
+}

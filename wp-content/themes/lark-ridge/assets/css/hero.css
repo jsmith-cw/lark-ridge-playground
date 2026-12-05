@@ -1,0 +1,183 @@
+/*
+ * Hero styles for the Cover block: Split, Field band, Plain, Photo.
+ *
+ * Each style rearranges the same blocks (heading, text, buttons, and the
+ * Cover's own image), so switching styles never loses content. Colors come
+ * from theme.json presets and the custom "band" tokens, so every site style
+ * variation restyles the heroes too.
+ *
+ * Selectors start with "body" so they outrank core's .is-light / .is-dark
+ * text colors, which the Cover block sets from the image's average color.
+ *
+ * Split is the registered default style, so a Cover with no style class
+ * (a fresh one from the inserter) is drawn as Split too, matching what the
+ * Styles panel shows as active.
+ */
+
+/* Shared: a calm text column, links that inherit, tokens for spacing. */
+body .wp-block-cover:is([class*="is-style-hero-"], :not([class*="is-style-"])) {
+	min-height: 0;
+	padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--40);
+}
+
+body .wp-block-cover:is([class*="is-style-hero-"], :not([class*="is-style-"])) .wp-block-cover__inner-container {
+	width: 100%;
+	max-width: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+	color: inherit;
+}
+
+body .wp-block-cover:is([class*="is-style-hero-"], :not([class*="is-style-"])) .wp-block-cover__inner-container > * {
+	max-width: 38rem;
+}
+
+body .wp-block-cover:is([class*="is-style-hero-"], :not([class*="is-style-"])) .wp-block-cover__inner-container > h1,
+body .wp-block-cover:is([class*="is-style-hero-"], :not([class*="is-style-"])) .wp-block-cover__inner-container > h2 {
+	max-width: 15ch;
+}
+
+/* Split: text beside the image; image drops below the text on phones. */
+body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--50);
+	align-items: center;
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--70);
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) .wp-block-cover__background {
+	display: none;
+}
+
+body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) .wp-block-cover__image-background {
+	position: static;
+	grid-row: 2;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--large);
+}
+
+body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) .wp-block-cover__inner-container {
+	grid-row: 1;
+	max-width: none;
+}
+
+body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) a:where(:not(.wp-element-button)) {
+	color: var(--wp--preset--color--accent);
+}
+
+@media (min-width: 782px) {
+	body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) {
+		grid-template-columns: minmax(0, 36rem) minmax(0, 34rem);
+		justify-content: center;
+		column-gap: var(--wp--preset--spacing--60);
+	}
+
+	body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) .wp-block-cover__image-background {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) .wp-block-cover__inner-container {
+		grid-column: 1;
+		grid-row: 1;
+	}
+}
+
+/* Plain: words only, on the page color. */
+body .wp-block-cover.is-style-hero-plain {
+	display: block;
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+body .wp-block-cover.is-style-hero-plain .wp-block-cover__image-background,
+body .wp-block-cover.is-style-hero-plain .wp-block-cover__background {
+	display: none;
+}
+
+body .wp-block-cover.is-style-hero-plain a:where(:not(.wp-element-button)) {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Field band: a full band of color with field rows running to the horizon. */
+body .wp-block-cover.is-style-hero-field-band {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	padding-bottom: calc(var(--wp--preset--spacing--70) + 7rem);
+	background-color: var(--wp--custom--band--background);
+	color: var(--wp--custom--band--text);
+}
+
+body .wp-block-cover.is-style-hero-field-band .wp-block-cover__image-background,
+body .wp-block-cover.is-style-hero-field-band .wp-block-cover__background {
+	display: none;
+}
+
+body .wp-block-cover.is-style-hero-field-band::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 7rem;
+	min-height: 0;
+	font-size: inherit;
+	background-color: var(--wp--custom--band--action);
+	opacity: 0.4;
+	pointer-events: none;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 1H1200'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M600 0L-660 112M600 0L-480 112M600 0L-300 112M600 0L-120 112M600 0L60 112M600 0L240 112M600 0L420 112M600 0L600 112M600 0L780 112M600 0L960 112M600 0L1140 112M600 0L1320 112M600 0L1500 112M600 0L1680 112M600 0L1860 112'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 1H1200'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M600 0L-660 112M600 0L-480 112M600 0L-300 112M600 0L-120 112M600 0L60 112M600 0L240 112M600 0L420 112M600 0L600 112M600 0L780 112M600 0L960 112M600 0L1140 112M600 0L1320 112M600 0L1500 112M600 0L1680 112M600 0L1860 112'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
+/*
+ * Photo: the image fills the hero, with a scrim behind the words.
+ * The scrim stays at 88% or more of the band color wherever body text sits
+ * (the words are pinned to the bottom), so white text holds 4.5:1 even over
+ * a white photo. The top stop (60%) still gives large heading text 3:1.
+ */
+body .wp-block-cover.is-style-hero-photo {
+	display: flex;
+	align-items: flex-end;
+	min-height: min(78vh, 40rem);
+	color: var(--wp--custom--band--text);
+}
+
+body .wp-block-cover.is-style-hero-photo .wp-block-cover__background {
+	display: block;
+	opacity: 1 !important;
+	background: linear-gradient(
+		to top,
+		color-mix(in srgb, var(--wp--custom--band--background) 94%, transparent) 0%,
+		color-mix(in srgb, var(--wp--custom--band--background) 88%, transparent) 60%,
+		color-mix(in srgb, var(--wp--custom--band--background) 60%, transparent) 100%
+	) !important;
+}
+
+/* Words on a band or scrim: links inherit, the main button uses the band action color. */
+body .wp-block-cover:is(.is-style-hero-field-band, .is-style-hero-photo) a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+
+body .wp-block-cover:is(.is-style-hero-field-band, .is-style-hero-photo) .wp-block-button:not(.is-style-outline) .wp-element-button {
+	background-color: var(--wp--custom--band--action);
+	color: var(--wp--custom--band--action-text);
+}
+
+body .wp-block-cover:is(.is-style-hero-field-band, .is-style-hero-photo) .wp-block-button:not(.is-style-outline) .wp-element-button:hover {
+	background-color: var(--wp--custom--band--text);
+	color: var(--wp--custom--band--background);
+}
+
+body .wp-block-cover:is(.is-style-hero-field-band, .is-style-hero-photo) .wp-block-button.is-style-outline .wp-element-button {
+	color: var(--wp--custom--band--text);
+}
+
+body .wp-block-cover:is(.is-style-hero-field-band, .is-style-hero-photo) .wp-element-button:focus-visible {
+	outline-color: var(--wp--custom--band--text);
+}

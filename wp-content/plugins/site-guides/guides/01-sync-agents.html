@@ -1,0 +1,79 @@
+<!--
+Title: Sync agents from the agent system
+Summary: What a sync changes, what it never touches, and how to start over before a rehearsal.
+-->
+<!-- wp:paragraph -->
+<p>Lark Ridge’s agent system is the company’s official list of agents: who they are, how to reach them, where their offices are and what they sell. Nobody retypes any of that into the website. A sync copies it in and keeps every agent page matching it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Steps</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Go to <a href="/wp-admin/edit.php?post_type=agent&amp;page=agent-directory-sync">Agents &gt; Sync</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Look through the table under <strong>What the agent system is sending</strong>. It shows every agent the sync would receive right now, their towns and lines of business, and what a sync would do with each one. Search, sort and filter it like a spreadsheet.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Press <strong>Sync agents</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open any agent from <a href="/wp-admin/edit.php?post_type=agent">Agents &gt; All Agents</a> to see the result.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What you’ll see</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A message saying how many agents were added, updated or already up to date. On this site they’re probably all up to date, because the agents were synced when the site was set up.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The <strong>Last sync</strong> box, which records when the sync ran and what it changed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>New agents arrive as drafts, so nobody’s page goes live until someone on your team publishes it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a sync changes, and what it never touches</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>It updates only the details marked <strong>From agent system</strong> on each profile: name, phone, email, offices, hours and lines of business.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>It never changes anything your team wrote or added: introductions, promotions, ratings, team members, maps and photos stay exactly as you left them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>When an agent leaves, their page keeps its address and tells visitors they’ve left, with a link to the agents nearest their old office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>When an agent’s name changes, their page gets a new address and the old address still works.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>An agent who disappears from the agent system isn’t deleted. The sync counts them under <strong>In WordPress, not in the agent system</strong>, so a person decides what happens to the page.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="reset">Start over for a rehearsal</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Below the Sync agents button, <strong>Reset agents</strong> permanently deletes every agent profile and the sync history, including anything your team added to them. Nothing in the agent system changes. Use it to show a sync from the very beginning: reset, then sync, and the agents come back as drafts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This button exists for demos. A real site would decide who, if anyone, should have it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why it matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Agent details live in one place. When an agent moves offices, the change made in the agent system reaches the website on the next sync, without anyone editing pages and without undoing the marketing team’s work. A phone number is never right on one page and out of date on another.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The Sync page explains each part as you use it. Developers can run the same sync from the command line with <code>wp agents sync</code>.</p>
+<!-- /wp:paragraph -->

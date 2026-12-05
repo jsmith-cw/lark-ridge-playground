@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/finder",
+  "version": "0.1.0",
+  "title": "Agent finder",
+  "category": "widgets",
+  "icon": "search",
+  "description": "A search box that finds Lark Ridge agents by name, town or ZIP code. It lists every possible match and says why each one matched, so visitors pick the right agent. Every search has its own link you can share.",
+  "keywords": [
+    "agent",
+    "find",
+    "search",
+    "locator",
+    "zip",
+    "directory"
+  ],
+  "textdomain": "agent-directory",
+  "attributes": {
+    "prompt": {
+      "type": "string",
+      "default": "Search by an agent’s name, a town or a ZIP code."
+    },
+    "label": {
+      "type": "string",
+      "default": "Agent name, town or ZIP code"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Search"
+    },
+    "defaultRadius": {
+      "type": "number",
+      "enum": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "default": 25
+    },
+    "showRadius": {
+      "type": "boolean",
+      "default": true
+    },
+    "searchAsYouType": {
+      "type": "boolean",
+      "default": true
+    },
+    "noResultsHelp": {
+      "type": "string",
+      "default": "Try just the last name, the first few letters of a name, or a nearby town or ZIP code."
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true,
+    "spacing": {
+      "margin": true
+    }
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

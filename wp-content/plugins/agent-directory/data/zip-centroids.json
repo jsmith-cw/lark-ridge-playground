@@ -1,0 +1,686 @@
+{
+	"meta": {
+		"source": "Approximate town centers for North Dakota ZIP codes used by the demo",
+		"count": 113
+	},
+	"zips": {
+		"58012": {
+			"city": "Casselton",
+			"state": "ND",
+			"lat": 46.901,
+			"lng": -97.211
+		},
+		"58027": {
+			"city": "Enderlin",
+			"state": "ND",
+			"lat": 46.623,
+			"lng": -97.601
+		},
+		"58032": {
+			"city": "Forman",
+			"state": "ND",
+			"lat": 46.108,
+			"lng": -97.637
+		},
+		"58040": {
+			"city": "Gwinner",
+			"state": "ND",
+			"lat": 46.226,
+			"lng": -97.662
+		},
+		"58041": {
+			"city": "Hankinson",
+			"state": "ND",
+			"lat": 46.071,
+			"lng": -96.9
+		},
+		"58042": {
+			"city": "Harwood",
+			"state": "ND",
+			"lat": 46.977,
+			"lng": -96.88
+		},
+		"58045": {
+			"city": "Hillsboro",
+			"state": "ND",
+			"lat": 47.404,
+			"lng": -97.062
+		},
+		"58047": {
+			"city": "Horace",
+			"state": "ND",
+			"lat": 46.759,
+			"lng": -96.904
+		},
+		"58051": {
+			"city": "Kindred",
+			"state": "ND",
+			"lat": 46.649,
+			"lng": -97.017
+		},
+		"58053": {
+			"city": "Lidgerwood",
+			"state": "ND",
+			"lat": 46.076,
+			"lng": -97.15
+		},
+		"58054": {
+			"city": "Lisbon",
+			"state": "ND",
+			"lat": 46.442,
+			"lng": -97.681
+		},
+		"58059": {
+			"city": "Mapleton",
+			"state": "ND",
+			"lat": 46.891,
+			"lng": -97.052
+		},
+		"58060": {
+			"city": "Milnor",
+			"state": "ND",
+			"lat": 46.259,
+			"lng": -97.457
+		},
+		"58071": {
+			"city": "Tower City",
+			"state": "ND",
+			"lat": 46.925,
+			"lng": -97.674
+		},
+		"58072": {
+			"city": "Valley City",
+			"state": "ND",
+			"lat": 46.923,
+			"lng": -98.003
+		},
+		"58075": {
+			"city": "Wahpeton",
+			"state": "ND",
+			"lat": 46.265,
+			"lng": -96.606
+		},
+		"58078": {
+			"city": "West Fargo",
+			"state": "ND",
+			"lat": 46.875,
+			"lng": -96.9
+		},
+		"58102": {
+			"city": "Fargo",
+			"state": "ND",
+			"lat": 46.923,
+			"lng": -96.8
+		},
+		"58103": {
+			"city": "Fargo",
+			"state": "ND",
+			"lat": 46.856,
+			"lng": -96.823
+		},
+		"58104": {
+			"city": "Fargo",
+			"state": "ND",
+			"lat": 46.815,
+			"lng": -96.842
+		},
+		"58105": {
+			"city": "Fargo",
+			"state": "ND",
+			"lat": 46.896,
+			"lng": -96.804
+		},
+		"58201": {
+			"city": "Grand Forks",
+			"state": "ND",
+			"lat": 47.899,
+			"lng": -97.059
+		},
+		"58202": {
+			"city": "Grand Forks",
+			"state": "ND",
+			"lat": 47.922,
+			"lng": -97.075
+		},
+		"58203": {
+			"city": "Grand Forks",
+			"state": "ND",
+			"lat": 47.966,
+			"lng": -97.068
+		},
+		"58220": {
+			"city": "Cavalier",
+			"state": "ND",
+			"lat": 48.794,
+			"lng": -97.622
+		},
+		"58225": {
+			"city": "Drayton",
+			"state": "ND",
+			"lat": 48.571,
+			"lng": -97.178
+		},
+		"58237": {
+			"city": "Grafton",
+			"state": "ND",
+			"lat": 48.412,
+			"lng": -97.411
+		},
+		"58240": {
+			"city": "Hatton",
+			"state": "ND",
+			"lat": 47.638,
+			"lng": -97.456
+		},
+		"58249": {
+			"city": "Langdon",
+			"state": "ND",
+			"lat": 48.76,
+			"lng": -98.368
+		},
+		"58251": {
+			"city": "Larimore",
+			"state": "ND",
+			"lat": 47.907,
+			"lng": -97.627
+		},
+		"58257": {
+			"city": "Mayville",
+			"state": "ND",
+			"lat": 47.498,
+			"lng": -97.324
+		},
+		"58267": {
+			"city": "Northwood",
+			"state": "ND",
+			"lat": 47.733,
+			"lng": -97.571
+		},
+		"58270": {
+			"city": "Park River",
+			"state": "ND",
+			"lat": 48.398,
+			"lng": -97.744
+		},
+		"58271": {
+			"city": "Pembina",
+			"state": "ND",
+			"lat": 48.966,
+			"lng": -97.244
+		},
+		"58274": {
+			"city": "Portland",
+			"state": "ND",
+			"lat": 47.498,
+			"lng": -97.369
+		},
+		"58278": {
+			"city": "Thompson",
+			"state": "ND",
+			"lat": 47.774,
+			"lng": -97.108
+		},
+		"58282": {
+			"city": "Walhalla",
+			"state": "ND",
+			"lat": 48.923,
+			"lng": -97.918
+		},
+		"58301": {
+			"city": "Devils Lake",
+			"state": "ND",
+			"lat": 48.113,
+			"lng": -98.865
+		},
+		"58318": {
+			"city": "Bottineau",
+			"state": "ND",
+			"lat": 48.827,
+			"lng": -100.446
+		},
+		"58324": {
+			"city": "Cando",
+			"state": "ND",
+			"lat": 48.487,
+			"lng": -99.21
+		},
+		"58329": {
+			"city": "Dunseith",
+			"state": "ND",
+			"lat": 48.813,
+			"lng": -100.061
+		},
+		"58341": {
+			"city": "Harvey",
+			"state": "ND",
+			"lat": 47.77,
+			"lng": -99.935
+		},
+		"58344": {
+			"city": "Lakota",
+			"state": "ND",
+			"lat": 48.043,
+			"lng": -98.336
+		},
+		"58346": {
+			"city": "Leeds",
+			"state": "ND",
+			"lat": 48.289,
+			"lng": -99.437
+		},
+		"58351": {
+			"city": "Minnewaukan",
+			"state": "ND",
+			"lat": 48.071,
+			"lng": -99.252
+		},
+		"58356": {
+			"city": "New Rockford",
+			"state": "ND",
+			"lat": 47.68,
+			"lng": -99.138
+		},
+		"58367": {
+			"city": "Rolla",
+			"state": "ND",
+			"lat": 48.858,
+			"lng": -99.618
+		},
+		"58368": {
+			"city": "Rugby",
+			"state": "ND",
+			"lat": 48.369,
+			"lng": -99.996
+		},
+		"58401": {
+			"city": "Jamestown",
+			"state": "ND",
+			"lat": 46.91,
+			"lng": -98.708
+		},
+		"58413": {
+			"city": "Ashley",
+			"state": "ND",
+			"lat": 46.034,
+			"lng": -99.372
+		},
+		"58421": {
+			"city": "Carrington",
+			"state": "ND",
+			"lat": 47.45,
+			"lng": -99.126
+		},
+		"58425": {
+			"city": "Cooperstown",
+			"state": "ND",
+			"lat": 47.444,
+			"lng": -98.124
+		},
+		"58433": {
+			"city": "Edgeley",
+			"state": "ND",
+			"lat": 46.359,
+			"lng": -98.713
+		},
+		"58436": {
+			"city": "Ellendale",
+			"state": "ND",
+			"lat": 46.003,
+			"lng": -98.527
+		},
+		"58438": {
+			"city": "Fessenden",
+			"state": "ND",
+			"lat": 47.649,
+			"lng": -99.629
+		},
+		"58442": {
+			"city": "Gackle",
+			"state": "ND",
+			"lat": 46.627,
+			"lng": -99.141
+		},
+		"58458": {
+			"city": "LaMoure",
+			"state": "ND",
+			"lat": 46.357,
+			"lng": -98.294
+		},
+		"58463": {
+			"city": "McClusky",
+			"state": "ND",
+			"lat": 47.486,
+			"lng": -100.443
+		},
+		"58474": {
+			"city": "Oakes",
+			"state": "ND",
+			"lat": 46.139,
+			"lng": -98.09
+		},
+		"58482": {
+			"city": "Steele",
+			"state": "ND",
+			"lat": 46.855,
+			"lng": -99.916
+		},
+		"58495": {
+			"city": "Wishek",
+			"state": "ND",
+			"lat": 46.258,
+			"lng": -99.557
+		},
+		"58501": {
+			"city": "Bismarck",
+			"state": "ND",
+			"lat": 46.81,
+			"lng": -100.774
+		},
+		"58503": {
+			"city": "Bismarck",
+			"state": "ND",
+			"lat": 46.872,
+			"lng": -100.758
+		},
+		"58504": {
+			"city": "Bismarck",
+			"state": "ND",
+			"lat": 46.762,
+			"lng": -100.744
+		},
+		"58523": {
+			"city": "Beulah",
+			"state": "ND",
+			"lat": 47.263,
+			"lng": -101.778
+		},
+		"58530": {
+			"city": "Center",
+			"state": "ND",
+			"lat": 47.116,
+			"lng": -101.3
+		},
+		"58533": {
+			"city": "Elgin",
+			"state": "ND",
+			"lat": 46.403,
+			"lng": -101.846
+		},
+		"58535": {
+			"city": "Flasher",
+			"state": "ND",
+			"lat": 46.454,
+			"lng": -101.231
+		},
+		"58540": {
+			"city": "Garrison",
+			"state": "ND",
+			"lat": 47.653,
+			"lng": -101.415
+		},
+		"58544": {
+			"city": "Hazelton",
+			"state": "ND",
+			"lat": 46.486,
+			"lng": -100.278
+		},
+		"58545": {
+			"city": "Hazen",
+			"state": "ND",
+			"lat": 47.294,
+			"lng": -101.622
+		},
+		"58552": {
+			"city": "Linton",
+			"state": "ND",
+			"lat": 46.267,
+			"lng": -100.233
+		},
+		"58554": {
+			"city": "Mandan",
+			"state": "ND",
+			"lat": 46.827,
+			"lng": -100.889
+		},
+		"58561": {
+			"city": "Napoleon",
+			"state": "ND",
+			"lat": 46.508,
+			"lng": -99.771
+		},
+		"58563": {
+			"city": "New Salem",
+			"state": "ND",
+			"lat": 46.845,
+			"lng": -101.411
+		},
+		"58573": {
+			"city": "Strasburg",
+			"state": "ND",
+			"lat": 46.136,
+			"lng": -100.164
+		},
+		"58575": {
+			"city": "Turtle Lake",
+			"state": "ND",
+			"lat": 47.521,
+			"lng": -100.893
+		},
+		"58576": {
+			"city": "Underwood",
+			"state": "ND",
+			"lat": 47.454,
+			"lng": -101.139
+		},
+		"58577": {
+			"city": "Washburn",
+			"state": "ND",
+			"lat": 47.29,
+			"lng": -101.029
+		},
+		"58579": {
+			"city": "Wilton",
+			"state": "ND",
+			"lat": 47.159,
+			"lng": -100.787
+		},
+		"58601": {
+			"city": "Dickinson",
+			"state": "ND",
+			"lat": 46.879,
+			"lng": -102.79
+		},
+		"58621": {
+			"city": "Beach",
+			"state": "ND",
+			"lat": 46.918,
+			"lng": -104.004
+		},
+		"58622": {
+			"city": "Belfield",
+			"state": "ND",
+			"lat": 46.885,
+			"lng": -103.199
+		},
+		"58623": {
+			"city": "Bowman",
+			"state": "ND",
+			"lat": 46.183,
+			"lng": -103.395
+		},
+		"58631": {
+			"city": "Glen Ullin",
+			"state": "ND",
+			"lat": 46.815,
+			"lng": -101.829
+		},
+		"58636": {
+			"city": "Halliday",
+			"state": "ND",
+			"lat": 47.352,
+			"lng": -102.337
+		},
+		"58638": {
+			"city": "Hebron",
+			"state": "ND",
+			"lat": 46.901,
+			"lng": -102.047
+		},
+		"58639": {
+			"city": "Hettinger",
+			"state": "ND",
+			"lat": 46.001,
+			"lng": -102.637
+		},
+		"58640": {
+			"city": "Killdeer",
+			"state": "ND",
+			"lat": 47.372,
+			"lng": -102.754
+		},
+		"58645": {
+			"city": "Medora",
+			"state": "ND",
+			"lat": 46.914,
+			"lng": -103.524
+		},
+		"58646": {
+			"city": "Mott",
+			"state": "ND",
+			"lat": 46.372,
+			"lng": -102.327
+		},
+		"58647": {
+			"city": "New England",
+			"state": "ND",
+			"lat": 46.54,
+			"lng": -102.866
+		},
+		"58652": {
+			"city": "Richardton",
+			"state": "ND",
+			"lat": 46.883,
+			"lng": -102.317
+		},
+		"58701": {
+			"city": "Minot",
+			"state": "ND",
+			"lat": 48.211,
+			"lng": -101.3
+		},
+		"58703": {
+			"city": "Minot",
+			"state": "ND",
+			"lat": 48.271,
+			"lng": -101.321
+		},
+		"58718": {
+			"city": "Berthold",
+			"state": "ND",
+			"lat": 48.314,
+			"lng": -101.736
+		},
+		"58721": {
+			"city": "Bowbells",
+			"state": "ND",
+			"lat": 48.803,
+			"lng": -102.246
+		},
+		"58722": {
+			"city": "Burlington",
+			"state": "ND",
+			"lat": 48.275,
+			"lng": -101.429
+		},
+		"58730": {
+			"city": "Crosby",
+			"state": "ND",
+			"lat": 48.914,
+			"lng": -103.295
+		},
+		"58746": {
+			"city": "Kenmare",
+			"state": "ND",
+			"lat": 48.675,
+			"lng": -102.082
+		},
+		"58763": {
+			"city": "New Town",
+			"state": "ND",
+			"lat": 47.981,
+			"lng": -102.49
+		},
+		"58770": {
+			"city": "Parshall",
+			"state": "ND",
+			"lat": 47.954,
+			"lng": -102.134
+		},
+		"58784": {
+			"city": "Stanley",
+			"state": "ND",
+			"lat": 48.317,
+			"lng": -102.39
+		},
+		"58785": {
+			"city": "Surrey",
+			"state": "ND",
+			"lat": 48.236,
+			"lng": -101.133
+		},
+		"58788": {
+			"city": "Towner",
+			"state": "ND",
+			"lat": 48.346,
+			"lng": -100.405
+		},
+		"58790": {
+			"city": "Velva",
+			"state": "ND",
+			"lat": 48.056,
+			"lng": -100.929
+		},
+		"58793": {
+			"city": "Westhope",
+			"state": "ND",
+			"lat": 48.91,
+			"lng": -101.017
+		},
+		"58801": {
+			"city": "Williston",
+			"state": "ND",
+			"lat": 48.147,
+			"lng": -103.618
+		},
+		"58831": {
+			"city": "Alexander",
+			"state": "ND",
+			"lat": 47.843,
+			"lng": -103.643
+		},
+		"58845": {
+			"city": "Grenora",
+			"state": "ND",
+			"lat": 48.617,
+			"lng": -103.937
+		},
+		"58849": {
+			"city": "Ray",
+			"state": "ND",
+			"lat": 48.344,
+			"lng": -103.166
+		},
+		"58852": {
+			"city": "Tioga",
+			"state": "ND",
+			"lat": 48.397,
+			"lng": -102.938
+		},
+		"58854": {
+			"city": "Watford City",
+			"state": "ND",
+			"lat": 47.802,
+			"lng": -103.283
+		}
+	}
+}

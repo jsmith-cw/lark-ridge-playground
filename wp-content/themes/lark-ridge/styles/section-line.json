@@ -1,0 +1,164 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Section Line",
+	"description": "Calm and map-like. Olive accents, a classic serif for headings and square corners.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "base-2",
+					"name": "Pasture mist",
+					"color": "#f3f5ec"
+				},
+				{
+					"slug": "contrast",
+					"name": "Shelterbelt",
+					"color": "#192314"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Sage",
+					"color": "#4a5345"
+				},
+				{
+					"slug": "accent",
+					"name": "Olive",
+					"color": "#486222"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Harvest gold",
+					"color": "#e4c062"
+				},
+				{
+					"slug": "border",
+					"name": "Fence line",
+					"color": "#cfd3c8"
+				}
+			]
+		},
+		"custom": {
+			"radius": {
+				"small": "4px",
+				"medium": "4px",
+				"large": "4px",
+				"button": "4px"
+			},
+			"band": {
+				"background": "var(--wp--preset--color--accent)",
+				"text": "var(--wp--preset--color--base)",
+				"action": "var(--wp--preset--color--accent-2)",
+				"actionText": "var(--wp--preset--color--contrast)"
+			},
+			"header": {
+				"background": "var(--wp--preset--color--base)",
+				"text": "var(--wp--preset--color--contrast)",
+				"border": "var(--wp--preset--color--border)"
+			},
+			"heading": {
+				"weight": "700",
+				"stretch": "normal"
+			}
+		},
+		"spacing": {
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "2X small",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "X small",
+					"size": "0.75rem"
+				},
+				{
+					"slug": "40",
+					"name": "Small",
+					"size": "1.25rem"
+				},
+				{
+					"slug": "50",
+					"name": "Medium",
+					"size": "2rem"
+				},
+				{
+					"slug": "60",
+					"name": "Large",
+					"size": "clamp(2rem, 4vw, 3.25rem)"
+				},
+				{
+					"slug": "70",
+					"name": "X large",
+					"size": "clamp(2.75rem, 6vw, 5rem)"
+				},
+				{
+					"slug": "80",
+					"name": "2X large",
+					"size": "clamp(3.5rem, 9vw, 8rem)"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Body",
+					"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+				},
+				{
+					"slug": "heading",
+					"name": "Heading",
+					"fontFamily": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0625rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.5rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2.25rem",
+					"fluid": {
+						"min": "1.75rem",
+						"max": "2.25rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Huge",
+					"size": "3.75rem",
+					"fluid": {
+						"min": "2.5rem",
+						"max": "3.75rem"
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,292 @@
+/**
+ * Agent finder block styles.
+ *
+ * Mobile first. Only theme presets and the theme's custom tokens from the
+ * contracts, so the finder follows whichever site look is active. Text pairs
+ * are the ones that pass AA in every look: contrast or contrast-2 on base or
+ * base-2, and contrast on accent-2 (a fill only).
+ */
+.agent-finder {
+	display: grid;
+	gap: var(--wp--preset--spacing--50);
+	color: var(--wp--preset--color--contrast);
+}
+
+.agent-finder__sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Search panel */
+
+.agent-finder__search {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	padding: var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--base-2);
+	border-radius: var(--wp--custom--radius--large, 0);
+
+	@media (min-width: 40rem) {
+		padding: var(--wp--preset--spacing--50);
+	}
+}
+
+.agent-finder__prompt {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium);
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-finder__form {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	align-items: end;
+
+	@media (min-width: 40rem) {
+		grid-template-columns: minmax(0, 1fr) auto auto;
+	}
+}
+
+.agent-finder__field {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+	min-width: 0;
+}
+
+.agent-finder__label {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+}
+
+.agent-finder__input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3rem;
+	margin: 0;
+	padding: 0 var(--wp--preset--spacing--30);
+	font-family: var(--wp--preset--font-family--body);
+	/* At least 16px, so phones don't zoom in on focus. */
+	font-size: var(--wp--preset--font-size--medium);
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+	/* contrast-2 gives the 3:1 a form control's outline needs; border doesn't. */
+	border: 1px solid var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+
+	&:focus-visible {
+		outline: 3px solid var(--wp--preset--color--contrast);
+		outline-offset: 2px;
+	}
+}
+
+select.agent-finder__input {
+	padding-inline-end: var(--wp--preset--spacing--50);
+}
+
+.agent-finder__input--preview {
+	display: flex;
+	align-items: center;
+}
+
+.agent-finder__button {
+	min-height: 3rem;
+	white-space: nowrap;
+}
+
+/* Results */
+
+.agent-finder__results {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	transition: opacity 0.15s ease-out;
+
+	&:empty {
+		display: none;
+	}
+
+	&[aria-busy="true"] {
+		opacity: 0.6;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.agent-finder__summary {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: 1.2;
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 4px;
+	}
+}
+
+.agent-finder__note,
+.agent-finder__help {
+	margin: 0;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-finder__notice {
+	margin: 0;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base-2);
+	border-inline-start: 4px solid var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+}
+
+/* "Did you mean": its own labeled group, set apart from the real matches. */
+.agent-finder__also {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--30);
+	padding-top: var(--wp--preset--spacing--40);
+	border-top: 1px solid var(--wp--preset--color--contrast-2);
+}
+
+.agent-finder__subhead {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.agent-finder__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (min-width: 48rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (min-width: 72rem) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.agent-card {
+	display: grid;
+	align-content: start;
+	gap: var(--wp--preset--spacing--20);
+	padding: var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--medium, 0);
+
+	p {
+		margin: 0;
+	}
+}
+
+.agent-card__name {
+	order: -1;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.25;
+
+	a {
+		color: inherit;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.15em;
+
+		&:hover {
+			text-decoration-thickness: 2px;
+		}
+	}
+}
+
+.agent-card__why {
+	order: -2;
+}
+
+.agent-card__badge {
+	display: inline-block;
+	padding: 0.125rem var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--accent-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+}
+
+.agent-card__place {
+	font-weight: 600;
+}
+
+.agent-card__also,
+.agent-card__lines {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-card__phone a {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Lower-confidence matches: same card, quieter badge. */
+.agent-finder__list--suggestions .agent-card {
+	background: var(--wp--preset--color--base-2);
+	border-style: dashed;
+	border-color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-finder__list--suggestions .agent-card__badge {
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+	box-shadow: inset 0 0 0 1px var(--wp--preset--color--contrast-2);
+}
+
+/* No-results state */
+
+.agent-finder__none {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--large, 0);
+
+	@media (min-width: 40rem) {
+		padding: var(--wp--preset--spacing--50);
+	}
+}
+
+.agent-finder__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Editor only */
+
+.agent-finder__editor-note {
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--contrast-2);
+	border: 1px dashed var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+}

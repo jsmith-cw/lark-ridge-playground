@@ -1,0 +1,274 @@
+/*
+ * Lark Ridge: the few rules theme.json can't express.
+ * Every value comes from a theme.json preset or custom property, so the
+ * style variations restyle these rules too.
+ */
+
+/* Focus: one visible ring everywhere, keyboard only. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+:where(.wp-element-button, .wp-block-button__link):focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* Readable rhythm. */
+:where(h1, h2, h3, h4) {
+	text-wrap: balance;
+	font-stretch: var(--wp--custom--heading--stretch);
+}
+
+:where(p, li) {
+	text-wrap: pretty;
+}
+
+a:where(:not(.wp-element-button)) {
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+
+a:where(:not(.wp-element-button)):hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Buttons are comfortable touch targets. */
+.wp-element-button,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	box-sizing: border-box;
+	text-decoration: none;
+}
+
+/*
+ * "Text link" button style: underlined like a link, but keeps the button's
+ * height so it lines up with a button beside it. Hover follows links, not
+ * buttons, so no look ever fills it in. The underline is set here, not in
+ * theme.json, because the touch-target rule above removes it from buttons.
+ */
+.wp-block-button.is-style-text .wp-block-button__link {
+	text-decoration-line: underline;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+
+.wp-block-button.is-style-text .wp-block-button__link:hover {
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	text-decoration-thickness: 2px;
+}
+
+/*
+ * Site Title "Wordmark" style: the last word of the title (wrapped in a span
+ * by functions.php) sits beneath the rest, smaller, in capitals and spaced
+ * out, so the name reads as a mark and takes less width. Fonts and colors
+ * come from the active look.
+ */
+.wp-block-site-title.is-style-wordmark {
+	line-height: 1;
+}
+
+.wp-block-site-title.is-style-wordmark a {
+	display: inline-block;
+}
+
+.is-style-wordmark :is(.lark-ridge-wordmark__name, .lark-ridge-wordmark__last) {
+	display: block;
+}
+
+.is-style-wordmark .lark-ridge-wordmark__last {
+	margin-top: 0.3em;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: max(0.75rem, 0.48em);
+	font-weight: 600;
+	font-stretch: normal;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+}
+
+/* Header colors come from custom tokens so a style variation can drench it. */
+.lark-ridge-header {
+	background-color: var(--wp--custom--header--background);
+	color: var(--wp--custom--header--text);
+	border-bottom: 1px solid var(--wp--custom--header--border);
+}
+
+/* Specific enough to beat core's white overlay default for navigations without a set color. */
+.lark-ridge-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
+	background-color: var(--wp--custom--header--background);
+	color: var(--wp--custom--header--text);
+}
+
+/*
+ * Header breakpoint: 768px. Below it the header is one compact row of the
+ * wordmark, a smaller Find an agent button and the menu button; from 768px
+ * up the full menu shows inline. Measured with the wordmark in all three
+ * looks: 768px is the narrowest width where the inline header keeps at
+ * least 48px between the wordmark and the menu in Kitchen Table, the widest
+ * look (Section Line needs 735px, County Road 699px). Revisit the number if
+ * the menu gains items or a look changes its fonts.
+ *
+ * Core's navigation collapses at a fixed 600px, so from 600px to 767px the
+ * theme keeps the menu button and hides the inline menu itself. Media
+ * queries can't use custom properties, so 768 / 767 is written out here.
+ */
+@media (min-width: 600px) and (max-width: 767px) {
+	.lark-ridge-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+
+	.lark-ridge-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+}
+
+/* Below the header breakpoint: touch targets stay at least 44px. */
+@media (max-width: 767px) {
+	.lark-ridge-header > .wp-block-group,
+	.lark-ridge-header .wp-block-group:has(> .wp-block-navigation) {
+		flex-wrap: nowrap;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.lark-ridge-header .wp-block-site-title {
+		min-width: 0;
+	}
+
+	.lark-ridge-header .wp-block-navigation {
+		order: 2;
+	}
+
+	.lark-ridge-header .wp-block-buttons {
+		order: 1;
+		flex-wrap: nowrap;
+	}
+
+	.lark-ridge-header .wp-block-buttons .wp-element-button {
+		min-height: 44px;
+		padding: 0.5em 1em;
+		font-size: var(--wp--preset--font-size--small);
+		white-space: nowrap;
+	}
+
+	.lark-ridge-header .wp-block-navigation__responsive-container-open {
+		min-width: 44px;
+		min-height: 44px;
+		justify-content: center;
+	}
+}
+
+/* FAQ disclosure. */
+.wp-block-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.wp-block-details[open] summary {
+	margin-bottom: var(--wp--preset--spacing--20);
+}
+
+/* Marked slot for a block that another workstream provides. */
+.lark-ridge-slot {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: var(--wp--preset--spacing--50);
+	border: 2px dashed var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--medium);
+	background-color: var(--wp--preset--color--base-2);
+	color: var(--wp--preset--color--contrast);
+	text-align: center;
+}
+
+.lark-ridge-slot span {
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/*
+ * Built-in illustrations follow the active site look.
+ *
+ * The prairie and farm-yard SVGs are fallbacks with Kitchen Table colors.
+ * While a hero or card still shows one of them, this paints the same scene
+ * from the color presets instead (sky from accent-2, sun and barn from
+ * accent, hills from contrast-2 and contrast), so it recolors live when a
+ * marketer picks another look. padding-left: 100% collapses the image's own
+ * content box so only this background shows; the alt text stays on the img.
+ * Once an editor replaces the image, the src no longer matches and the
+ * photo shows as usual.
+ */
+/* Scoped to the Cover and Image blocks to outrank core's padding: 0 on the cover image. */
+:is(.wp-block-cover, .wp-block-image) img:is([src*="lark-ridge/assets/images/prairie-sunrise"], [src*="lark-ridge/assets/images/farm-yard"]) {
+	--art-sky: color-mix(in srgb, var(--wp--preset--color--accent-2) 72%, var(--wp--preset--color--base));
+	--art-far: var(--wp--preset--color--contrast-2);
+	--art-near: var(--wp--preset--color--contrast);
+	--art-sun: var(--wp--preset--color--accent);
+	box-sizing: border-box;
+	padding-left: 100%;
+	background-color: var(--art-sky);
+	background-repeat: no-repeat;
+}
+
+/* Prairie at sunrise: a sun setting behind two far hills, and a near field
+   whose rows follow the hill's curve, spaced wider toward the viewer. */
+.wp-block-cover img[src*="lark-ridge/assets/images/prairie-sunrise"],
+.wp-block-image img[src*="lark-ridge/assets/images/prairie-sunrise"] {
+	--art-furrow: color-mix(in srgb, var(--wp--preset--color--accent-2) 30%, var(--art-near));
+	background-image:
+		radial-gradient(120% 45% at 35% 115%,
+			var(--art-near) 0 36%, var(--art-furrow) 36% 37%,
+			var(--art-near) 37% 56%, var(--art-furrow) 56% 57%,
+			var(--art-near) 57% 72%, var(--art-furrow) 72% 73%,
+			var(--art-near) 73% 84%, var(--art-furrow) 84% 85%,
+			var(--art-near) 85% 93%, var(--art-furrow) 93% 94%,
+			var(--art-near) 94% 99.5%, transparent 100%),
+		radial-gradient(70% 40% at 20% 98%, var(--art-far) 99.5%, transparent 100%),
+		radial-gradient(75% 42% at 85% 101%, var(--art-far) 99.5%, transparent 100%),
+		radial-gradient(circle closest-side at 66% 54%, var(--art-sun) 0 32%, transparent calc(32% + 1px));
+}
+
+/* Farm yard (7:2): a barn and grain bin on the far hill. Positions are the
+   layer's left or top edge divided by (100% minus its size). */
+.wp-block-image img[src*="lark-ridge/assets/images/farm-yard"] {
+	aspect-ratio: 7 / 2;
+	width: 100%;
+	height: auto;
+	background-image:
+		conic-gradient(from 135deg at 50% 0, var(--art-sun) 0 90deg, transparent 0),
+		linear-gradient(var(--art-sun), var(--art-sun)),
+		linear-gradient(var(--wp--preset--color--base), var(--wp--preset--color--base)),
+		radial-gradient(150% 45% at 50% 125%, var(--art-near) 99.5%, transparent 100%),
+		radial-gradient(120% 55% at 30% 112%, var(--art-far) 99.5%, transparent 100%);
+	background-size: 7.2% 12.6%, 6% 22%, 2.6% 26%, 100% 100%, 100% 100%;
+	background-position: 74.78% 35.93%, 74.47% 56.41%, 80.08% 54.05%, 0 0, 0 0;
+}
+
+/* Header, content and footer meet edge to edge; sections bring their own padding. */
+.wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+/* Quotes: no side stripe. */
+.wp-block-quote {
+	border: 0;
+	padding: 0;
+	margin-inline: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

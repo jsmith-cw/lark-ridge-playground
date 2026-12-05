@@ -1,0 +1,134 @@
+{
+	"meta": {
+		"source": "Google Business Profile ratings (mock)",
+		"generated_at": "2026-12-01T06:00:00Z",
+		"notes": "Sample ratings for a concept demo. Not real reviews. Profiles not listed here have no rating, so the Google rating block shows nothing for those agents. A real adapter would read the Business Profile API on a schedule and cache the result; nothing calls out from this demo."
+	},
+	"profiles": {
+		"mock-gbp-1001": {
+			"rating": 4.9,
+			"review_count": 169,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1002": {
+			"rating": 4.9,
+			"review_count": 173,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1003": {
+			"rating": 4.9,
+			"review_count": 100,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1004": {
+			"rating": 4.9,
+			"review_count": 99,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1007": {
+			"rating": 5.0,
+			"review_count": 70,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1010": {
+			"rating": 4.8,
+			"review_count": 52,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1013": {
+			"rating": 4.8,
+			"review_count": 99,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1018": {
+			"rating": 4.9,
+			"review_count": 98,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1022": {
+			"rating": 5.0,
+			"review_count": 33,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1023": {
+			"rating": 4.6,
+			"review_count": 137,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1025": {
+			"rating": 4.9,
+			"review_count": 185,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1026": {
+			"rating": 4.6,
+			"review_count": 90,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1029": {
+			"rating": 4.9,
+			"review_count": 69,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1032": {
+			"rating": 4.9,
+			"review_count": 151,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1036": {
+			"rating": 4.8,
+			"review_count": 83,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1038": {
+			"rating": 4.3,
+			"review_count": 138,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1041": {
+			"rating": 4.5,
+			"review_count": 147,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1044": {
+			"rating": 4.7,
+			"review_count": 18,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1047": {
+			"rating": 4.9,
+			"review_count": 27,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1048": {
+			"rating": 5.0,
+			"review_count": 46,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1050": {
+			"rating": 4.5,
+			"review_count": 110,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1051": {
+			"rating": 4.6,
+			"review_count": 207,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1053": {
+			"rating": 4.7,
+			"review_count": 20,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1054": {
+			"rating": 4.7,
+			"review_count": 210,
+			"checked_at": "2026-12-01"
+		},
+		"mock-gbp-1055": {
+			"rating": 4.7,
+			"review_count": 161,
+			"checked_at": "2026-12-01"
+		}
+	}
+}

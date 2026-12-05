@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Portrait placeholder">
+<rect width="600" height="600" fill="#edf5f9"/>
+<circle cx="300" cy="300" r="284" fill="none" stroke="#485669" stroke-width="6" stroke-dasharray="18 12"/>
+<g fill="none" stroke="#485669" stroke-width="10"><circle cx="300" cy="228" r="72"/><path d="M164 424 C186 330 414 330 436 424"/></g>
+<text x="300" y="490" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="600" fill="#19273a">Portrait</text>
+</svg>

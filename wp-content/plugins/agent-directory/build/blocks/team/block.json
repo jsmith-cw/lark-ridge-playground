@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/team",
+  "version": "0.1.0",
+  "title": "Our team",
+  "category": "agent-directory",
+  "icon": "groups",
+  "description": "Introduce the people in this agency: a card for each person with their name, role, phone and portrait. Up to 10 people.",
+  "keywords": [
+    "staff",
+    "people",
+    "team",
+    "employees"
+  ],
+  "textdomain": "agent-directory",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Our team"
+    },
+    "intro": {
+      "type": "string",
+      "default": ""
+    },
+    "showPhones": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "providesContext": {
+    "agent-directory/showPhones": "showPhones"
+  },
+  "allowedBlocks": [
+    "agent-directory/team-member"
+  ],
+  "example": {
+    "attributes": {
+      "heading": "Our team"
+    },
+    "innerBlocks": [
+      {
+        "name": "agent-directory/team-member",
+        "attributes": {
+          "name": "Kari Lund",
+          "role": "Office manager",
+          "phone": "701-555-0177"
+        }
+      },
+      {
+        "name": "agent-directory/team-member",
+        "attributes": {
+          "name": "Tom Ostby",
+          "role": "Customer service",
+          "phone": "701-555-0178"
+        }
+      }
+    ]
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "styles": [
+    {
+      "name": "round",
+      "label": "Round portraits",
+      "isDefault": true
+    },
+    {
+      "name": "square",
+      "label": "Square portraits"
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

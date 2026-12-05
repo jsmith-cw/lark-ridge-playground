@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="Illustration of a prairie horizon at sunrise">
+<rect width="1120" height="840" fill="#a9d4e6"/>
+<circle cx="780" cy="410" r="124" fill="#a7491f"/>
+<path d="M0 480 Q280 410 560 464 T1120 444 V840 H0 Z" fill="#485669"/>
+<path d="M0 560 Q320 500 600 552 T1120 536 V840 H0 Z" fill="#19273a"/>
+<g fill="none" stroke="#8cc8e0" stroke-opacity="0.35" stroke-width="3"><path d="M0 636 Q360 592 1120 624"/><path d="M0 704 Q400 660 1120 696"/><path d="M0 776 Q440 732 1120 768"/></g>
+<rect x="88" y="392" width="20" height="88" fill="#19273a"/><path d="M68 400 L98 372 L128 400 Z" fill="#19273a"/>
+<rect x="150" y="430" width="10" height="50" fill="#19273a"/>
+</svg>

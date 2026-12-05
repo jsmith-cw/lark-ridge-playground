@@ -1,0 +1,83 @@
+<?php
+/**
+ * Wires the finder's search to WordPress: REST, WP-CLI and robots.
+ *
+ * @package AgentDirectory
+ */
+
+namespace AgentDirectory\Search;
+
+use AgentDirectory\Plugin;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Hooks {
+
+	public const REST_NAMESPACE = 'agent-directory/v1';
+
+	public static function register(): void {
+		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
+		add_filter( 'wp_robots', array( self::class, 'noindex_searches' ) );
+		// Fired by `wp agents setup-pages` (WS4): put the finder block on the Find an agent page.
+		add_action( 'agent_directory_setup_pages', array( FinderPage::class, 'setup' ), 10, 0 );
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			// Added under `wp agents` (WS1's command), which WP-CLI attaches once that exists.
+			\WP_CLI::add_command( 'agents search', array( SearchCommand::class, 'search' ) );
+			\WP_CLI::add_command( 'agents search-check', array( SearchCommand::class, 'check' ) );
+		}
+	}
+
+	/**
+	 * GET /wp-json/agent-directory/v1/search?q=justin&radius=25
+	 *
+	 * Public and read-only: the same answer the finder block renders.
+	 */
+	public static function register_route(): void {
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/search',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'permission_callback' => '__return_true',
+				'callback'            => static fn( \WP_REST_Request $request ) => rest_ensure_response(
+					Finder::instance()->search( (string) $request['q'], (int) $request['radius'] )
+				),
+				'args'                => array(
+					'q'      => array(
+						'description'       => __( 'An agent name, a North Dakota town, or a ZIP code.', 'agent-directory' ),
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => array( Finder::class, 'clean_query' ),
+					),
+					'radius' => array(
+						'description' => __( 'Miles from a town or ZIP code.', 'agent-directory' ),
+						'type'        => 'integer',
+						'enum'        => Finder::RADIUS_OPTIONS,
+						'default'     => Finder::DEFAULT_RADIUS,
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Search result URLs (/find-an-agent/?q=...) stay out of search engines:
+	 * each agent's canonical page is /agents/{name}, and the finder page
+	 * itself (without ?q=) stays indexable.
+	 *
+	 * @param array $robots Robots directives.
+	 */
+	public static function noindex_searches( array $robots ): array {
+		if ( ! isset( $_GET['q'] ) || ! is_page() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
+			return $robots;
+		}
+		$finder_path = untrailingslashit( (string) wp_parse_url( Plugin::finder_url(), PHP_URL_PATH ) );
+		$this_path   = untrailingslashit( (string) wp_parse_url( (string) get_permalink(), PHP_URL_PATH ) );
+		if ( $finder_path === $this_path ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+}

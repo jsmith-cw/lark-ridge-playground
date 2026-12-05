@@ -1,0 +1,4 @@
+/* Get a quote button: core button markup, so theme button styles apply. */
+.wp-block-agent-directory-quote-button .wp-block-button {
+	display: inline-block;
+}

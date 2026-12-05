@@ -1,0 +1,238 @@
+/*
+ * Start here, the guide reader, the Dashboard panel and the screen links.
+ * Built on core admin pieces (.wrap, .card, .button, notices); this file only
+ * lays them out and sets a comfortable reading width.
+ */
+
+.site-guides {
+	max-width: 72rem;
+}
+
+.site-guides h2 {
+	margin-top: 2rem;
+	font-size: 1.3em;
+}
+
+.site-guides-intro,
+.site-guides-section-intro,
+.site-guides-list,
+.site-guides-help {
+	max-width: 46rem;
+}
+
+.site-guides-intro p,
+.site-guides-section-intro {
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.site-guides .site-guides-lead {
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+/* The tour: a numbered list of core cards. */
+.site-guides-tour {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 16px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: site-guides-step;
+}
+
+.site-guides-tour .site-guides-step {
+	display: flex;
+	flex-direction: column;
+	max-width: none;
+	min-width: 0;
+	margin: 0;
+	padding: 16px 20px 20px;
+	counter-increment: site-guides-step;
+}
+
+.site-guides-step h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 8px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+/* The step number is in the list semantics already, so it's hidden from screen readers. */
+.site-guides-step h3::before {
+	content: counter(site-guides-step);
+	content: counter(site-guides-step) / "";
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--wp-admin-theme-color, #2271b1);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.site-guides-step p {
+	margin: 0 0 8px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.site-guides .site-guides-where {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.site-guides-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.site-guides-step .site-guides-actions {
+	margin: auto 0 0;
+	padding-top: 8px;
+}
+
+/* Guides list. */
+.site-guides-list {
+	margin: 12px 0 0;
+}
+
+.site-guides-list li {
+	margin-bottom: 12px;
+	font-size: 14px;
+}
+
+.site-guides-list a {
+	font-weight: 600;
+}
+
+.site-guides-list .description {
+	display: block;
+	margin-top: 2px;
+}
+
+.site-guides-help {
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.site-guides-help li {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Reader. */
+.site-guides-back {
+	margin: 8px 0 0;
+}
+
+.site-guides-back span {
+	margin: 0 4px;
+	color: #50575e;
+}
+
+.site-guides-reader .site-guides-lead,
+.site-guides-article,
+.site-guides-reader-footer {
+	max-width: 42rem;
+}
+
+.site-guides-article p,
+.site-guides-article li {
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.site-guides-article h2 {
+	margin: 2em 0 0.5em;
+	font-size: 1.25em;
+}
+
+.site-guides-article h3 {
+	margin: 1.5em 0 0.5em;
+	font-size: 1.05em;
+}
+
+.site-guides-article ol,
+.site-guides-article ul {
+	margin: 0 0 1em;
+	padding-left: 1.5em;
+}
+
+.site-guides-article ol {
+	list-style: decimal;
+}
+
+.site-guides-article ul {
+	list-style: disc;
+}
+
+.site-guides-article li {
+	margin-bottom: 0.5em;
+}
+
+.site-guides-article li > ul,
+.site-guides-article li > ol {
+	margin-top: 0.5em;
+}
+
+.site-guides-reader-footer {
+	margin-top: 2rem;
+	padding-top: 1rem;
+	border-top: 1px solid #dcdcde;
+}
+
+.site-guides-reader-footer p {
+	font-size: 14px;
+}
+
+/* Dashboard panel, in place of core's Welcome panel. */
+.welcome-panel:has(.site-guides-welcome) {
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+/* Core sizes its own panel content for a large illustrated header; this one is short. */
+.welcome-panel .site-guides-welcome {
+	display: block;
+	min-height: 0;
+	max-width: 46rem;
+	padding: 24px 32px 28px;
+}
+
+.welcome-panel .site-guides-welcome h2 {
+	margin: 0 0 8px;
+	padding-right: 6rem;
+	font-size: 23px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.welcome-panel .site-guides-welcome p {
+	margin: 0 0 16px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.welcome-panel .site-guides-welcome .site-guides-actions {
+	margin: 0;
+}
+
+.welcome-panel:has(.site-guides-welcome) .welcome-panel-close,
+.welcome-panel:has(.site-guides-welcome) .welcome-panel-close::before {
+	color: #1e1e1e;
+}
+
+/* "Guide:" link at the top of Agents > Sync and similar screens. */
+.site-guides-screen-link .dashicons {
+	margin-right: 2px;
+	vertical-align: text-bottom;
+	color: var(--wp-admin-theme-color, #2271b1);
+}

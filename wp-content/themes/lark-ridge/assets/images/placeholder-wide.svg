@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Photo placeholder">
+<rect width="1600" height="900" fill="#c9d3dc"/>
+<rect x="24" y="24" width="1552" height="852" rx="20" fill="none" stroke="#485669" stroke-width="4" stroke-dasharray="20 14"/>
+<g transform="translate(1010 120)"><g fill="none" stroke="#19273a" stroke-width="6" stroke-linejoin="round"><rect x="0" y="0" width="96" height="72" rx="8"/><circle cx="30" cy="27" r="9"/><path d="M6 66 L36 42 L54 57 L72 39 L90 55"/></g>
+<text x="116" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="32" font-weight="600" fill="#19273a">Photo placeholder</text>
+<text x="116" y="72" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" fill="#19273a">Replace with a wide photo (16:9)</text></g>
+</svg>

@@ -1,0 +1,64 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Lark Ridge Insurance concept demo",
+		"description": "A fictional insurer with 61 fictional local agents in North Dakota: agent sync, an agent finder, agent profiles built from blocks, and a quote request flow. A concept demo by Clockwork.",
+		"author": "Clockwork",
+		"categories": [ "Demo" ]
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.1"
+	},
+	"landingPage": "/wp-admin/admin.php?page=start-here",
+	"login": true,
+	"steps": [
+		{
+			"step": "writeFiles",
+			"writeToPath": "/wordpress/wp-content",
+			"filesTree": {
+				"resource": "git:directory",
+				"url": "https://github.com/jsmith-cw/lark-ridge-playground",
+				"ref": "main",
+				"refType": "branch",
+				"path": "wp-content"
+			}
+		},
+		{
+			"step": "writeFiles",
+			"writeToPath": "/tmp/lark-ridge-playground",
+			"filesTree": {
+				"resource": "git:directory",
+				"url": "https://github.com/jsmith-cw/lark-ridge-playground",
+				"ref": "main",
+				"refType": "branch",
+				"path": "playground"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "lark-ridge"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "agent-directory/agent-directory.php"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Lark Ridge Insurance",
+				"blogdescription": "Local agents across North Dakota",
+				"timezone_string": "America/Chicago",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /tmp/lark-ridge-playground/setup.php activate"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /tmp/lark-ridge-playground/setup.php content synced"
+		}
+	]
+}

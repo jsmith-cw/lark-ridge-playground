@@ -1,0 +1,198 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "County Road",
+	"description": "Bold like a road sign. A dark brown header, signal yellow buttons and a condensed heading typeface.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "base-2",
+					"name": "Pale signal",
+					"color": "#fff0bb"
+				},
+				{
+					"slug": "contrast",
+					"name": "Black soil",
+					"color": "#25170c"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Field brown",
+					"color": "#5a493d"
+				},
+				{
+					"slug": "accent",
+					"name": "Umber",
+					"color": "#4e301b"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Signal yellow",
+					"color": "#f0cf4c"
+				},
+				{
+					"slug": "border",
+					"name": "Gravel",
+					"color": "#dccfbc"
+				}
+			]
+		},
+		"custom": {
+			"radius": {
+				"small": "3px",
+				"medium": "3px",
+				"large": "4px",
+				"button": "3px"
+			},
+			"band": {
+				"background": "var(--wp--preset--color--accent)",
+				"text": "var(--wp--preset--color--base)",
+				"action": "var(--wp--preset--color--accent-2)",
+				"actionText": "var(--wp--preset--color--contrast)"
+			},
+			"header": {
+				"background": "var(--wp--preset--color--accent)",
+				"text": "var(--wp--preset--color--base)",
+				"border": "transparent"
+			},
+			"heading": {
+				"weight": "700",
+				"stretch": "87.5%"
+			}
+		},
+		"spacing": {
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "2X small",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "X small",
+					"size": "0.75rem"
+				},
+				{
+					"slug": "40",
+					"name": "Small",
+					"size": "1rem"
+				},
+				{
+					"slug": "50",
+					"name": "Medium",
+					"size": "1.5rem"
+				},
+				{
+					"slug": "60",
+					"name": "Large",
+					"size": "clamp(1.75rem, 3vw, 2.5rem)"
+				},
+				{
+					"slug": "70",
+					"name": "X large",
+					"size": "clamp(2.25rem, 5vw, 4rem)"
+				},
+				{
+					"slug": "80",
+					"name": "2X large",
+					"size": "clamp(3rem, 7vw, 6rem)"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Body",
+					"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+				},
+				{
+					"slug": "heading",
+					"name": "Heading",
+					"fontFamily": "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.9375rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0625rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.5rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "2.25rem",
+					"fluid": {
+						"min": "1.875rem",
+						"max": "2.25rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Huge",
+					"size": "4.25rem",
+					"fluid": {
+						"min": "2.75rem",
+						"max": "4.25rem"
+					}
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"lineHeight": "1.55"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"lineHeight": "1.05",
+					"letterSpacing": "0"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-2",
+					"text": "var:preset|color|contrast"
+				},
+				"border": {
+					"color": "var:preset|color|contrast",
+					"style": "solid",
+					"width": "2px"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "700"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		}
+	}
+}

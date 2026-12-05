@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "section-dark",
+	"title": "Dark band",
+	"description": "A dark background with light text, for a section that should stand out, like a closing call to action.",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--band--background)",
+			"text": "var(--wp--custom--band--text)"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "currentColor"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--custom--band--action)",
+					"text": "var(--wp--custom--band--action-text)"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--custom--band--text)",
+						"text": "var(--wp--custom--band--background)"
+					}
+				}
+			}
+		}
+	}
+}

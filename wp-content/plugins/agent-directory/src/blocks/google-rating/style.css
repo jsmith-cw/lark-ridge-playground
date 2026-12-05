@@ -1,0 +1,70 @@
+/*
+ * Google rating. The stars are decoration (hidden from screen readers); the
+ * number and "out of 5 stars" carry the meaning.
+ */
+.wp-block-agent-directory-google-rating {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.125rem;
+}
+
+.wp-block-agent-directory-google-rating.is-style-badge,
+.wp-block-agent-directory-google-rating:not([class*="is-style-"]) {
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--medium);
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-agent-directory-google-rating p {
+	margin: 0;
+}
+
+.wp-block-agent-directory-google-rating__score {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.wp-block-agent-directory-google-rating__number {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: var(--wp--custom--heading--weight);
+	line-height: 1;
+}
+
+.wp-block-agent-directory-google-rating__stars {
+	background: linear-gradient(90deg, var(--wp--preset--color--accent) var(--agent-directory-rating, 100%), var(--wp--preset--color--border) var(--agent-directory-rating, 100%));
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	font-size: var(--wp--preset--font-size--medium);
+	letter-spacing: 0.1em;
+	line-height: 1;
+}
+
+.wp-block-agent-directory-google-rating__meta {
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.agent-directory-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (forced-colors: active) {
+
+	.wp-block-agent-directory-google-rating__stars {
+		background: none;
+		color: CanvasText;
+	}
+}

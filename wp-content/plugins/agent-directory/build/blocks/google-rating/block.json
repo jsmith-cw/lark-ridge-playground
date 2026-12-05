@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/google-rating",
+  "version": "0.1.0",
+  "title": "Google rating",
+  "category": "agent-directory",
+  "icon": "star-filled",
+  "description": "Shows this agent's star rating and number of Google reviews. Agents without a Google Business Profile rating show nothing, so it's safe to add to any profile. Sample data in this demo.",
+  "keywords": [
+    "reviews",
+    "stars",
+    "google",
+    "rating"
+  ],
+  "textdomain": "agent-directory",
+  "attributes": {
+    "showCount": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "example": {},
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "styles": [
+    {
+      "name": "badge",
+      "label": "Badge",
+      "isDefault": true
+    },
+    {
+      "name": "plain",
+      "label": "Plain"
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

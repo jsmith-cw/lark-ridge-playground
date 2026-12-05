@@ -1,0 +1,81 @@
+/*
+ * Promotion callout. Every value is a theme preset or custom token, so the
+ * callout follows whichever site look is active. Highlight is the default.
+ */
+.wp-block-agent-directory-promotion {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+	border-radius: var(--wp--custom--radius--large);
+	background-color: var(--wp--preset--color--accent-2);
+	color: var(--wp--preset--color--contrast);
+}
+
+@media (min-width: 48em) {
+
+	.wp-block-agent-directory-promotion {
+		padding: var(--wp--preset--spacing--60);
+	}
+}
+
+.wp-block-agent-directory-promotion__label {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.wp-block-agent-directory-promotion__icon {
+	display: inline-flex;
+	flex: none;
+}
+
+.wp-block-agent-directory-promotion__body > :first-child {
+	margin-block-start: 0;
+}
+
+.wp-block-agent-directory-promotion__body > :last-child {
+	margin-block-end: 0;
+}
+
+.wp-block-agent-directory-promotion__body > * + * {
+	margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.wp-block-agent-directory-promotion__ends {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+/* Bold: the theme's dark band colors. */
+.wp-block-agent-directory-promotion.is-style-bold {
+	background-color: var(--wp--custom--band--background);
+	color: var(--wp--custom--band--text);
+}
+
+.wp-block-agent-directory-promotion.is-style-bold :where(.wp-element-button, .wp-block-button__link) {
+	background-color: var(--wp--custom--band--action);
+	color: var(--wp--custom--band--action-text);
+}
+
+.wp-block-agent-directory-promotion.is-style-bold :where(.wp-element-button, .wp-block-button__link):focus-visible {
+	outline-color: var(--wp--custom--band--text);
+}
+
+/* Quiet: a soft panel with an accent rule. */
+.wp-block-agent-directory-promotion.is-style-quiet {
+	border-inline-start: 6px solid var(--wp--preset--color--accent);
+	background-color: var(--wp--preset--color--base-2);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-agent-directory-promotion.is-style-quiet .wp-block-agent-directory-promotion__icon {
+	color: var(--wp--preset--color--accent);
+}

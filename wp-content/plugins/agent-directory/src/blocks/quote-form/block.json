@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "agent-directory/quote-form",
+	"version": "0.1.0",
+	"title": "Quote request form",
+	"category": "agent-directory",
+	"icon": "feedback",
+	"description": "A short, three-step quote request: coverage and ZIP code, contact details, then review and consent. Requests go to the lead service and to the right agent. Nothing is saved in WordPress.",
+	"keywords": [ "quote", "form", "lead", "contact" ],
+	"textdomain": "agent-directory",
+	"attributes": {
+		"lines": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
+		"showPayload": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"example": {},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"multiple": false,
+		"interactivity": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

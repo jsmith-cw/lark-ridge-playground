@@ -1,0 +1,4 @@
+/* Editor only: an ended callout stays editable but looks set aside. */
+.wp-block-agent-directory-promotion.is-ended > :not(.agent-directory-editor-note) {
+	opacity: 0.6;
+}

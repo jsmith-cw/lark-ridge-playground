@@ -1,0 +1,2639 @@
+{
+	"meta": {
+		"source": "Lark Ridge agent management system (mock)",
+		"api_version": "2026-10",
+		"generated_at": "2026-12-01T06:00:00Z",
+		"count": 61,
+		"next_cursor": null,
+		"notes": "Fictional agents for a concept demo. Towns, streets and ZIP codes are real North Dakota places; street numbers, people, phone numbers (555-01xx) and email domains (.example) are not. Coordinates are approximate town centers."
+	},
+	"data": [
+		{
+			"id": "AGT-1001",
+			"status": "active",
+			"name": {
+				"first": "Erik",
+				"middle": "Paul",
+				"last": "Solberg",
+				"preferred": null
+			},
+			"contact": {
+				"email": "erik.solberg@larkridge.example",
+				"phone": "701-555-0101"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2001",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "4325 45th St S",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58104"
+					},
+					"geo": {
+						"lat": 46.815,
+						"lng": -96.842
+					},
+					"phone": "701-555-0101",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1001",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1002",
+			"status": "active",
+			"name": {
+				"first": "Maren",
+				"middle": "Joy",
+				"last": "Haugen",
+				"preferred": null
+			},
+			"contact": {
+				"email": "maren.haugen@larkridge.example",
+				"phone": "701-555-0102"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2002",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "118 Broadway N",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58102"
+					},
+					"geo": {
+						"lat": 46.926,
+						"lng": -96.804
+					},
+					"phone": "701-555-0102",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1002",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1003",
+			"status": "active",
+			"name": {
+				"first": "Tyler",
+				"middle": "James",
+				"last": "Brekke",
+				"preferred": null
+			},
+			"contact": {
+				"email": "tyler.brekke@larkridge.example",
+				"phone": "701-555-0103"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2003",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "2201 13th Ave S",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58103"
+					},
+					"geo": {
+						"lat": 46.865,
+						"lng": -96.827
+					},
+					"phone": "701-555-0103",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1003",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1004",
+			"status": "active",
+			"name": {
+				"first": "John",
+				"middle": "Allen",
+				"last": "Olson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "john.a.olson@larkridge.example",
+				"phone": "701-555-0104"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2004",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "3051 25th St S",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58103"
+					},
+					"geo": {
+						"lat": 46.853,
+						"lng": -96.819
+					},
+					"phone": "701-555-0104",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1004",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1005",
+			"status": "active",
+			"name": {
+				"first": "Kristin",
+				"middle": "Ann",
+				"last": "Dahl",
+				"preferred": null
+			},
+			"contact": {
+				"email": "kristin.dahl@larkridge.example",
+				"phone": "701-555-0105"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2005",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "702 Main Ave",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58103"
+					},
+					"geo": {
+						"lat": 46.859,
+						"lng": -96.819
+					},
+					"phone": "701-555-0105",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2006",
+					"is_primary": false,
+					"label": "West Fargo office",
+					"address": {
+						"line1": "640 Main Ave E",
+						"city": "West Fargo",
+						"state": "ND",
+						"postal_code": "58078"
+					},
+					"geo": {
+						"lat": 46.875,
+						"lng": -96.9
+					},
+					"phone": "701-555-0162",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1005",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1006",
+			"status": "active",
+			"name": {
+				"first": "Brady",
+				"middle": "Lee",
+				"last": "Lindgren",
+				"preferred": null
+			},
+			"contact": {
+				"email": "brady.lindgren@larkridge.example",
+				"phone": "701-555-0106"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2007",
+					"is_primary": true,
+					"label": "West Fargo office",
+					"address": {
+						"line1": "1020 Sheyenne St",
+						"city": "West Fargo",
+						"state": "ND",
+						"postal_code": "58078"
+					},
+					"geo": {
+						"lat": 46.878,
+						"lng": -96.904
+					},
+					"phone": "701-555-0106",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1006",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1007",
+			"status": "active",
+			"name": {
+				"first": "Sarah",
+				"middle": "Kay",
+				"last": "Lund",
+				"preferred": null
+			},
+			"contact": {
+				"email": "sarah.k.lund@larkridge.example",
+				"phone": "701-555-0107"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2008",
+					"is_primary": true,
+					"label": "Bismarck office",
+					"address": {
+						"line1": "314 E Main Ave",
+						"city": "Bismarck",
+						"state": "ND",
+						"postal_code": "58501"
+					},
+					"geo": {
+						"lat": 46.81,
+						"lng": -100.774
+					},
+					"phone": "701-555-0107",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1007",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1008",
+			"status": "active",
+			"name": {
+				"first": "Nathan",
+				"middle": "Scott",
+				"last": "Fisk",
+				"preferred": null
+			},
+			"contact": {
+				"email": "nathan.fisk@larkridge.example",
+				"phone": "701-555-0108"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2009",
+					"is_primary": true,
+					"label": "Bismarck office",
+					"address": {
+						"line1": "1001 E Interstate Ave",
+						"city": "Bismarck",
+						"state": "ND",
+						"postal_code": "58503"
+					},
+					"geo": {
+						"lat": 46.875,
+						"lng": -100.762
+					},
+					"phone": "701-555-0108",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1008",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1009",
+			"status": "active",
+			"name": {
+				"first": "Paige",
+				"middle": "Elise",
+				"last": "Wolden",
+				"preferred": null
+			},
+			"contact": {
+				"email": "paige.wolden@larkridge.example",
+				"phone": "701-555-0109"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2010",
+					"is_primary": true,
+					"label": "Bismarck office",
+					"address": {
+						"line1": "2700 State St",
+						"city": "Bismarck",
+						"state": "ND",
+						"postal_code": "58503"
+					},
+					"geo": {
+						"lat": 46.881,
+						"lng": -100.762
+					},
+					"phone": "701-555-0109",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1009",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1010",
+			"status": "active",
+			"name": {
+				"first": "Gregory",
+				"middle": "Alan",
+				"last": "Bauer",
+				"preferred": "Greg"
+			},
+			"contact": {
+				"email": "gregory.bauer@larkridge.example",
+				"phone": "701-555-0110"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2011",
+					"is_primary": true,
+					"label": "Bismarck office",
+					"address": {
+						"line1": "1801 S Washington St",
+						"city": "Bismarck",
+						"state": "ND",
+						"postal_code": "58504"
+					},
+					"geo": {
+						"lat": 46.759,
+						"lng": -100.74
+					},
+					"phone": "701-555-0110",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2012",
+					"is_primary": false,
+					"label": "Mandan office",
+					"address": {
+						"line1": "411 W Main St",
+						"city": "Mandan",
+						"state": "ND",
+						"postal_code": "58554"
+					},
+					"geo": {
+						"lat": 46.827,
+						"lng": -100.889
+					},
+					"phone": "701-555-0163",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1010",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1011",
+			"status": "active",
+			"name": {
+				"first": "Leah",
+				"middle": "Marie",
+				"last": "Schaff",
+				"preferred": null
+			},
+			"contact": {
+				"email": "leah.schaff@larkridge.example",
+				"phone": "701-555-0111"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2013",
+					"is_primary": true,
+					"label": "Mandan office",
+					"address": {
+						"line1": "205 Collins Ave",
+						"city": "Mandan",
+						"state": "ND",
+						"postal_code": "58554"
+					},
+					"geo": {
+						"lat": 46.83,
+						"lng": -100.893
+					},
+					"phone": "701-555-0111",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1011",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1012",
+			"status": "active",
+			"name": {
+				"first": "Justine",
+				"middle": "Rae",
+				"last": "Thorson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "justine.thorson@larkridge.example",
+				"phone": "701-555-0112"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2014",
+					"is_primary": true,
+					"label": "Grand Forks office",
+					"address": {
+						"line1": "1520 S Washington St",
+						"city": "Grand Forks",
+						"state": "ND",
+						"postal_code": "58201"
+					},
+					"geo": {
+						"lat": 47.899,
+						"lng": -97.059
+					},
+					"phone": "701-555-0112",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1012",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1013",
+			"status": "active",
+			"name": {
+				"first": "Aaron",
+				"middle": "Michael",
+				"last": "Nygaard",
+				"preferred": null
+			},
+			"contact": {
+				"email": "aaron.nygaard@larkridge.example",
+				"phone": "701-555-0113"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2015",
+					"is_primary": true,
+					"label": "Grand Forks office",
+					"address": {
+						"line1": "2900 32nd Ave S",
+						"city": "Grand Forks",
+						"state": "ND",
+						"postal_code": "58201"
+					},
+					"geo": {
+						"lat": 47.902,
+						"lng": -97.063
+					},
+					"phone": "701-555-0113",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1013",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1014",
+			"status": "active",
+			"name": {
+				"first": "Megan",
+				"middle": "Lynn",
+				"last": "Rustad",
+				"preferred": null
+			},
+			"contact": {
+				"email": "megan.rustad@larkridge.example",
+				"phone": "701-555-0114"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2016",
+					"is_primary": true,
+					"label": "Grand Forks office",
+					"address": {
+						"line1": "1805 N Washington St",
+						"city": "Grand Forks",
+						"state": "ND",
+						"postal_code": "58203"
+					},
+					"geo": {
+						"lat": 47.975,
+						"lng": -97.072
+					},
+					"phone": "701-555-0114",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1014",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1015",
+			"status": "active",
+			"name": {
+				"first": "Carl",
+				"middle": "Henry",
+				"last": "Vigen",
+				"preferred": null
+			},
+			"contact": {
+				"email": "carl.vigen@larkridge.example",
+				"phone": "701-555-0115"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2017",
+					"is_primary": true,
+					"label": "Grand Forks office",
+					"address": {
+						"line1": "410 DeMers Ave",
+						"city": "Grand Forks",
+						"state": "ND",
+						"postal_code": "58201"
+					},
+					"geo": {
+						"lat": 47.896,
+						"lng": -97.055
+					},
+					"phone": "701-555-0115",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2018",
+					"is_primary": false,
+					"label": "Larimore office",
+					"address": {
+						"line1": "212 Towner Ave",
+						"city": "Larimore",
+						"state": "ND",
+						"postal_code": "58251"
+					},
+					"geo": {
+						"lat": 47.907,
+						"lng": -97.627
+					},
+					"phone": "701-555-0164",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1015",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1016",
+			"status": "active",
+			"name": {
+				"first": "Ingrid",
+				"middle": "Sofie",
+				"last": "Moen",
+				"preferred": null
+			},
+			"contact": {
+				"email": "ingrid.moen@larkridge.example",
+				"phone": "701-555-0116"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2019",
+					"is_primary": true,
+					"label": "Minot office",
+					"address": {
+						"line1": "1600 S Broadway",
+						"city": "Minot",
+						"state": "ND",
+						"postal_code": "58701"
+					},
+					"geo": {
+						"lat": 48.211,
+						"lng": -101.3
+					},
+					"phone": "701-555-0116",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1016",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1017",
+			"status": "active",
+			"name": {
+				"first": "Derek",
+				"middle": "John",
+				"last": "Stenberg",
+				"preferred": null
+			},
+			"contact": {
+				"email": "derek.stenberg@larkridge.example",
+				"phone": "701-555-0117"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2020",
+					"is_primary": true,
+					"label": "Minot office",
+					"address": {
+						"line1": "2100 N Broadway",
+						"city": "Minot",
+						"state": "ND",
+						"postal_code": "58703"
+					},
+					"geo": {
+						"lat": 48.274,
+						"lng": -101.325
+					},
+					"phone": "701-555-0117",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1017",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1018",
+			"status": "active",
+			"name": {
+				"first": "Hannah",
+				"middle": "Grace",
+				"last": "Fjeld",
+				"preferred": null
+			},
+			"contact": {
+				"email": "hannah.fjeld@larkridge.example",
+				"phone": "701-555-0118"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2021",
+					"is_primary": true,
+					"label": "Minot office",
+					"address": {
+						"line1": "15 Main St S",
+						"city": "Minot",
+						"state": "ND",
+						"postal_code": "58701"
+					},
+					"geo": {
+						"lat": 48.22,
+						"lng": -101.304
+					},
+					"phone": "701-555-0118",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1018",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1019",
+			"status": "active",
+			"name": {
+				"first": "Justus",
+				"middle": "Karl",
+				"last": "Moe",
+				"preferred": null
+			},
+			"contact": {
+				"email": "justus.moe@larkridge.example",
+				"phone": "701-555-0119"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2022",
+					"is_primary": true,
+					"label": "Williston office",
+					"address": {
+						"line1": "120 Main St",
+						"city": "Williston",
+						"state": "ND",
+						"postal_code": "58801"
+					},
+					"geo": {
+						"lat": 48.147,
+						"lng": -103.618
+					},
+					"phone": "701-555-0119",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1019",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1020",
+			"status": "active",
+			"name": {
+				"first": "Colby",
+				"middle": "Dean",
+				"last": "Ekre",
+				"preferred": null
+			},
+			"contact": {
+				"email": "colby.ekre@larkridge.example",
+				"phone": "701-555-0120"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2023",
+					"is_primary": true,
+					"label": "Williston office",
+					"address": {
+						"line1": "1410 2nd Ave W",
+						"city": "Williston",
+						"state": "ND",
+						"postal_code": "58801"
+					},
+					"geo": {
+						"lat": 48.15,
+						"lng": -103.622
+					},
+					"phone": "701-555-0120",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2024",
+					"is_primary": false,
+					"label": "Tioga office",
+					"address": {
+						"line1": "8 Main St",
+						"city": "Tioga",
+						"state": "ND",
+						"postal_code": "58852"
+					},
+					"geo": {
+						"lat": 48.397,
+						"lng": -102.938
+					},
+					"phone": "701-555-0165",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1020",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1021",
+			"status": "active",
+			"name": {
+				"first": "Rachel",
+				"middle": "Anne",
+				"last": "Kessel",
+				"preferred": null
+			},
+			"contact": {
+				"email": "rachel.kessel@larkridge.example",
+				"phone": "701-555-0121"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2025",
+					"is_primary": true,
+					"label": "Dickinson office",
+					"address": {
+						"line1": "35 Villard St W",
+						"city": "Dickinson",
+						"state": "ND",
+						"postal_code": "58601"
+					},
+					"geo": {
+						"lat": 46.879,
+						"lng": -102.79
+					},
+					"phone": "701-555-0121",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1021",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1022",
+			"status": "active",
+			"name": {
+				"first": "Shane",
+				"middle": "Thomas",
+				"last": "Dvorak",
+				"preferred": null
+			},
+			"contact": {
+				"email": "shane.dvorak@larkridge.example",
+				"phone": "701-555-0122"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2026",
+					"is_primary": true,
+					"label": "Dickinson office",
+					"address": {
+						"line1": "1625 3rd Ave W",
+						"city": "Dickinson",
+						"state": "ND",
+						"postal_code": "58601"
+					},
+					"geo": {
+						"lat": 46.882,
+						"lng": -102.794
+					},
+					"phone": "701-555-0122",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1022",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1023",
+			"status": "active",
+			"name": {
+				"first": "William",
+				"middle": "Edward",
+				"last": "Hagen",
+				"preferred": "Bill"
+			},
+			"contact": {
+				"email": "william.hagen@larkridge.example",
+				"phone": "701-555-0123"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2027",
+					"is_primary": true,
+					"label": "Jamestown office",
+					"address": {
+						"line1": "215 1st Ave N",
+						"city": "Jamestown",
+						"state": "ND",
+						"postal_code": "58401"
+					},
+					"geo": {
+						"lat": 46.91,
+						"lng": -98.708
+					},
+					"phone": "701-555-0123",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1023",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1024",
+			"status": "active",
+			"name": {
+				"first": "Amanda",
+				"middle": "Jo",
+				"last": "Stroh",
+				"preferred": null
+			},
+			"contact": {
+				"email": "amanda.stroh@larkridge.example",
+				"phone": "701-555-0124"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2028",
+					"is_primary": true,
+					"label": "Jamestown office",
+					"address": {
+						"line1": "1800 8th Ave SW",
+						"city": "Jamestown",
+						"state": "ND",
+						"postal_code": "58401"
+					},
+					"geo": {
+						"lat": 46.913,
+						"lng": -98.712
+					},
+					"phone": "701-555-0124",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1024",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1025",
+			"status": "active",
+			"name": {
+				"first": "Sarah",
+				"middle": "Marie",
+				"last": "Lund",
+				"preferred": null
+			},
+			"contact": {
+				"email": "sarah.m.lund@larkridge.example",
+				"phone": "701-555-0125"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2029",
+					"is_primary": true,
+					"label": "Devils Lake office",
+					"address": {
+						"line1": "402 4th St NE",
+						"city": "Devils Lake",
+						"state": "ND",
+						"postal_code": "58301"
+					},
+					"geo": {
+						"lat": 48.113,
+						"lng": -98.865
+					},
+					"phone": "701-555-0125",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1025",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1026",
+			"status": "active",
+			"name": {
+				"first": "Justin",
+				"middle": "Ray",
+				"last": "Berg",
+				"preferred": null
+			},
+			"contact": {
+				"email": "justin.berg@larkridge.example",
+				"phone": "701-555-0126"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2030",
+					"is_primary": true,
+					"label": "Valley City office",
+					"address": {
+						"line1": "250 Central Ave N",
+						"city": "Valley City",
+						"state": "ND",
+						"postal_code": "58072"
+					},
+					"geo": {
+						"lat": 46.923,
+						"lng": -98.003
+					},
+					"phone": "701-555-0126",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1026",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1027",
+			"status": "active",
+			"name": {
+				"first": "Ellen",
+				"middle": "Ruth",
+				"last": "Gunderson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "ellen.gunderson@larkridge.example",
+				"phone": "701-555-0127"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2031",
+					"is_primary": true,
+					"label": "Wahpeton office",
+					"address": {
+						"line1": "515 Dakota Ave",
+						"city": "Wahpeton",
+						"state": "ND",
+						"postal_code": "58075"
+					},
+					"geo": {
+						"lat": 46.265,
+						"lng": -96.606
+					},
+					"phone": "701-555-0127",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1027",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1028",
+			"status": "active",
+			"name": {
+				"first": "Cody",
+				"middle": "Wayne",
+				"last": "Tveit",
+				"preferred": null
+			},
+			"contact": {
+				"email": "cody.tveit@larkridge.example",
+				"phone": "701-555-0128"
+			},
+			"lines_of_business": [
+				"auto",
+				"business",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2032",
+					"is_primary": true,
+					"label": "Watford City office",
+					"address": {
+						"line1": "110 Main St S",
+						"city": "Watford City",
+						"state": "ND",
+						"postal_code": "58854"
+					},
+					"geo": {
+						"lat": 47.802,
+						"lng": -103.283
+					},
+					"phone": "701-555-0128",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1028",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1029",
+			"status": "active",
+			"name": {
+				"first": "Karen",
+				"middle": "Louise",
+				"last": "Ostlie",
+				"preferred": null
+			},
+			"contact": {
+				"email": "karen.ostlie@larkridge.example",
+				"phone": "701-555-0129"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch",
+				"crop",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2033",
+					"is_primary": true,
+					"label": "Rugby office",
+					"address": {
+						"line1": "212 2nd Ave SE",
+						"city": "Rugby",
+						"state": "ND",
+						"postal_code": "58368"
+					},
+					"geo": {
+						"lat": 48.369,
+						"lng": -99.996
+					},
+					"phone": "701-555-0129",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2034",
+					"is_primary": false,
+					"label": "Towner office",
+					"address": {
+						"line1": "406 Main St",
+						"city": "Towner",
+						"state": "ND",
+						"postal_code": "58788"
+					},
+					"geo": {
+						"lat": 48.346,
+						"lng": -100.405
+					},
+					"phone": "701-555-0166",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				},
+				{
+					"id": "OFC-2035",
+					"is_primary": false,
+					"label": "Bottineau office",
+					"address": {
+						"line1": "516 Main St",
+						"city": "Bottineau",
+						"state": "ND",
+						"postal_code": "58318"
+					},
+					"geo": {
+						"lat": 48.827,
+						"lng": -100.446
+					},
+					"phone": "701-555-0167",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1029",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1030",
+			"status": "active",
+			"name": {
+				"first": "Paul",
+				"middle": "Arthur",
+				"last": "Hovde",
+				"preferred": null
+			},
+			"contact": {
+				"email": "paul.hovde@larkridge.example",
+				"phone": "701-555-0130"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2036",
+					"is_primary": true,
+					"label": "Langdon office",
+					"address": {
+						"line1": "903 3rd St",
+						"city": "Langdon",
+						"state": "ND",
+						"postal_code": "58249"
+					},
+					"geo": {
+						"lat": 48.76,
+						"lng": -98.368
+					},
+					"phone": "701-555-0130",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1030",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1031",
+			"status": "active",
+			"name": {
+				"first": "Tara",
+				"middle": "Lynn",
+				"last": "Simonson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "tara.simonson@larkridge.example",
+				"phone": "701-555-0131"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2037",
+					"is_primary": true,
+					"label": "Grafton office",
+					"address": {
+						"line1": "520 Hill Ave",
+						"city": "Grafton",
+						"state": "ND",
+						"postal_code": "58237"
+					},
+					"geo": {
+						"lat": 48.412,
+						"lng": -97.411
+					},
+					"phone": "701-555-0131",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2038",
+					"is_primary": false,
+					"label": "Park River office",
+					"address": {
+						"line1": "110 Briggs Ave S",
+						"city": "Park River",
+						"state": "ND",
+						"postal_code": "58270"
+					},
+					"geo": {
+						"lat": 48.398,
+						"lng": -97.744
+					},
+					"phone": "701-555-0168",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1031",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1032",
+			"status": "active",
+			"name": {
+				"first": "Brent",
+				"middle": "Owen",
+				"last": "Ulland",
+				"preferred": null
+			},
+			"contact": {
+				"email": "brent.ulland@larkridge.example",
+				"phone": "701-555-0132"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2039",
+					"is_primary": true,
+					"label": "Mayville office",
+					"address": {
+						"line1": "34 Main St W",
+						"city": "Mayville",
+						"state": "ND",
+						"postal_code": "58257"
+					},
+					"geo": {
+						"lat": 47.498,
+						"lng": -97.324
+					},
+					"phone": "701-555-0132",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1032",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1033",
+			"status": "active",
+			"name": {
+				"first": "Joel",
+				"middle": "David",
+				"last": "Fugleberg",
+				"preferred": null
+			},
+			"contact": {
+				"email": "joel.fugleberg@larkridge.example",
+				"phone": "701-555-0133"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2040",
+					"is_primary": true,
+					"label": "Hillsboro office",
+					"address": {
+						"line1": "12 Caledonia Ave W",
+						"city": "Hillsboro",
+						"state": "ND",
+						"postal_code": "58045"
+					},
+					"geo": {
+						"lat": 47.404,
+						"lng": -97.062
+					},
+					"phone": "701-555-0133",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1033",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1034",
+			"status": "active",
+			"name": {
+				"first": "Dana",
+				"middle": "Kay",
+				"last": "Krause",
+				"preferred": null
+			},
+			"contact": {
+				"email": "dana.krause@larkridge.example",
+				"phone": "701-555-0134"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2041",
+					"is_primary": true,
+					"label": "Lisbon office",
+					"address": {
+						"line1": "419 Main St",
+						"city": "Lisbon",
+						"state": "ND",
+						"postal_code": "58054"
+					},
+					"geo": {
+						"lat": 46.442,
+						"lng": -97.681
+					},
+					"phone": "701-555-0134",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1034",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1035",
+			"status": "active",
+			"name": {
+				"first": "Marcus",
+				"middle": "Lee",
+				"last": "Wiese",
+				"preferred": null
+			},
+			"contact": {
+				"email": "marcus.wiese@larkridge.example",
+				"phone": "701-555-0135"
+			},
+			"lines_of_business": [
+				"crop",
+				"farm-ranch",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2042",
+					"is_primary": true,
+					"label": "Oakes office",
+					"address": {
+						"line1": "511 Main Ave",
+						"city": "Oakes",
+						"state": "ND",
+						"postal_code": "58474"
+					},
+					"geo": {
+						"lat": 46.139,
+						"lng": -98.09
+					},
+					"phone": "701-555-0135",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1035",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1036",
+			"status": "active",
+			"name": {
+				"first": "Renee",
+				"middle": "Claire",
+				"last": "Heinrich",
+				"preferred": null
+			},
+			"contact": {
+				"email": "renee.heinrich@larkridge.example",
+				"phone": "701-555-0136"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2043",
+					"is_primary": true,
+					"label": "Ellendale office",
+					"address": {
+						"line1": "109 Main St",
+						"city": "Ellendale",
+						"state": "ND",
+						"postal_code": "58436"
+					},
+					"geo": {
+						"lat": 46.003,
+						"lng": -98.527
+					},
+					"phone": "701-555-0136",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1036",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1037",
+			"status": "active",
+			"name": {
+				"first": "Arlo",
+				"middle": "Frank",
+				"last": "Bitz",
+				"preferred": null
+			},
+			"contact": {
+				"email": "arlo.bitz@larkridge.example",
+				"phone": "701-555-0137"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2044",
+					"is_primary": true,
+					"label": "Linton office",
+					"address": {
+						"line1": "117 N Broadway St",
+						"city": "Linton",
+						"state": "ND",
+						"postal_code": "58552"
+					},
+					"geo": {
+						"lat": 46.267,
+						"lng": -100.233
+					},
+					"phone": "701-555-0137",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2045",
+					"is_primary": false,
+					"label": "Napoleon office",
+					"address": {
+						"line1": "302 Main Ave",
+						"city": "Napoleon",
+						"state": "ND",
+						"postal_code": "58561"
+					},
+					"geo": {
+						"lat": 46.508,
+						"lng": -99.771
+					},
+					"phone": "701-555-0169",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1037",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1038",
+			"status": "active",
+			"name": {
+				"first": "Lisa",
+				"middle": "Mae",
+				"last": "Grenz",
+				"preferred": null
+			},
+			"contact": {
+				"email": "lisa.grenz@larkridge.example",
+				"phone": "701-555-0138"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2046",
+					"is_primary": true,
+					"label": "Carrington office",
+					"address": {
+						"line1": "855 Main St",
+						"city": "Carrington",
+						"state": "ND",
+						"postal_code": "58421"
+					},
+					"geo": {
+						"lat": 47.45,
+						"lng": -99.126
+					},
+					"phone": "701-555-0138",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2047",
+					"is_primary": false,
+					"label": "New Rockford office",
+					"address": {
+						"line1": "820 1st Ave N",
+						"city": "New Rockford",
+						"state": "ND",
+						"postal_code": "58356"
+					},
+					"geo": {
+						"lat": 47.68,
+						"lng": -99.138
+					},
+					"phone": "701-555-0170",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1038",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1039",
+			"status": "departed",
+			"status_changed_at": "2026-10-30T17:00:00Z",
+			"name": {
+				"first": "Dale",
+				"middle": "Martin",
+				"last": "Kvamme",
+				"preferred": null
+			},
+			"contact": {
+				"email": "dale.kvamme@larkridge.example",
+				"phone": "701-555-0139"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2048",
+					"is_primary": true,
+					"label": "Harvey office",
+					"address": {
+						"line1": "715 Lincoln Ave",
+						"city": "Harvey",
+						"state": "ND",
+						"postal_code": "58341"
+					},
+					"geo": {
+						"lat": 47.77,
+						"lng": -99.935
+					},
+					"phone": "701-555-0139",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1039",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1040",
+			"status": "active",
+			"name": {
+				"first": "Molly",
+				"middle": "Jean",
+				"last": "Herr",
+				"preferred": null
+			},
+			"contact": {
+				"email": "molly.herr@larkridge.example",
+				"phone": "701-555-0140"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2049",
+					"is_primary": true,
+					"label": "Washburn office",
+					"address": {
+						"line1": "707 Main Ave",
+						"city": "Washburn",
+						"state": "ND",
+						"postal_code": "58577"
+					},
+					"geo": {
+						"lat": 47.29,
+						"lng": -101.029
+					},
+					"phone": "701-555-0140",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1040",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1041",
+			"status": "active",
+			"name": {
+				"first": "Travis",
+				"middle": "Neil",
+				"last": "Nelson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "travis.nelson@larkridge.example",
+				"phone": "701-555-0141"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2050",
+					"is_primary": true,
+					"label": "Garrison office",
+					"address": {
+						"line1": "37 N Main St",
+						"city": "Garrison",
+						"state": "ND",
+						"postal_code": "58540"
+					},
+					"geo": {
+						"lat": 47.653,
+						"lng": -101.415
+					},
+					"phone": "701-555-0141",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1041",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1042",
+			"status": "active",
+			"name": {
+				"first": "Kayla",
+				"middle": "Rose",
+				"last": "Bachmeier",
+				"preferred": null
+			},
+			"contact": {
+				"email": "kayla.bachmeier@larkridge.example",
+				"phone": "701-555-0142"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2051",
+					"is_primary": true,
+					"label": "Beulah office",
+					"address": {
+						"line1": "216 Central Ave N",
+						"city": "Beulah",
+						"state": "ND",
+						"postal_code": "58523"
+					},
+					"geo": {
+						"lat": 47.263,
+						"lng": -101.778
+					},
+					"phone": "701-555-0142",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2052",
+					"is_primary": false,
+					"label": "Hazen office",
+					"address": {
+						"line1": "18 Main St E",
+						"city": "Hazen",
+						"state": "ND",
+						"postal_code": "58545"
+					},
+					"geo": {
+						"lat": 47.294,
+						"lng": -101.622
+					},
+					"phone": "701-555-0171",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1042",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1043",
+			"status": "active",
+			"name": {
+				"first": "Jared",
+				"middle": "Philip",
+				"last": "Lunde",
+				"preferred": null
+			},
+			"contact": {
+				"email": "jared.lunde@larkridge.example",
+				"phone": "701-555-0143"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2053",
+					"is_primary": true,
+					"label": "New Town office",
+					"address": {
+						"line1": "110 Main St",
+						"city": "New Town",
+						"state": "ND",
+						"postal_code": "58763"
+					},
+					"geo": {
+						"lat": 47.981,
+						"lng": -102.49
+					},
+					"phone": "701-555-0143",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1043",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1044",
+			"status": "active",
+			"name": {
+				"first": "Heidi",
+				"middle": "Ann",
+				"last": "Aaland",
+				"preferred": null
+			},
+			"contact": {
+				"email": "heidi.aaland@larkridge.example",
+				"phone": "701-555-0144"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2054",
+					"is_primary": true,
+					"label": "Stanley office",
+					"address": {
+						"line1": "206 Main St",
+						"city": "Stanley",
+						"state": "ND",
+						"postal_code": "58784"
+					},
+					"geo": {
+						"lat": 48.317,
+						"lng": -102.39
+					},
+					"phone": "701-555-0144",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1044",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1045",
+			"status": "active",
+			"name": {
+				"first": "Gary",
+				"middle": "Lyle",
+				"last": "Rognlien",
+				"preferred": null
+			},
+			"contact": {
+				"email": "gary.rognlien@larkridge.example",
+				"phone": "701-555-0145"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2055",
+					"is_primary": true,
+					"label": "Crosby office",
+					"address": {
+						"line1": "101 Main St N",
+						"city": "Crosby",
+						"state": "ND",
+						"postal_code": "58730"
+					},
+					"geo": {
+						"lat": 48.914,
+						"lng": -103.295
+					},
+					"phone": "701-555-0145",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1045",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1046",
+			"status": "active",
+			"name": {
+				"first": "Shelby",
+				"middle": "Dawn",
+				"last": "Pfeifer",
+				"preferred": null
+			},
+			"contact": {
+				"email": "shelby.pfeifer@larkridge.example",
+				"phone": "701-555-0146"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2056",
+					"is_primary": true,
+					"label": "Bowman office",
+					"address": {
+						"line1": "102 Main St",
+						"city": "Bowman",
+						"state": "ND",
+						"postal_code": "58623"
+					},
+					"geo": {
+						"lat": 46.183,
+						"lng": -103.395
+					},
+					"phone": "701-555-0146",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1046",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1047",
+			"status": "active",
+			"name": {
+				"first": "John",
+				"middle": "Robert",
+				"last": "Olson",
+				"preferred": null
+			},
+			"contact": {
+				"email": "john.r.olson@larkridge.example",
+				"phone": "701-555-0147"
+			},
+			"lines_of_business": [
+				"auto",
+				"farm-ranch",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2057",
+					"is_primary": true,
+					"label": "Minot office",
+					"address": {
+						"line1": "3215 16th St SW",
+						"city": "Minot",
+						"state": "ND",
+						"postal_code": "58701"
+					},
+					"geo": {
+						"lat": 48.208,
+						"lng": -101.296
+					},
+					"phone": "701-555-0147",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1047",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1048",
+			"status": "active",
+			"name": {
+				"first": "Owen",
+				"middle": "Paul",
+				"last": "Zachmeier",
+				"preferred": null
+			},
+			"contact": {
+				"email": "owen.zachmeier@larkridge.example",
+				"phone": "701-555-0148"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2058",
+					"is_primary": true,
+					"label": "Hettinger office",
+					"address": {
+						"line1": "200 S Main St",
+						"city": "Hettinger",
+						"state": "ND",
+						"postal_code": "58639"
+					},
+					"geo": {
+						"lat": 46.001,
+						"lng": -102.637
+					},
+					"phone": "701-555-0148",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				},
+				{
+					"id": "OFC-2059",
+					"is_primary": false,
+					"label": "Mott office",
+					"address": {
+						"line1": "315 Brown Ave",
+						"city": "Mott",
+						"state": "ND",
+						"postal_code": "58646"
+					},
+					"geo": {
+						"lat": 46.372,
+						"lng": -102.327
+					},
+					"phone": "701-555-0172",
+					"hours": "Tuesday and Thursday, 9:00 a.m. to 3:00 p.m., or by appointment"
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1048",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1049",
+			"status": "active",
+			"name": {
+				"first": "Wade",
+				"middle": "Allen",
+				"last": "Lorenz",
+				"preferred": null
+			},
+			"contact": {
+				"email": "wade.lorenz@larkridge.example",
+				"phone": "701-555-0149"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2060",
+					"is_primary": true,
+					"label": "Beach office",
+					"address": {
+						"line1": "51 Central Ave",
+						"city": "Beach",
+						"state": "ND",
+						"postal_code": "58621"
+					},
+					"geo": {
+						"lat": 46.918,
+						"lng": -104.004
+					},
+					"phone": "701-555-0149",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1049",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1050",
+			"status": "active",
+			"name": {
+				"first": "Cassie",
+				"middle": "Lynn",
+				"last": "Dukart",
+				"preferred": null
+			},
+			"contact": {
+				"email": "cassie.dukart@larkridge.example",
+				"phone": "701-555-0150"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2061",
+					"is_primary": true,
+					"label": "Killdeer office",
+					"address": {
+						"line1": "220 Central Ave S",
+						"city": "Killdeer",
+						"state": "ND",
+						"postal_code": "58640"
+					},
+					"geo": {
+						"lat": 47.372,
+						"lng": -102.754
+					},
+					"phone": "701-555-0150",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1050",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1051",
+			"status": "active",
+			"name": {
+				"first": "Neil",
+				"middle": "Edwin",
+				"last": "Brandvold",
+				"preferred": null
+			},
+			"contact": {
+				"email": "neil.brandvold@larkridge.example",
+				"phone": "701-555-0151"
+			},
+			"lines_of_business": [
+				"crop",
+				"farm-ranch",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2062",
+					"is_primary": true,
+					"label": "Cando office",
+					"address": {
+						"line1": "502 Main St",
+						"city": "Cando",
+						"state": "ND",
+						"postal_code": "58324"
+					},
+					"geo": {
+						"lat": 48.487,
+						"lng": -99.21
+					},
+					"phone": "701-555-0151",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1051",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1052",
+			"status": "active",
+			"name": {
+				"first": "Ruth",
+				"middle": "Ellen",
+				"last": "Langer",
+				"preferred": null
+			},
+			"contact": {
+				"email": "ruth.langer@larkridge.example",
+				"phone": "701-555-0152"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life"
+			],
+			"offices": [
+				{
+					"id": "OFC-2063",
+					"is_primary": true,
+					"label": "Rolla office",
+					"address": {
+						"line1": "14 Main Ave E",
+						"city": "Rolla",
+						"state": "ND",
+						"postal_code": "58367"
+					},
+					"geo": {
+						"lat": 48.858,
+						"lng": -99.618
+					},
+					"phone": "701-555-0152",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1052",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1053",
+			"status": "active",
+			"name": {
+				"first": "Peter",
+				"middle": "Olaf",
+				"last": "Sorum",
+				"preferred": null
+			},
+			"contact": {
+				"email": "peter.sorum@larkridge.example",
+				"phone": "701-555-0153"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2064",
+					"is_primary": true,
+					"label": "Walhalla office",
+					"address": {
+						"line1": "1104 Central Ave",
+						"city": "Walhalla",
+						"state": "ND",
+						"postal_code": "58282"
+					},
+					"geo": {
+						"lat": 48.923,
+						"lng": -97.918
+					},
+					"phone": "701-555-0153",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1053",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1054",
+			"status": "active",
+			"name": {
+				"first": "Anna",
+				"middle": "Beth",
+				"last": "Ressler",
+				"preferred": null
+			},
+			"contact": {
+				"email": "anna.ressler@larkridge.example",
+				"phone": "701-555-0154"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2065",
+					"is_primary": true,
+					"label": "Casselton office",
+					"address": {
+						"line1": "630 Front St",
+						"city": "Casselton",
+						"state": "ND",
+						"postal_code": "58012"
+					},
+					"geo": {
+						"lat": 46.901,
+						"lng": -97.211
+					},
+					"phone": "701-555-0154",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1054",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1055",
+			"status": "active",
+			"name": {
+				"first": "Mitchell",
+				"middle": "Ray",
+				"last": "Wanner",
+				"preferred": null
+			},
+			"contact": {
+				"email": "mitchell.wanner@larkridge.example",
+				"phone": "701-555-0155"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2066",
+					"is_primary": true,
+					"label": "Enderlin office",
+					"address": {
+						"line1": "302 Railway St",
+						"city": "Enderlin",
+						"state": "ND",
+						"postal_code": "58027"
+					},
+					"geo": {
+						"lat": 46.623,
+						"lng": -97.601
+					},
+					"phone": "701-555-0155",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1055",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1056",
+			"status": "active",
+			"name": {
+				"first": "Darla",
+				"middle": "Jean",
+				"last": "Olstad",
+				"preferred": null
+			},
+			"contact": {
+				"email": "darla.olstad@larkridge.example",
+				"phone": "701-555-0156"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop",
+				"auto"
+			],
+			"offices": [
+				{
+					"id": "OFC-2067",
+					"is_primary": true,
+					"label": "Kenmare office",
+					"address": {
+						"line1": "8 Central Ave",
+						"city": "Kenmare",
+						"state": "ND",
+						"postal_code": "58746"
+					},
+					"geo": {
+						"lat": 48.675,
+						"lng": -102.082
+					},
+					"phone": "701-555-0156",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1056",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1057",
+			"status": "active",
+			"name": {
+				"first": "Kevin",
+				"middle": "Lloyd",
+				"last": "Hoff",
+				"preferred": null
+			},
+			"contact": {
+				"email": "kevin.hoff@larkridge.example",
+				"phone": "701-555-0157"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2068",
+					"is_primary": true,
+					"label": "Velva office",
+					"address": {
+						"line1": "113 Main St",
+						"city": "Velva",
+						"state": "ND",
+						"postal_code": "58790"
+					},
+					"geo": {
+						"lat": 48.056,
+						"lng": -100.929
+					},
+					"phone": "701-555-0157",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1057",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1058",
+			"status": "active",
+			"name": {
+				"first": "Jill",
+				"middle": "Marie",
+				"last": "Ness",
+				"preferred": null
+			},
+			"contact": {
+				"email": "jill.ness@larkridge.example",
+				"phone": "701-555-0158"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"farm-ranch"
+			],
+			"offices": [
+				{
+					"id": "OFC-2069",
+					"is_primary": true,
+					"label": "Cooperstown office",
+					"address": {
+						"line1": "819 Burrell Ave",
+						"city": "Cooperstown",
+						"state": "ND",
+						"postal_code": "58425"
+					},
+					"geo": {
+						"lat": 47.444,
+						"lng": -98.124
+					},
+					"phone": "701-555-0158",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1058",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1059",
+			"status": "active",
+			"name": {
+				"first": "Roger",
+				"middle": "Dale",
+				"last": "Schlenker",
+				"preferred": null
+			},
+			"contact": {
+				"email": "roger.schlenker@larkridge.example",
+				"phone": "701-555-0159"
+			},
+			"lines_of_business": [
+				"farm-ranch",
+				"crop"
+			],
+			"offices": [
+				{
+					"id": "OFC-2070",
+					"is_primary": true,
+					"label": "McClusky office",
+					"address": {
+						"line1": "110 Main St",
+						"city": "McClusky",
+						"state": "ND",
+						"postal_code": "58463"
+					},
+					"geo": {
+						"lat": 47.486,
+						"lng": -100.443
+					},
+					"phone": "701-555-0159",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1059",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1060",
+			"status": "active",
+			"name": {
+				"first": "Ava",
+				"middle": "Claire",
+				"last": "Kraft",
+				"preferred": null
+			},
+			"contact": {
+				"email": "ava.kraft@larkridge.example",
+				"phone": "701-555-0160"
+			},
+			"lines_of_business": [
+				"auto",
+				"home",
+				"life",
+				"business"
+			],
+			"offices": [
+				{
+					"id": "OFC-2071",
+					"is_primary": true,
+					"label": "Bismarck office",
+					"address": {
+						"line1": "1100 E Century Ave",
+						"city": "Bismarck",
+						"state": "ND",
+						"postal_code": "58503"
+					},
+					"geo": {
+						"lat": 46.875,
+						"lng": -100.754
+					},
+					"phone": "701-555-0160",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1060",
+			"updated_at": "2026-12-01T06:00:00Z"
+		},
+		{
+			"id": "AGT-1061",
+			"status": "active",
+			"name": {
+				"first": "Benjamin",
+				"middle": "Carl",
+				"last": "Tollefson",
+				"preferred": "Ben"
+			},
+			"contact": {
+				"email": "benjamin.tollefson@larkridge.example",
+				"phone": "701-555-0161"
+			},
+			"lines_of_business": [
+				"auto",
+				"home"
+			],
+			"offices": [
+				{
+					"id": "OFC-2072",
+					"is_primary": true,
+					"label": "Fargo office",
+					"address": {
+						"line1": "5200 Veterans Blvd S",
+						"city": "Fargo",
+						"state": "ND",
+						"postal_code": "58104"
+					},
+					"geo": {
+						"lat": 46.824,
+						"lng": -96.838
+					},
+					"phone": "701-555-0161",
+					"hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m."
+				}
+			],
+			"google_business_profile_id": "mock-gbp-1061",
+			"updated_at": "2026-12-01T06:00:00Z"
+		}
+	]
+}

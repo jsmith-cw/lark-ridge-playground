@@ -1,0 +1,27 @@
+/* Our team: a responsive grid of cards, one column on phones. */
+.wp-block-agent-directory-team > * + * {
+	margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.wp-block-agent-directory-team__heading {
+	margin-block: 0;
+}
+
+.wp-block-agent-directory-team__intro {
+	max-width: 40rem;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.wp-block-agent-directory-team__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+	gap: var(--wp--preset--spacing--40);
+	margin: var(--wp--preset--spacing--40) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Editor: center the + button in its grid cell. */
+.wp-block-agent-directory-team__grid > .block-list-appender {
+	align-self: center;
+}

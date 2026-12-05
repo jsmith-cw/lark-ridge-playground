@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-label="Illustration of a barn and grain bin on the horizon">
+<rect width="1120" height="320" fill="#a9d4e6"/>
+<path d="M0 220 Q320 172 600 208 T1120 196 V320 H0 Z" fill="#485669"/>
+<path d="M0 264 Q360 232 1120 256 V320 H0 Z" fill="#19273a"/>
+<path d="M760 208 V140 L800 112 L840 140 V208 Z" fill="#a7491f"/>
+<path d="M786 208 V176 H814 V208" fill="#19273a"/>
+<rect x="852" y="124" width="32" height="84" rx="16" fill="#ffffff"/>
+<rect x="896" y="148" width="24" height="60" rx="12" fill="#ffffff"/>
+</svg>

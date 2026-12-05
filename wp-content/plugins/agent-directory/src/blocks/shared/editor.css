@@ -1,0 +1,34 @@
+/*
+ * Editor-only notes and badges shared by the profile blocks. Admin colors,
+ * not theme tokens, so they read as editor UI rather than page content.
+ */
+.agent-directory-editor-note {
+	margin: 0 0 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border-left: 4px solid var(--wp-admin-theme-color, #3858e9);
+	background: #f0f6fc;
+	color: #1e1e1e;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.agent-directory-editor-note.is-warning {
+	border-left-color: #bd8600;
+	background: #fcf9e8;
+}
+
+.agent-directory-sample-badge {
+	display: inline-block;
+	padding: 0.125rem 0.5rem;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.6;
+	text-transform: uppercase;
+	vertical-align: middle;
+}

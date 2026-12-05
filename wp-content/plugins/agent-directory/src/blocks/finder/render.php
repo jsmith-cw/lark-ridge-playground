@@ -1,0 +1,246 @@
+<?php
+/**
+ * Agent finder block: server render.
+ *
+ * Everything visitors see is drawn here, from Search\Finder, for the search
+ * in the page URL (?q=, and ?radius= when it isn't the default). So a shared
+ * or redirected link such as /find-an-agent/?q=justin shows its results with
+ * no JavaScript. view.js then fetches this same markup for each new search
+ * and swaps in the results region, keeping the URL in step.
+ *
+ * @package AgentDirectory
+ *
+ * @var array    $attributes Block attributes.
+ * @var string   $content    Inner content (none).
+ * @var WP_Block $block      Block instance.
+ */
+
+use AgentDirectory\Plugin;
+use AgentDirectory\Search\Finder;
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- A public, read-only search form.
+$agent_finder_default_radius = Finder::radius( $attributes['defaultRadius'] ?? Finder::DEFAULT_RADIUS );
+$agent_finder_query          = isset( $_GET['q'] ) && is_string( $_GET['q'] ) ? Finder::clean_query( wp_unslash( $_GET['q'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_query strips tags and trims.
+$agent_finder_radius         = isset( $_GET['radius'] ) && is_string( $_GET['radius'] ) ? Finder::radius( wp_unslash( $_GET['radius'] ), $agent_finder_default_radius ) : $agent_finder_default_radius; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Snapped to an offered value.
+// phpcs:enable
+
+$agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius );
+$agent_finder_action  = is_singular() ? (string) get_permalink() : Plugin::finder_url();
+$agent_finder_id      = wp_unique_id( 'agent-finder-' );
+$agent_finder_show_rd = ! empty( $attributes['showRadius'] );
+
+/**
+ * A finder URL for another search, keeping the default radius out of the URL.
+ */
+$agent_finder_url = static function ( string $query, ?int $radius = null ) use ( $agent_finder_action, $agent_finder_default_radius ): string {
+	$args = array( 'q' => $query );
+	if ( null !== $radius && $radius !== $agent_finder_default_radius ) {
+		$args['radius'] = $radius;
+	}
+	return add_query_arg( array_map( 'rawurlencode', $args ), $agent_finder_action );
+};
+
+/**
+ * One agent card.
+ */
+$agent_finder_card = static function ( array $item ): string {
+	// Near a place, the distance is the reason; for a name, the matching rule is.
+	$by_place = 'nearby' === $item['match'];
+	$badge    = $by_place ? $item['distance_label'] : $item['why'];
+	$place    = $item['town'];
+	if ( ! $by_place && '' !== $item['distance_label'] ) {
+		$place .= ' · ' . $item['distance_label'];
+	}
+
+	ob_start();
+	?>
+	<li class="agent-card agent-card--<?php echo esc_attr( $item['match'] ); ?>">
+		<h3 class="agent-card__name">
+			<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['name'] ); ?><span class="agent-finder__sr-only">, <?php echo esc_html( $item['town'] ); ?></span></a>
+		</h3>
+		<p class="agent-card__why"><span class="agent-card__badge"><?php echo esc_html( $badge ); ?></span></p>
+		<p class="agent-card__place"><?php echo esc_html( $place ); ?></p>
+		<?php if ( $item['other_towns'] ) : ?>
+			<p class="agent-card__also">
+				<?php
+				/* translators: %s: comma-separated list of towns. */
+				echo esc_html( sprintf( __( 'Also in %s', 'agent-directory' ), implode( ', ', $item['other_towns'] ) ) );
+				?>
+			</p>
+		<?php endif; ?>
+		<?php if ( '' !== $item['lines'] ) : ?>
+			<p class="agent-card__lines"><span class="agent-finder__sr-only"><?php esc_html_e( 'Lines of business:', 'agent-directory' ); ?> </span><?php echo esc_html( $item['lines'] ); ?></p>
+		<?php endif; ?>
+		<?php if ( '' !== $item['phone_link'] ) : ?>
+			<p class="agent-card__phone"><a href="<?php echo esc_url( $item['phone_link'], array( 'tel' ) ); ?>"><?php echo esc_html( $item['phone'] ); ?></a></p>
+		<?php endif; ?>
+	</li>
+	<?php
+	return (string) ob_get_clean();
+};
+
+// What screen readers hear after an in-place search: the heading, plus any suggestions that follow.
+$agent_finder_announce = $agent_finder['summary'];
+if ( '' !== $agent_finder_announce && ! preg_match( '/[.!?]$/u', $agent_finder_announce ) ) {
+	$agent_finder_announce .= '.';
+}
+if ( 'results' === $agent_finder['status'] && $agent_finder['message'] ) {
+	$agent_finder_announce .= ' ' . $agent_finder['message'];
+}
+if ( $agent_finder['suggestions'] ) {
+	$agent_finder_announce .= ' ' . sprintf(
+		/* translators: %d: number of suggested agents. */
+		_n( '%d suggestion follows.', '%d suggestions follow.', count( $agent_finder['suggestions'] ), 'agent-directory' ),
+		count( $agent_finder['suggestions'] )
+	);
+}
+if ( $agent_finder['alternatives'] ) {
+	$agent_finder_announce .= ' ' . implode( '. ', array_column( $agent_finder['alternatives'], 'label' ) ) . '.';
+}
+
+$agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-finder' ) );
+?>
+<div <?php echo $agent_finder_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core-escaped wrapper attributes. ?>>
+	<div
+		class="agent-finder__search"
+		data-wp-interactive="agent-directory/finder"
+		<?php
+		echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core.
+			array(
+				'live'          => ! empty( $attributes['searchAsYouType'] ),
+				'defaultRadius' => $agent_finder_default_radius,
+			)
+		);
+		?>
+		data-wp-on-window--popstate="callbacks.syncFromUrl"
+	>
+		<?php if ( '' !== trim( (string) ( $attributes['prompt'] ?? '' ) ) ) : ?>
+			<p class="agent-finder__prompt" id="<?php echo esc_attr( $agent_finder_id ); ?>-prompt"><?php echo wp_kses( $attributes['prompt'], array() ); ?></p>
+		<?php endif; ?>
+		<form
+			class="agent-finder__form"
+			role="search"
+			method="get"
+			action="<?php echo esc_url( $agent_finder_action ); ?>"
+			aria-label="<?php esc_attr_e( 'Find an agent', 'agent-directory' ); ?>"
+			data-wp-on--submit="actions.submit"
+		>
+			<div class="agent-finder__field agent-finder__field--query">
+				<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-q"><?php echo esc_html( $attributes['label'] ?? '' ); ?></label>
+				<input
+					class="agent-finder__input"
+					id="<?php echo esc_attr( $agent_finder_id ); ?>-q"
+					type="search"
+					name="q"
+					value="<?php echo esc_attr( $agent_finder_query ); ?>"
+					maxlength="<?php echo (int) Finder::MAX_LENGTH; ?>"
+					autocomplete="off"
+					autocapitalize="words"
+					spellcheck="false"
+					enterkeyhint="search"
+					<?php if ( '' !== trim( (string) ( $attributes['prompt'] ?? '' ) ) ) : ?>
+						aria-describedby="<?php echo esc_attr( $agent_finder_id ); ?>-prompt"
+					<?php endif; ?>
+					data-wp-on--input="actions.type"
+				/>
+			</div>
+			<?php if ( $agent_finder_show_rd ) : ?>
+				<div class="agent-finder__field agent-finder__field--radius">
+					<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-radius"><?php esc_html_e( 'Distance from a town or ZIP', 'agent-directory' ); ?></label>
+					<select class="agent-finder__input" id="<?php echo esc_attr( $agent_finder_id ); ?>-radius" name="radius" data-wp-on--change="actions.changeRadius">
+						<?php foreach ( Finder::RADIUS_OPTIONS as $agent_finder_option ) : ?>
+							<option value="<?php echo (int) $agent_finder_option; ?>" <?php selected( $agent_finder_option, $agent_finder_radius ); ?>>
+								<?php
+								/* translators: %d: miles. */
+								echo esc_html( sprintf( __( 'Within %d miles', 'agent-directory' ), $agent_finder_option ) );
+								?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+			<?php endif; ?>
+			<button class="agent-finder__button wp-element-button" type="submit"><?php echo esc_html( $attributes['buttonText'] ?? __( 'Search', 'agent-directory' ) ); ?></button>
+		</form>
+		<p class="agent-finder__sr-only" role="status" aria-live="polite" aria-atomic="true" data-wp-text="state.announcement"></p>
+	</div>
+
+	<div
+		class="agent-finder__results"
+		data-wp-interactive="agent-directory/finder"
+		data-wp-router-region="agent-directory/finder"
+		data-wp-bind--aria-busy="state.busy"
+		data-status="<?php echo esc_attr( $agent_finder['status'] ); ?>"
+		data-announce="<?php echo esc_attr( $agent_finder_announce ); ?>"
+	>
+		<?php if ( 'results' === $agent_finder['status'] ) : ?>
+			<h2 class="agent-finder__summary" tabindex="-1" data-finder-summary><?php echo esc_html( $agent_finder['summary'] ); ?></h2>
+			<?php if ( 'departed' === $agent_finder['mode'] || $agent_finder['widened'] ) : ?>
+				<p class="agent-finder__notice"><?php echo esc_html( $agent_finder['message'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( 'name' === $agent_finder['mode'] ) : ?>
+				<p class="agent-finder__note">
+					<?php
+					echo esc_html(
+						$agent_finder['place']
+							/* translators: %s: town. */
+							? sprintf( __( 'Every agent whose name could match, closest to %s first. Pick the one you mean.', 'agent-directory' ), $agent_finder['place']['label'] )
+							: __( 'Every agent whose name could match, best match first. Pick the one you mean.', 'agent-directory' )
+					);
+					?>
+				</p>
+			<?php else : ?>
+				<p class="agent-finder__note"><?php esc_html_e( 'Nearest first, measured in a straight line to each agent’s closest office.', 'agent-directory' ); ?></p>
+			<?php endif; ?>
+			<ol class="agent-finder__list" role="list">
+				<?php
+				foreach ( $agent_finder['results'] as $agent_finder_item ) {
+					echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+				}
+				?>
+			</ol>
+			<?php if ( $agent_finder['suggestions'] ) : ?>
+				<section class="agent-finder__also" aria-labelledby="<?php echo esc_attr( $agent_finder_id ); ?>-also">
+					<h3 class="agent-finder__subhead" id="<?php echo esc_attr( $agent_finder_id ); ?>-also"><?php esc_html_e( 'Did you mean', 'agent-directory' ); ?></h3>
+					<p class="agent-finder__note"><?php esc_html_e( 'Close to what you typed, but not a match. Check the spelling or middle name before you choose.', 'agent-directory' ); ?></p>
+					<ul class="agent-finder__list agent-finder__list--suggestions" role="list">
+						<?php
+						foreach ( $agent_finder['suggestions'] as $agent_finder_item ) {
+							echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+						}
+						?>
+					</ul>
+				</section>
+			<?php endif; ?>
+		<?php elseif ( 'empty' !== $agent_finder['status'] ) : ?>
+			<div class="agent-finder__none">
+				<h2 class="agent-finder__summary" tabindex="-1" data-finder-summary><?php echo esc_html( $agent_finder['summary'] ); ?></h2>
+				<?php if ( $agent_finder['message'] ) : ?>
+					<p class="agent-finder__note"><?php echo esc_html( $agent_finder['message'] ); ?></p>
+				<?php endif; ?>
+				<?php if ( $agent_finder['alternatives'] ) : ?>
+					<ul class="agent-finder__actions" role="list">
+						<?php foreach ( $agent_finder['alternatives'] as $agent_finder_alternative ) : ?>
+							<li>
+								<a class="wp-element-button" href="<?php echo esc_url( $agent_finder_url( $agent_finder_alternative['query'], $agent_finder_radius ) ); ?>" data-wp-on--click="actions.follow"><?php echo esc_html( $agent_finder_alternative['label'] ); ?></a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+				<?php if ( $agent_finder['suggestions'] ) : ?>
+					<ul class="agent-finder__list agent-finder__list--suggestions" role="list">
+						<?php
+						foreach ( $agent_finder['suggestions'] as $agent_finder_item ) {
+							echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+						}
+						?>
+					</ul>
+				<?php endif; ?>
+				<?php if ( '' !== trim( (string) ( $attributes['noResultsHelp'] ?? '' ) ) ) : ?>
+					<p class="agent-finder__help"><?php echo esc_html( $attributes['noResultsHelp'] ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+	</div>
+</div>

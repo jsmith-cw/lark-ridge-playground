@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/team-member",
+  "version": "0.1.0",
+  "title": "Team member",
+  "category": "agent-directory",
+  "icon": "id",
+  "description": "One person on the team: name, role, phone and an optional portrait. Without a portrait, their initials are shown.",
+  "textdomain": "agent-directory",
+  "parent": [
+    "agent-directory/team"
+  ],
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "role": {
+      "type": "string",
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "agent-directory/showPhones"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

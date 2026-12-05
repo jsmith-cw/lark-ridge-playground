@@ -1,0 +1,16 @@
+/* The Review panel in the editor sidebar. Admin colors come from core. */
+.agent-directory-review__text,
+.agent-directory-review__status,
+.agent-directory-review__meta {
+	margin: 0;
+}
+
+.agent-directory-review__meta {
+	color: #757575;
+	font-size: 12px;
+}
+
+.agent-directory-review input[readonly] {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12px;
+}

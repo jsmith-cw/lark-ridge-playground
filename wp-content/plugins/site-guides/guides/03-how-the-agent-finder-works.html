@@ -1,0 +1,71 @@
+<!--
+Title: How the agent finder works
+Summary: The rules the finder follows when someone searches by name, town or ZIP code, in plain language.
+-->
+<!-- wp:paragraph -->
+<p>Find an agent is one search box. Visitors type a name, a town or a ZIP code, and the finder lists every agent who might be the one they mean, with the reason each one matched. It never guesses, so nobody is sent to the wrong agent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Try it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open <a href="/find-an-agent/?q=john+olson">Find an agent, searching for John Olson</a>. Two agents share that name. Both are listed, each with their town.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search <strong>Bill Hagen</strong>, then <strong>William Hagen</strong>, then <strong>Will Hagen</strong>. All three find the same agent: the agent system says William goes by Bill, and the finder knows Will is short for William.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search <strong>J</strong>. Every agent whose first or last name starts with J is listed. All of them, never a partial list.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search <strong>Jstin</strong>. Nobody matches exactly, so the finder asks: did you mean Justin Berg?</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search <strong>Minot</strong>, or a ZIP code such as <strong>58103</strong>. Agents are listed nearest first, with the distance to their office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search <strong>Dale Kvamme</strong>. He has left Lark Ridge, so the finder says so and lists the agents nearest his old office.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The rules, in short</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A name matches the name an agent goes by, their legal first name, a common nickname, or their middle name for people who go by it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The start of a name is enough: “Jus” finds Justin, Justine and Justus.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Small typos are forgiven in longer names. Short names have to be exact, so Moe never turns into Joe.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Close spellings and different middle names are offered under <strong>Did you mean</strong>, after the real matches, never mixed in with them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>A town or ZIP code searches within 25 miles. If nobody is that close, the search widens to 50 miles, then 100, and says so.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Only active agents with a published page are shown.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What you’ll see</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Each result says why it matched (“Nickname: Will for William”, or a distance to the nearest office), lists the agent’s towns and lines of business, and has a phone number to tap. Every search has its own address, so you can share it, bookmark it or link to it from a campaign.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Change the finder</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The finder is a block on the <a href="/wp-admin/admin.php?page=start-here&amp;open=page:find-an-agent">Find an agent page</a>. Select it to change the prompt and button, the starting distance, whether visitors can change the distance, whether results update as they type, and the tips shown when nothing is found.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why it matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two agents with the same name, an agent everyone calls by a nickname, a name typed from memory: these are the searches that most often send visitors to the wrong agent. Each rule here is written down and tested. A test plan lists dozens of real searches, including every case above, with the exact results expected, and the finder passes all of them.</p>
+<!-- /wp:paragraph -->
