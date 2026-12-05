@@ -359,3 +359,18 @@ a:where(:not(.wp-element-button)):hover {
 		animation-duration: 0.01ms !important;
 	}
 }
+
+/*
+ * Pattern placeholder images (assets/images/placeholder-*.svg) have no
+ * background, because an image can't read the active look's colors. These
+ * rules fill the space behind them from the look instead. They match the
+ * placeholder files only, so a photo an editor puts in their place is never
+ * affected. The wide one sits behind hero text, so it takes the darker tint.
+ */
+img[src*="/lark-ridge/assets/images/placeholder-portrait.svg"],
+img[src*="/lark-ridge/assets/images/placeholder-photo.svg"] {
+	background-color: var(--wp--preset--color--base-2);
+}
+img[src*="/lark-ridge/assets/images/placeholder-wide.svg"] {
+	background-color: var(--wp--preset--color--border);
+}
