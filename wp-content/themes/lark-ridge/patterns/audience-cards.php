@@ -5,25 +5,21 @@
  * Categories: lark-ridge-sections
  * Keywords: audience, cards, farm, ranch, home, auto, business
  * Viewport width: 1400
- * Description: Three doorways into the site: Farm and ranch (the largest), Home and auto, and Business. Use it on the home page or anywhere visitors need to choose their path.
+ * Description: Three doorways into the site as filled tiles with layered shapes: Farm and ranch, Home and auto, and Business. Use it on the home page or anywhere visitors need to choose their path. Each tile's color is its style (Deep, Warm or Bright) and its shapes are under Background shapes.
  *
  * @package lark-ridge
  */
 
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Who we cover"},"align":"full","className":"is-style-section-soft","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"75rem"},"templateLock":"contentOnly"} -->
-<section class="wp-block-group alignfull is-style-section-soft" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Who we cover"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"75rem"},"templateLock":"contentOnly"} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading -->
 <h2 class="wp-block-heading">Who we cover</h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"58%","className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
-<div class="wp-block-column is-style-card" style="flex-basis:58%"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/farm-yard.svg' ) ); ?>" alt="Illustration of a barn and grain bin on the horizon"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:heading {"level":3,"fontSize":"x-large"} -->
-<h3 class="wp-block-heading has-x-large-font-size">Farm and ranch</h3>
+<!-- wp:group {"metadata":{"name":"Tiles"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group"><!-- wp:group {"metadata":{"name":"Farm and ranch"},"className":"is-style-tile-deep has-shapes-fields","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-deep has-shapes-fields"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Farm and ranch</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -33,11 +29,10 @@
 <!-- wp:paragraph -->
 <p><a href="/farm-and-ranch/">Farm and ranch coverage</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column -->
+<!-- /wp:group -->
 
-<!-- wp:column {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"metadata":{"name":"Home and auto"},"className":"is-style-tile-warm has-shapes-rooflines","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-warm has-shapes-rooflines"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Home and auto</h3>
 <!-- /wp:heading -->
 
@@ -50,8 +45,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"metadata":{"name":"Business"},"className":"is-style-tile-bright has-shapes-main-street","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-bright has-shapes-main-street"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Business</h3>
 <!-- /wp:heading -->
 
@@ -63,6 +58,5 @@
 <p><a href="/business/">Business coverage</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></section>
+<!-- /wp:group --></section>
 <!-- /wp:group -->

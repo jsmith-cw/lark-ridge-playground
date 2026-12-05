@@ -22,6 +22,7 @@ final class Enrichment {
 		add_filter( 'render_block_core/group', array( self::class, 'skip_empty_section' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_data' ) );
 		add_filter( 'block_categories_all', array( self::class, 'block_category' ) );
+		add_action( 'init', array( ProfileSections::class, 'register' ) );
 	}
 
 	/**

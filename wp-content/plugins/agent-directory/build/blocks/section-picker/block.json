@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "agent-directory/section-picker",
+  "version": "0.1.0",
+  "title": "Add to this profile",
+  "category": "agent-directory",
+  "icon": "insert",
+  "description": "Shows the profile sections, such as Quick facts and Client stories, so you can add one with a click. It shows only in the editor, never on the live page.",
+  "keywords": [
+    "section",
+    "pattern",
+    "add",
+    "facts",
+    "stories",
+    "questions"
+  ],
+  "textdomain": "agent-directory",
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

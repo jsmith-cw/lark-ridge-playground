@@ -27,6 +27,17 @@ defined( 'ABSPATH' ) || exit;
  * The agent's details sit in groups named "From agent system", holding core
  * blocks bound to agent-directory/agent-data. The title line between them is
  * a plain paragraph Marketing can change, so it sits outside those groups.
+ * Those groups are locked (templateLock "all"), so their lines and buttons
+ * can't be deleted or added to, even while the header is open for editing.
+ *
+ * The header is written as an instance of the Agent header pattern
+ * (metadata.patternName), the same markup core makes when the pattern is
+ * inserted. WordPress 7.1 treats it as a content-only section: text and the
+ * photo edit in place, while layout and styles take a deliberate step
+ * (double-click, or Edit pattern in the toolbar).
+ *
+ * About the agent ends with the "Add to this profile" block, which offers the
+ * profile section patterns in the editor and prints nothing on the page.
  *
  * It's inserted once, when the sync first creates the agent, and never again;
  * after that the content belongs to the editors. The header is registered as
@@ -168,7 +179,8 @@ final class ProfileContent {
 			'is-style-section-soft ' . self::HEADER_CLASS,
 			'60',
 			$row,
-			'header'
+			'header',
+			self::PATTERN
 		);
 	}
 
@@ -195,7 +207,7 @@ final class ProfileContent {
 				'paragraph',
 				array( 'placeholder' => __( 'Introduce this agent: who they help, where, and what they are known for.', 'agent-directory' ) ),
 				'<p></p>'
-			) . "\n</div>"
+			) . "\n\n" . self::block( 'agent-directory/section-picker', array() ) . "\n</div>"
 		);
 		return self::section( __( 'About the agent', 'agent-directory' ), self::CONTENT_CLASS, '70', $column );
 	}
@@ -220,10 +232,15 @@ final class ProfileContent {
 	 * @param string $space     Spacing preset for the padding.
 	 * @param string $inner     Inner blocks.
 	 * @param string $tag_name  HTML element.
+	 * @param string $pattern   Pattern this section is an instance of, making it content-only in the editor.
 	 */
-	private static function section( string $name, string $classes, string $space, string $inner, string $tag_name = 'div' ): string {
+	private static function section( string $name, string $classes, string $space, string $inner, string $tag_name = 'div', string $pattern = '' ): string {
+		$metadata = array( 'name' => $name );
+		if ( '' !== $pattern ) {
+			$metadata['patternName'] = $pattern;
+		}
 		$attrs = array(
-			'metadata'  => array( 'name' => $name ),
+			'metadata'  => $metadata,
 			'align'     => 'full',
 			'className' => $classes,
 			'style'     => array(
@@ -249,6 +266,7 @@ final class ProfileContent {
 
 	/**
 	 * A group of bound blocks. The class name lets the editor badge it "From agent system".
+	 * Locked, so its lines can't be deleted or added to in the editor.
 	 *
 	 * @param string[] $inner Inner blocks.
 	 */
@@ -256,10 +274,11 @@ final class ProfileContent {
 		return self::block(
 			'group',
 			array(
-				'metadata'  => array( 'name' => __( 'From agent system', 'agent-directory' ) ),
-				'className' => 'agent-directory-synced',
-				'style'     => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|20' ) ),
-				'layout'    => array( 'type' => 'default' ),
+				'metadata'     => array( 'name' => __( 'From agent system', 'agent-directory' ) ),
+				'className'    => 'agent-directory-synced',
+				'style'        => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|20' ) ),
+				'layout'       => array( 'type' => 'default' ),
+				'templateLock' => 'all',
 			),
 			"<div class=\"wp-block-group agent-directory-synced\">\n" . implode( "\n\n", $inner ) . "\n</div>"
 		);

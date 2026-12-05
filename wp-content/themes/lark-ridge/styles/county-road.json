@@ -64,6 +64,23 @@
 			"heading": {
 				"weight": "700",
 				"stretch": "87.5%"
+			},
+			"tile": {
+				"deep": {
+					"background": "var(--wp--preset--color--contrast)",
+					"text": "var(--wp--preset--color--base)",
+					"ink": "var(--wp--preset--color--accent-2)"
+				},
+				"warm": {
+					"background": "var(--wp--preset--color--accent-2)",
+					"text": "var(--wp--preset--color--contrast)",
+					"ink": "var(--wp--preset--color--contrast)"
+				},
+				"bright": {
+					"background": "var(--wp--preset--color--base-2)",
+					"text": "var(--wp--preset--color--contrast)",
+					"ink": "var(--wp--preset--color--accent)"
+				}
 			}
 		},
 		"spacing": {

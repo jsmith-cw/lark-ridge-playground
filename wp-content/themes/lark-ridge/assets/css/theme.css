@@ -344,6 +344,146 @@ a:where(:not(.wp-element-button)):hover {
 	border-block-start: 1px solid var(--wp--preset--color--border);
 }
 
+/*
+ * Tiles: the Deep, Warm and Bright tile styles on the Group block
+ * (styles/blocks/tile-*.json). Each look sets the three tile colors in
+ * theme.json custom.tile, because County Road's accent is too close to its
+ * dark brown to tell two tiles apart. --lr-on is the tile's text color and
+ * --lr-shapes-ink the color its background shapes are drawn in.
+ */
+.is-style-tile-deep {
+	--lr-on: var(--wp--custom--tile--deep--text);
+	--lr-shapes-ink: var(--wp--custom--tile--deep--ink);
+}
+
+.is-style-tile-warm {
+	--lr-on: var(--wp--custom--tile--warm--text);
+	--lr-shapes-ink: var(--wp--custom--tile--warm--ink);
+}
+
+.is-style-tile-bright {
+	--lr-on: var(--wp--custom--tile--bright--text);
+	--lr-shapes-ink: var(--wp--custom--tile--bright--ink);
+}
+
+.is-style-section-dark {
+	--lr-on: var(--wp--custom--band--text);
+	--lr-shapes-ink: var(--wp--custom--band--action);
+}
+
+/* The global button focus ring is the dark text color, which disappears on a deep tile or a dark band. */
+:is([class*="is-style-tile-"], .is-style-section-dark) .wp-element-button:focus-visible {
+	outline-color: var(--lr-on);
+}
+
+/* Tile type: italic headings, and body copy a little tighter than the page's 1.6. */
+[class*="is-style-tile-"] :is(h2, h3, h4) {
+	font-style: italic;
+}
+
+[class*="is-style-tile-"] :is(p, li) {
+	line-height: 1.45;
+}
+
+[class*="is-style-tile-"] a:where(:not(.wp-element-button)) {
+	font-weight: 600;
+}
+
+/* A tile's closing link ("Business coverage") gets an arrow, hidden from screen readers. */
+[class*="is-style-tile-"] > p:last-child > a:only-child::after {
+	content: "\00a0\2192" / "";
+}
+
+/* Inside a tile, the outline button follows the tile's text color. */
+[class*="is-style-tile-"] .wp-block-button.is-style-outline .wp-element-button {
+	background: transparent;
+	color: var(--lr-on);
+}
+
+/*
+ * Tiles with shapes in a row (a grid Group): on wide screens they stretch
+ * taller, so the shapes get open space. Headings line up across the row
+ * below the shapes, and the closing links line up along the bottom. Tiles
+ * without shapes keep their natural height.
+ */
+@media (min-width: 1024px) {
+	.is-layout-grid > [class*="is-style-tile-"][class*="has-shapes-"] {
+		display: flex;
+		flex-direction: column;
+		min-height: 30rem;
+		padding: var(--wp--preset--spacing--60);
+	}
+
+	.is-layout-grid > [class*="is-style-tile-"][class*="has-shapes-"] > :first-child {
+		margin-block-start: 12rem;
+	}
+
+	.is-layout-grid > [class*="is-style-tile-"][class*="has-shapes-"] > :last-child {
+		margin-block-start: auto;
+		padding-block-start: var(--wp--preset--spacing--30);
+	}
+}
+
+/*
+ * Background shapes (the dropdown in a Group's settings, assets/js/
+ * background-shapes.js): layered field, roofline or Main Street shapes in
+ * the top right corner. Each set is one SVG used as a mask, painted in
+ * --lr-shapes-ink, so it follows the tile and the look. Only ::before is
+ * used, because the editor draws its selection outline with ::after.
+ *
+ * The words never sit on the shapes: the block's first child is pushed
+ * below them, unless the block is wide enough (64rem) for the words to sit
+ * beside them on the left.
+ */
+/* Default ink for a Group with no tile or band style; :where() lets those styles set their own. */
+:where([class*="has-shapes-"]) {
+	--lr-shapes-ink: var(--wp--preset--color--accent-2);
+}
+
+[class*="has-shapes-"] {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	container-type: inline-size;
+}
+
+[class*="has-shapes-"]::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: 0;
+	width: min(22rem, 100%);
+	aspect-ratio: 2 / 1;
+	background-color: var(--lr-shapes-ink);
+	-webkit-mask: var(--lr-shapes) top right / contain no-repeat;
+	mask: var(--lr-shapes) top right / contain no-repeat;
+	pointer-events: none;
+}
+
+.has-shapes-fields {
+	--lr-shapes: url("../images/shapes/fields.svg");
+}
+
+.has-shapes-rooflines {
+	--lr-shapes: url("../images/shapes/rooflines.svg");
+}
+
+.has-shapes-main-street {
+	--lr-shapes: url("../images/shapes/main-street.svg");
+}
+
+/* .wp-block-group outranks core's flow-layout rule that zeroes a first child's top margin. */
+.wp-block-group[class*="has-shapes-"] > :first-child {
+	margin-block-start: calc(min(9rem, 50cqi) + 1rem);
+}
+
+@container (min-width: 64rem) {
+	.wp-block-group[class*="has-shapes-"] > :first-child {
+		margin-block-start: 0;
+	}
+}
+
 /* Quotes: no side stripe. */
 .wp-block-quote {
 	border: 0;

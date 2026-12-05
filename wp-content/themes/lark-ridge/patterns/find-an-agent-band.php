@@ -5,15 +5,15 @@
  * Categories: lark-ridge-sections, call-to-action
  * Keywords: agent, find, search, finder, locator
  * Viewport width: 1400
- * Description: A short invitation to search for a local agent, with a button that opens the agent finder. Use it near the end of a page, or anywhere you want to send people to an agent.
+ * Description: A short invitation to search for a local agent, on a Bright tile with field shapes, with a button that opens the agent finder. Use it near the end of a page, or anywhere you want to send people to an agent.
  *
  * @package lark-ridge
  */
 
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Find an agent"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"75rem"},"templateLock":"contentOnly"} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"constrained","contentSize":"36rem","justifyContent":"left"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"metadata":{"name":"Tile"},"className":"is-style-tile-bright has-shapes-fields","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-bright has-shapes-fields"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"constrained","contentSize":"36rem","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
 <h2 class="wp-block-heading">Find your local agent</h2>
 <!-- /wp:heading -->

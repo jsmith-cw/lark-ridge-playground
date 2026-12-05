@@ -13,7 +13,7 @@ namespace LarkRidge;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 /**
  * Theme supports and the shared stylesheet for front end and editor.
@@ -62,6 +62,23 @@ function enqueue_editor_assets(): void {
 	wp_set_script_translations( 'lark-ridge-starter-template', 'lark-ridge' );
 }
 add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_assets' );
+
+/**
+ * Every block editor (pages, posts, agents, the Site Editor): the
+ * "Background shapes" dropdown for Group blocks (see the script for how
+ * it stores the choice).
+ */
+function enqueue_background_shapes_control(): void {
+	wp_enqueue_script(
+		'lark-ridge-background-shapes',
+		get_theme_file_uri( 'assets/js/background-shapes.js' ),
+		array( 'wp-hooks', 'wp-compose', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n' ),
+		VERSION,
+		true
+	);
+	wp_set_script_translations( 'lark-ridge-background-shapes', 'lark-ridge' );
+}
+add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_background_shapes_control' );
 
 /**
  * Plain-language descriptions for the page templates, shown where a marketer

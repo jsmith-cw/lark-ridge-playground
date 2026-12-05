@@ -38,10 +38,10 @@
 <h2 class="wp-block-heading">How the checkup works</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"fontSize":"xx-large","textColor":"accent","style":{"typography":{"lineHeight":"1"}}} -->
-<p class="has-accent-color has-text-color has-xx-large-font-size" style="line-height:1">1</p>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group"><!-- wp:group {"metadata":{"name":"Step 1"},"className":"is-style-tile-deep","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-deep"><!-- wp:paragraph {"fontSize":"xx-large","style":{"typography":{"lineHeight":"1"}}} -->
+<p class="has-xx-large-font-size" style="line-height:1">1</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
@@ -53,9 +53,9 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"fontSize":"xx-large","textColor":"accent","style":{"typography":{"lineHeight":"1"}}} -->
-<p class="has-accent-color has-text-color has-xx-large-font-size" style="line-height:1">2</p>
+<!-- wp:group {"metadata":{"name":"Step 2"},"className":"is-style-tile-warm","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-warm"><!-- wp:paragraph {"fontSize":"xx-large","style":{"typography":{"lineHeight":"1"}}} -->
+<p class="has-xx-large-font-size" style="line-height:1">2</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
@@ -67,9 +67,9 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"fontSize":"xx-large","textColor":"accent","style":{"typography":{"lineHeight":"1"}}} -->
-<p class="has-accent-color has-text-color has-xx-large-font-size" style="line-height:1">3</p>
+<!-- wp:group {"metadata":{"name":"Step 3"},"className":"is-style-tile-bright","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile-bright"><!-- wp:paragraph {"fontSize":"xx-large","style":{"typography":{"lineHeight":"1"}}} -->
+<p class="has-xx-large-font-size" style="line-height:1">3</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
