@@ -58,7 +58,7 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 					<?php foreach ( Offices::landmarks( $agent_directory_offices ) as $agent_directory_town ) : ?>
 						<g class="wp-block-agent-directory-office-map__city" aria-hidden="true">
 							<circle cx="<?php echo esc_attr( $agent_directory_town['x'] ); ?>" cy="<?php echo esc_attr( $agent_directory_town['y'] ); ?>" r="5" />
-							<text x="<?php echo esc_attr( $agent_directory_town['x'] + ( 'end' === $agent_directory_town['anchor'] ? -10 : 10 ) ); ?>" y="<?php echo esc_attr( $agent_directory_town['y'] ); ?>" text-anchor="<?php echo esc_attr( $agent_directory_town['anchor'] ); ?>" dominant-baseline="central"><?php echo esc_html( $agent_directory_town['name'] ); ?></text>
+							<text x="<?php echo esc_attr( $agent_directory_town['label_x'] ); ?>" y="<?php echo esc_attr( $agent_directory_town['label_y'] ); ?>" text-anchor="<?php echo esc_attr( $agent_directory_town['anchor'] ); ?>" dominant-baseline="central"><?php echo esc_html( $agent_directory_town['name'] ); ?></text>
 						</g>
 					<?php endforeach; ?>
 					<?php foreach ( $agent_directory_pins as $agent_directory_index => $agent_directory_pin ) : ?>

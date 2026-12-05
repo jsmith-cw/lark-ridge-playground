@@ -19,7 +19,7 @@ const SAMPLE = { rating: 4.8, review_count: 126 };
 export function Rating( { rating, count, showCount } ) {
 	const value = Number( rating ).toFixed( 1 );
 	return (
-		<>
+		<div className="wp-block-agent-directory-google-rating__badge">
 			<p className="wp-block-agent-directory-google-rating__score">
 				<span className="wp-block-agent-directory-google-rating__number">
 					{ value }
@@ -51,7 +51,7 @@ export function Rating( { rating, count, showCount } ) {
 						)
 					: __( 'Google rating', 'agent-directory' ) }
 			</p>
-		</>
+		</div>
 	);
 }
 

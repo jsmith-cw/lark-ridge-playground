@@ -257,6 +257,93 @@ a:where(:not(.wp-element-button)):hover {
 	margin-block-start: 0;
 }
 
+/*
+ * Agent profile. The agent sync writes three full-width sections into each
+ * profile (agent-directory ProfileContent): a soft header band, "About the
+ * agent", and "Visit the office". The template adds no padding of its own,
+ * so the header band meets the site header.
+ */
+.wp-block-post-content > .agent-profile-header:first-child,
+.wp-block-post-content > :is(.agent-profile-header, .agent-profile-content) + :is(.agent-profile-content, .agent-profile-office) {
+	margin-block-start: 0;
+}
+
+.agent-profile-header h1 {
+	margin: 0;
+}
+
+.agent-profile-header .agent-profile-title {
+	margin-block-start: var(--wp--preset--spacing--20);
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-profile-header .agent-profile-lines {
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/* Details wrap under the photo once there's less than 20rem beside it. */
+.agent-profile-header .wp-block-group:has(> .wp-block-post-featured-image) > .wp-block-group {
+	flex: 1 1 20rem;
+}
+
+/* Phone and email sit closer together when they wrap onto two lines. */
+.agent-profile-header .wp-block-buttons {
+	row-gap: 0;
+	column-gap: var(--wp--preset--spacing--40);
+}
+
+.agent-profile-header .wp-block-post-featured-image {
+	flex: none;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 50%;
+}
+
+/* No photo yet: the agent's initials (agent-directory Enrichment::initials_fallback). */
+.agent-profile-header .agent-directory-initials {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	background-color: var(--wp--preset--color--accent-2);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xx-large);
+	font-weight: var(--wp--custom--heading--weight);
+	line-height: 1;
+}
+
+@media (max-width: 599px) {
+	.agent-profile-header .wp-block-post-featured-image {
+		max-width: 6rem;
+		max-height: 6rem;
+	}
+
+	.agent-profile-header .agent-directory-initials {
+		font-size: var(--wp--preset--font-size--x-large);
+	}
+}
+
+/* A departed agent's notice (agent-directory Routing\Departed) sits above the header band, on the page's edges. */
+.agent-directory-departed {
+	padding: var(--wp--preset--spacing--30) var(--wp--style--root--padding-right) var(--wp--preset--spacing--30) var(--wp--style--root--padding-left);
+	border-block-end: 1px solid var(--wp--preset--color--border);
+}
+
+.agent-directory-departed p {
+	margin: 0;
+}
+
+.agent-directory-departed + .wp-block-post-content {
+	margin-block-start: 0;
+}
+
+/* A rule between the profile and its office, so the section reads as its own part. */
+.agent-profile-office {
+	border-block-start: 1px solid var(--wp--preset--color--border);
+}
+
 /* Quotes: no side stripe. */
 .wp-block-quote {
 	border: 0;

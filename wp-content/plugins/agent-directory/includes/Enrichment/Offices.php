@@ -54,41 +54,130 @@ final class Offices {
 		array( 45.935, -104.05 ),
 	);
 
-	/** Larger towns drawn faintly for orientation, [lat, lng]. */
+	/**
+	 * Larger towns drawn faintly for orientation: [lat, lng, preferred label side].
+	 * Bismarck's label goes under its dot, so it clears both Dickinson's and Jamestown's.
+	 */
 	private const LANDMARKS = array(
-		'Williston'   => array( 48.147, -103.618 ),
-		'Minot'       => array( 48.233, -101.296 ),
-		'Dickinson'   => array( 46.879, -102.789 ),
-		'Bismarck'    => array( 46.808, -100.784 ),
-		'Jamestown'   => array( 46.911, -98.708 ),
-		'Grand Forks' => array( 47.925, -97.033 ),
-		'Fargo'       => array( 46.877, -96.79 ),
+		'Williston'   => array( 48.147, -103.618, '' ),
+		'Minot'       => array( 48.233, -101.296, '' ),
+		'Dickinson'   => array( 46.879, -102.789, '' ),
+		'Bismarck'    => array( 46.808, -100.784, 'below' ),
+		'Jamestown'   => array( 46.911, -98.708, '' ),
+		'Grand Forks' => array( 47.925, -97.033, '' ),
+		'Fargo'       => array( 46.877, -96.79, '' ),
 	);
 
 	/**
-	 * Landmark towns to draw, leaving out any too close to an office pin to read.
+	 * Label size in SVG units, for the 20px labels in style.css. The width per
+	 * letter is on the generous side for the three looks' body fonts.
+	 */
+	private const LABEL_LETTER = 11;
+	private const LABEL_HEIGHT = 22;
+	private const LABEL_GAP    = 10;
+
+	/**
+	 * Landmark towns to draw, each label placed where it overlaps no office
+	 * pin, no other town dot and no other label. A town too close to an
+	 * office to read, or whose label fits nowhere, is left out.
 	 *
 	 * @param array<int, array<string, mixed>> $offices Decorated offices.
-	 * @return array<int, array{name: string, x: float, y: float, anchor: string}>
+	 * @return array<int, array{name: string, x: float, y: float, label_x: float, label_y: float, anchor: string}>
 	 */
 	public static function landmarks( array $offices ): array {
-		$out = array();
+		$pin_radius = ( count( $offices ) > 1 ? 16 : 12 ) + 4;
+		$pins       = array_filter( $offices, static fn( $office ) => $office['has_coordinates'] );
+		$dots       = array();
 		foreach ( self::LANDMARKS as $name => $point ) {
-			[ $x, $y ] = self::project( $point[0], $point[1] );
-			foreach ( $offices as $office ) {
-				if ( $office['has_coordinates'] && hypot( $office['x'] - $x, $office['y'] - $y ) < 40 ) {
+			$dots[ $name ] = self::project( $point[0], $point[1] );
+		}
+
+		$out    = array();
+		$placed = array();
+		foreach ( self::LANDMARKS as $name => $point ) {
+			[ $x, $y ] = $dots[ $name ];
+			foreach ( $pins as $office ) {
+				if ( hypot( $office['x'] - $x, $office['y'] - $y ) < 40 ) {
 					continue 2;
 				}
 			}
-			$out[] = array(
-				'name'   => $name,
-				'x'      => $x,
-				'y'      => $y,
-				// Label toward the middle of the state, so it stays inside the drawing.
-				'anchor' => $x > self::WIDTH / 2 ? 'end' : 'start',
-			);
+
+			// Toward the middle of the state first, so labels stay inside the drawing.
+			$inward = $x > self::WIDTH / 2 ? 'left' : 'right';
+			$sides  = array_unique( array_filter( array( $point[2], $inward, 'left' === $inward ? 'right' : 'left', 'below', 'above' ) ) );
+			foreach ( $sides as $side ) {
+				$label = self::label_box( $x, $y, mb_strlen( $name ) * self::LABEL_LETTER, $side );
+				if ( self::label_fits( $label, $name, $dots, $pins, $pin_radius, $placed ) ) {
+					$placed[] = $label;
+					$out[]    = array(
+						'name'    => $name,
+						'x'       => $x,
+						'y'       => $y,
+						'label_x' => $label['text_x'],
+						'label_y' => $label['text_y'],
+						'anchor'  => $label['anchor'],
+					);
+					continue 2;
+				}
+			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Where a label sits on one side of its dot: its box, and the text position and anchor.
+	 *
+	 * @return array{left: float, right: float, top: float, bottom: float, text_x: float, text_y: float, anchor: string}
+	 */
+	private static function label_box( float $x, float $y, float $width, string $side ): array {
+		$half = self::LABEL_HEIGHT / 2;
+		switch ( $side ) {
+			case 'left':
+				return array( 'left' => $x - self::LABEL_GAP - $width, 'right' => $x - self::LABEL_GAP, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x - self::LABEL_GAP, 'text_y' => $y, 'anchor' => 'end' );
+			case 'below':
+			case 'above':
+				$text_y = 'below' === $side ? $y + self::LABEL_GAP + $half : $y - self::LABEL_GAP - $half;
+				return array( 'left' => $x - $width / 2, 'right' => $x + $width / 2, 'top' => $text_y - $half, 'bottom' => $text_y + $half, 'text_x' => $x, 'text_y' => $text_y, 'anchor' => 'middle' );
+			default:
+				return array( 'left' => $x + self::LABEL_GAP, 'right' => $x + self::LABEL_GAP + $width, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x + self::LABEL_GAP, 'text_y' => $y, 'anchor' => 'start' );
+		}
+	}
+
+	/**
+	 * Whether a label box stays inside the drawing and clear of pins, other town dots and placed labels.
+	 *
+	 * @param array<string, float>             $box        Label box.
+	 * @param string                           $name       The label's own town.
+	 * @param array<string, array{0: float, 1: float}> $dots Town dots by name.
+	 * @param array<int, array<string, mixed>> $pins       Offices with coordinates.
+	 * @param float                            $pin_radius Pin radius plus clearance.
+	 * @param array<int, array<string, float>> $placed     Labels already placed.
+	 */
+	private static function label_fits( array $box, string $name, array $dots, array $pins, float $pin_radius, array $placed ): bool {
+		if ( $box['left'] < 0 || $box['right'] > self::WIDTH || $box['top'] < 0 || $box['bottom'] > self::height() ) {
+			return false;
+		}
+		$near = static function ( float $cx, float $cy, float $radius ) use ( $box ): bool {
+			$dx = $cx - max( $box['left'], min( $cx, $box['right'] ) );
+			$dy = $cy - max( $box['top'], min( $cy, $box['bottom'] ) );
+			return hypot( $dx, $dy ) < $radius;
+		};
+		foreach ( $pins as $office ) {
+			if ( $near( (float) $office['x'], (float) $office['y'], $pin_radius ) ) {
+				return false;
+			}
+		}
+		foreach ( $dots as $other => $dot ) {
+			if ( $other !== $name && $near( $dot[0], $dot[1], 8 ) ) {
+				return false;
+			}
+		}
+		foreach ( $placed as $label ) {
+			if ( $box['left'] < $label['right'] + 4 && $label['left'] < $box['right'] + 4 && $box['top'] < $label['bottom'] && $label['top'] < $box['bottom'] ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

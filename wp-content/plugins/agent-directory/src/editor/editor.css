@@ -24,3 +24,12 @@
 	letter-spacing: 0.02em;
 	pointer-events: none;
 }
+
+/*
+ * The profile header has two synced groups with the editable title line
+ * between them. A synced group that follows another block gets room for its
+ * badge, so the badge doesn't cover the block above.
+ */
+.block-editor-block-list__block + .agent-directory-synced {
+	margin-block-start: 2.25rem !important;
+}

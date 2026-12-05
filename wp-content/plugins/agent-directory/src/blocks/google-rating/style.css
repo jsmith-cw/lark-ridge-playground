@@ -2,14 +2,19 @@
  * Google rating. The stars are decoration (hidden from screen readers); the
  * number and "out of 5 stars" carry the meaning.
  */
-.wp-block-agent-directory-google-rating {
+/*
+ * The block itself is full width, so a centered (constrained) layout lines it
+ * up with the text column; the badge inside shrinks to fit. An inline-flex
+ * block would ignore the layout's auto margins and sit at the container edge.
+ */
+.wp-block-agent-directory-google-rating__badge {
 	display: inline-flex;
 	flex-direction: column;
 	gap: 0.125rem;
 }
 
-.wp-block-agent-directory-google-rating.is-style-badge,
-.wp-block-agent-directory-google-rating:not([class*="is-style-"]) {
+.wp-block-agent-directory-google-rating.is-style-badge .wp-block-agent-directory-google-rating__badge,
+.wp-block-agent-directory-google-rating:not([class*="is-style-"]) .wp-block-agent-directory-google-rating__badge {
 	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
 	border: 1px solid var(--wp--preset--color--border);
 	border-radius: var(--wp--custom--radius--medium);

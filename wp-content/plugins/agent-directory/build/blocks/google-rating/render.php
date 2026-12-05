@@ -33,10 +33,12 @@ $agent_directory_meta  = empty( $attributes['showCount'] )
 	);
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
+	<div class="wp-block-agent-directory-google-rating__badge">
 	<p class="wp-block-agent-directory-google-rating__score">
 		<span class="wp-block-agent-directory-google-rating__number"><?php echo esc_html( number_format_i18n( $agent_directory_rating['rating'], 1 ) ); ?></span>
 		<span class="wp-block-agent-directory-google-rating__stars" style="<?php echo esc_attr( '--agent-directory-rating:' . round( $agent_directory_rating['rating'] / 5 * 100, 1 ) . '%' ); ?>" aria-hidden="true">★★★★★</span>
 		<span class="agent-directory-visually-hidden"><?php esc_html_e( 'out of 5 stars', 'agent-directory' ); ?></span>
 	</p>
 	<p class="wp-block-agent-directory-google-rating__meta"><?php echo esc_html( $agent_directory_meta ); ?></p>
+	</div>
 </div>

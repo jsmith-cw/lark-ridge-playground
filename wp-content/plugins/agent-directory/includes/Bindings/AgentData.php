@@ -46,6 +46,7 @@ final class AgentData {
 			'agent_primary_office_address'  => __( 'Primary office address', 'agent-directory' ),
 			'agent_primary_office_hours'    => __( 'Primary office hours', 'agent-directory' ),
 			'agent_other_offices'           => __( 'Other offices', 'agent-directory' ),
+			'agent_offices_label'           => __( 'Office towns', 'agent-directory' ),
 			'agent_status'                  => __( 'Status', 'agent-directory' ),
 			'agent_source_id'               => __( 'Agent system ID', 'agent-directory' ),
 		);
@@ -73,6 +74,7 @@ final class AgentData {
 		);
 
 		$other = array_map( static fn( $office ) => (string) ( $office['city'] ?? '' ), array_slice( $offices, 1 ) );
+		$towns = array_values( array_unique( array_filter( array_map( static fn( $office ) => (string) ( $office['city'] ?? '' ), $offices ) ) ) );
 
 		return array(
 			'agent_display_name'           => trim( ( '' !== $preferred ? $preferred : $first ) . ' ' . $last ),
@@ -97,9 +99,28 @@ final class AgentData {
 			'agent_primary_office_hours'   => (string) ( $primary['hours'] ?? '' ),
 			/* translators: %s: comma-separated list of towns. */
 			'agent_other_offices'          => $other ? sprintf( __( 'Also serving %s', 'agent-directory' ), implode( ', ', array_filter( $other ) ) ) : '',
+			// The profile header names the towns; the office map holds the addresses and hours.
+			'agent_offices_label'          => $towns
+				? sprintf(
+					/* translators: %s: one town, or a list of towns such as "Rugby, Towner and Bottineau". */
+					_n( 'Office in %s', 'Offices in %s', count( $towns ), 'agent-directory' ),
+					self::town_list( $towns )
+				)
+				: '',
 			'agent_status'                 => (string) $meta( 'agent_status' ),
 			'agent_source_id'              => (string) $meta( 'agent_source_id' ),
 		);
+	}
+
+	/**
+	 * "Rugby, Towner and Bottineau": the site's house style has no serial comma.
+	 *
+	 * @param string[] $towns Town names.
+	 */
+	private static function town_list( array $towns ): string {
+		$last = array_pop( $towns );
+		/* translators: 1: towns before the last, comma-separated, 2: the last town. */
+		return $towns ? sprintf( __( '%1$s and %2$s', 'agent-directory' ), implode( ', ', $towns ), $last ) : (string) $last;
 	}
 
 	/**
