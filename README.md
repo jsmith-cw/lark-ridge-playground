@@ -8,7 +8,7 @@ Open the demo in your browser, no sign-in or install needed:
 
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json
 
-It runs in WordPress Playground, so the whole site lives in your own browser tab. Nothing you change reaches anyone else, and closing the tab throws it away. It works in current Edge, Chrome, Firefox and Safari.
+It runs in WordPress Playground, so the whole site lives in your own browser. Nothing you change reaches anyone else. Playground keeps your copy in this browser under Playgrounds, so you can come back to it, and opening the link again starts a fresh copy. Use a current version of Edge, Chrome, Firefox or Safari.
 
 ## What's here
 
