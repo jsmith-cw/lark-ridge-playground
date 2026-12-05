@@ -22,7 +22,7 @@ import { AGENT_POST_TYPE, useAgent } from '../shared/use-agent';
  * @param {Object}   props.context       Block context (postId, postType).
  */
 export default function Edit( { attributes, setAttributes, context } ) {
-	const { heading, offices, showHours, streetMap } = attributes;
+	const { heading, offices, showHours } = attributes;
 	const agent = useAgent( context );
 	const officeCount = agent?.meta?.agent_offices?.length ?? 0;
 	const blockProps = useBlockProps();
@@ -76,18 +76,6 @@ export default function Edit( { attributes, setAttributes, context } ) {
 						onChange={ ( value ) =>
 							setAttributes( { showHours: value } )
 						}
-					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __( 'Offer a street map', 'agent-directory' ) }
-						checked={ streetMap }
-						onChange={ ( value ) =>
-							setAttributes( { streetMap: value } )
-						}
-						help={ __(
-							'Adds a "Show street map" button. The map loads from OpenStreetMap only when a visitor presses it, so nothing is shared with another site before they choose to.',
-							'agent-directory'
-						) }
 					/>
 					<p>
 						{ __(

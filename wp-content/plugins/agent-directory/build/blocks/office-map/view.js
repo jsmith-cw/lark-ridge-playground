@@ -1,1 +1,0 @@
-import{getContext as e,getElement as o,store as t}from"@wordpress/interactivity";t("agent-directory/office-map",{actions:{load(){const o=e();o.src=o.url,o.loaded=!0}},callbacks:{focusMap(){e().loaded&&o().ref?.focus()}}});

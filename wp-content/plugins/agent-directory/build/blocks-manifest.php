@@ -139,7 +139,7 @@ return array(
 		'title' => 'Office map',
 		'category' => 'agent-directory',
 		'icon' => 'location-alt',
-		'description' => 'Shows where this agent\'s offices are, with addresses, phone, hours and directions, from the agent system. The map is drawn on the page, so it loads nothing from other sites until a visitor asks for a street map.',
+		'description' => 'Shows where this agent\'s offices are, with addresses, phone, hours and directions, from the agent system. The map is drawn on the page, so it loads nothing from other sites.',
 		'keywords' => array(
 			'map',
 			'location',
@@ -164,10 +164,6 @@ return array(
 			'showHours' => array(
 				'type' => 'boolean',
 				'default' => true
-			),
-			'streetMap' => array(
-				'type' => 'boolean',
-				'default' => true
 			)
 		),
 		'usesContext' => array(
@@ -180,7 +176,6 @@ return array(
 			'align' => array(
 				'wide'
 			),
-			'interactivity' => true,
 			'spacing' => array(
 				'margin' => array(
 					'top',
@@ -191,7 +186,6 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
-		'viewScriptModule' => 'file:./view.js',
 		'render' => 'file:./render.php'
 	),
 	'promotion' => array(

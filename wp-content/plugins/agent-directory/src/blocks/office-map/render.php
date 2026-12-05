@@ -33,25 +33,9 @@ if ( '' === $agent_directory_heading ) {
 $agent_directory_towns = wp_sprintf_l( '%l', array_map( static fn( $office ) => $office['city'], $agent_directory_offices ) );
 $agent_directory_uid   = wp_unique_id( 'agent-directory-office-map-' );
 $agent_directory_pins  = array_values( array_filter( $agent_directory_offices, static fn( $office ) => $office['has_coordinates'] ) );
-$agent_directory_osm   = ! empty( $attributes['streetMap'] ) ? Offices::street_map_url( $agent_directory_offices ) : '';
 $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-heading' );
-if ( '' !== $agent_directory_osm ) {
-	$agent_directory_wrap['data-wp-interactive'] = 'agent-directory/office-map';
-}
 ?>
-<section <?php echo get_block_wrapper_attributes( $agent_directory_wrap ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>
-	<?php
-	if ( '' !== $agent_directory_osm ) {
-		echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes the context attribute.
-			array(
-				'url'    => $agent_directory_osm,
-				'src'    => null,
-				'loaded' => false,
-			)
-		);
-	}
-	?>
->
+<section <?php echo get_block_wrapper_attributes( $agent_directory_wrap ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
 	<h2 class="wp-block-agent-directory-office-map__heading" id="<?php echo esc_attr( $agent_directory_uid . '-heading' ); ?>"><?php echo esc_html( $agent_directory_heading ); ?></h2>
 
 	<div class="wp-block-agent-directory-office-map__layout">
@@ -114,25 +98,4 @@ if ( '' !== $agent_directory_osm ) {
 			<?php endforeach; ?>
 		</ol>
 	</div>
-
-	<?php if ( '' !== $agent_directory_osm ) : ?>
-		<div class="wp-block-agent-directory-office-map__street">
-			<button type="button" class="wp-element-button wp-block-agent-directory-office-map__load" data-wp-on--click="actions.load" data-wp-bind--hidden="context.loaded" aria-describedby="<?php echo esc_attr( $agent_directory_uid . '-note' ); ?>">
-				<?php esc_html_e( 'Show street map', 'agent-directory' ); ?>
-			</button>
-			<p class="wp-block-agent-directory-office-map__note" id="<?php echo esc_attr( $agent_directory_uid . '-note' ); ?>" data-wp-bind--hidden="context.loaded">
-				<?php esc_html_e( 'Loads a map from OpenStreetMap, which will see your IP address.', 'agent-directory' ); ?>
-			</p>
-			<iframe
-				class="wp-block-agent-directory-office-map__frame"
-				title="<?php echo esc_attr( sprintf( /* translators: %s: list of towns. */ __( 'Street map of %s', 'agent-directory' ), $agent_directory_towns ) ); ?>"
-				hidden
-				data-wp-bind--hidden="!context.loaded"
-				data-wp-bind--src="context.src"
-				data-wp-watch="callbacks.focusMap"
-				referrerpolicy="no-referrer"
-				loading="lazy"
-			></iframe>
-		</div>
-	<?php endif; ?>
 </section>

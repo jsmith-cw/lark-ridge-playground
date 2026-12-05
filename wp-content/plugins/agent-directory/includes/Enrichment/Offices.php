@@ -131,32 +131,6 @@ final class Offices {
 	}
 
 	/**
-	 * OpenStreetMap's embed page (keyless) framing every office, with a marker on the first.
-	 *
-	 * @param array<int, array<string, mixed>> $offices Decorated offices.
-	 */
-	public static function street_map_url( array $offices ): string {
-		$points = array_filter( $offices, static fn( $office ) => $office['has_coordinates'] );
-		if ( ! $points ) {
-			return '';
-		}
-		$lats = array_map( static fn( $office ) => (float) $office['lat'], $points );
-		$lngs = array_map( static fn( $office ) => (float) $office['lng'], $points );
-		$pad  = 0.04;
-		$bbox = array( min( $lngs ) - $pad * 1.5, min( $lats ) - $pad, max( $lngs ) + $pad * 1.5, max( $lats ) + $pad );
-		$main = reset( $points );
-
-		return add_query_arg(
-			array(
-				'bbox'   => implode( ',', array_map( static fn( $n ) => round( $n, 4 ), $bbox ) ),
-				'layer'  => 'mapnik',
-				'marker' => round( (float) $main['lat'], 4 ) . ',' . round( (float) $main['lng'], 4 ),
-			),
-			'https://www.openstreetmap.org/export/embed.html'
-		);
-	}
-
-	/**
 	 * Height of the drawing for WIDTH, keeping the state's proportions.
 	 */
 	public static function height(): int {
