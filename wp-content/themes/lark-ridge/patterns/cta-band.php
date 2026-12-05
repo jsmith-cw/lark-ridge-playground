@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Call to action"},"align":"full","className":"is-style-section-dark has-shapes-rooflines","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained","contentSize":"75rem"},"templateLock":"contentOnly"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Call to action"},"align":"full","className":"is-style-section-dark has-shapes-rooflines","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"},"templateLock":"contentOnly"} -->
 <section class="wp-block-group alignfull is-style-section-dark has-shapes-rooflines" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
 <h2 class="wp-block-heading">Talk it over with someone local.</h2>

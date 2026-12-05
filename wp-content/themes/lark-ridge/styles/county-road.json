@@ -77,9 +77,9 @@
 					"ink": "var(--wp--preset--color--contrast)"
 				},
 				"bright": {
-					"background": "var(--wp--preset--color--base-2)",
-					"text": "var(--wp--preset--color--contrast)",
-					"ink": "var(--wp--preset--color--accent)"
+					"background": "var(--wp--preset--color--contrast-2)",
+					"text": "var(--wp--preset--color--base)",
+					"ink": "var(--wp--preset--color--accent-2)"
 				}
 			}
 		},

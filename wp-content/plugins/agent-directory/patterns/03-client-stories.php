@@ -18,12 +18,12 @@ $story = static function ( string $quote, string $who ): string {
 <!-- /wp:quote -->';
 };
 ?>
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Client stories', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Client stories', 'agent-directory' ); ?>"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'What clients say', 'agent-directory' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Stories', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","minimumColumnWidth":"16rem"}} -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Stories', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"16rem"}} -->
 <div class="wp-block-group"><?php
 // phpcs:disable WordPress.Security.EscapeOutput
 echo $story( __( 'When the hail came through in July, the office called us before we called them. The adjuster was out that week.', 'agent-directory' ), __( 'Marit and Joe, farm customers', 'agent-directory' ) );

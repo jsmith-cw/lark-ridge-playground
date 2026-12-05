@@ -13,7 +13,7 @@ namespace LarkRidge;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.2';
 
 /**
  * Theme supports and the shared stylesheet for front end and editor.
@@ -161,6 +161,18 @@ function register_block_styles(): void {
 			'name'        => 'text',
 			'label'       => __( 'Text link', 'lark-ridge' ),
 			'description' => __( 'Looks like a link, with the same size as a button. Use it for a secondary action such as calling or emailing, so the main button stands out.', 'lark-ridge' ),
+		)
+	);
+
+	// A section style beside the Soft band and Dark band (styles/blocks/), in
+	// PHP because it draws with ::before and joins the hero above it, which
+	// a JSON style can't express. Looks live in assets/css/theme.css.
+	register_block_style(
+		'core/group',
+		array(
+			'name'        => 'soft-panel',
+			'label'       => __( 'Soft panel', 'lark-ridge' ),
+			'description' => __( 'A rounded pale panel behind the top of this section. Right under a Split or Plain hero, the hero joins the panel, so the two read as one shape. Use it for the first section under the hero.', 'lark-ridge' ),
 		)
 	);
 

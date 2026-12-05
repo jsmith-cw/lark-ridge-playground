@@ -33,7 +33,7 @@
 <!-- /wp:buttons --></div></section>
 <!-- /wp:cover -->
 
-<!-- wp:group {"tagName":"section","metadata":{"name":"What it covers"},"align":"full","className":"is-style-section-soft","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"75rem"},"templateLock":"contentOnly"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"What it covers"},"align":"full","className":"is-style-section-soft","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"},"templateLock":"contentOnly"} -->
 <section class="wp-block-group alignfull is-style-section-soft" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading -->
 <h2 class="wp-block-heading">What it covers</h2>
 <!-- /wp:heading -->

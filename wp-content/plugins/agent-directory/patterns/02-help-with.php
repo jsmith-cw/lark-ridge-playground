@@ -28,12 +28,12 @@ $card = static function ( string $title, string $text, string $link, string $pat
 <!-- /wp:group -->';
 };
 ?>
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'What we help with', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'What we help with', 'agent-directory' ); ?>"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'What we help with', 'agent-directory' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Cards', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","minimumColumnWidth":"12rem"}} -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Cards', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"12rem"}} -->
 <div class="wp-block-group"><?php
 // phpcs:disable WordPress.Security.EscapeOutput
 echo $card( __( 'Home', 'agent-directory' ), __( 'Your house and what is in it, with coverage written by someone who knows the weather here.', 'agent-directory' ), __( 'Home insurance', 'agent-directory' ), '/home-insurance/' );

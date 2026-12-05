@@ -13,8 +13,8 @@ defined( 'ABSPATH' ) || exit;
 $photo = get_theme_file_path( 'assets/images/placeholder-photo.svg' );
 $photo = is_readable( $photo ) ? get_theme_file_uri( 'assets/images/placeholder-photo.svg' ) : '';
 ?>
-<!-- wp:media-text {"metadata":{"name":"<?php esc_attr_e( 'In the community', 'agent-directory' ); ?>"},"mediaType":"image","mediaWidth":40,"verticalAlignment":"center"} -->
-<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center" style="grid-template-columns:40% auto"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( $photo ); ?>" alt="<?php esc_attr_e( 'Photo placeholder', 'agent-directory' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:heading -->
+<!-- wp:media-text {"metadata":{"name":"<?php esc_attr_e( 'In the community', 'agent-directory' ); ?>"},"align":"wide","mediaType":"image","mediaWidth":40,"verticalAlignment":"center"} -->
+<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center" style="grid-template-columns:40% auto"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( $photo ); ?>" alt="<?php esc_attr_e( 'Photo placeholder', 'agent-directory' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'In the community', 'agent-directory' ); ?></h2>
 <!-- /wp:heading -->
 

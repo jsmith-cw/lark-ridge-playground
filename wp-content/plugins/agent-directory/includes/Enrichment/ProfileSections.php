@@ -63,12 +63,25 @@ final class ProfileSections {
 					'keywords'      => array_filter( array_map( 'trim', explode( ',', $header['keywords'] ) ) ),
 					'categories'    => array( self::CATEGORY ),
 					'postTypes'     => array( PostType::NAME ),
-					// About the agent is about this wide, so previews show the real proportions.
-					'viewportWidth' => 720,
+					// Previews at the theme's reading width, so their words stay legible in the
+					// picker's small tiles; Wide sections show at full size once placed.
+					'viewportWidth' => self::content_width(),
 					'content'       => $content,
 				)
 			);
 		}
+	}
+
+	/**
+	 * The theme's content size in pixels, read from theme.json so previews
+	 * follow the theme when it changes.
+	 */
+	private static function content_width(): int {
+		$value = (string) ( wp_get_global_settings( array( 'layout', 'contentSize' ) ) ?? '' );
+		if ( ! preg_match( '/^([0-9.]+)(px|rem|em)$/', trim( $value ), $m ) ) {
+			return 720;
+		}
+		return (int) round( 'px' === $m[2] ? (float) $m[1] : (float) $m[1] * 16 );
 	}
 
 	/**

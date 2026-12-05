@@ -70,9 +70,15 @@ body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) a:wher
 	color: var(--wp--preset--color--accent);
 }
 
+/*
+ * The two columns share the site's wide size (theme.json layout.wideSize),
+ * 36 parts text to 34 parts image, so the hero lines up with the header and
+ * the sections below whatever that size is.
+ */
 @media (min-width: 782px) {
 	body .wp-block-cover:is(.is-style-hero-split, :not([class*="is-style-"])) {
-		grid-template-columns: minmax(0, 36rem) minmax(0, 34rem);
+		--lr-hero-columns: calc(var(--wp--style--global--wide-size) - var(--wp--preset--spacing--60));
+		grid-template-columns: minmax(0, calc(var(--lr-hero-columns) * 36 / 70)) minmax(0, calc(var(--lr-hero-columns) * 34 / 70));
 		justify-content: center;
 		column-gap: var(--wp--preset--spacing--60);
 	}

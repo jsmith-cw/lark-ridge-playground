@@ -4,7 +4,6 @@
  * block, so it stays at the end of About the agent for the next one.
  */
 import { __ } from '@wordpress/i18n';
-import { useMemo } from '@wordpress/element';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { cloneBlock } from '@wordpress/blocks';
 import {
@@ -16,29 +15,20 @@ import {
 import { store as editorStore } from '@wordpress/editor';
 import { Button, Placeholder } from '@wordpress/components';
 
-// Matches ProfileSections::CATEGORY in PHP.
-const CATEGORY = 'agent-profile-sections';
+import { CATEGORY, useProfileSections } from '../shared/profile-sections';
 
 export default function Edit( { clientId } ) {
-	const { rootClientId, index, allowed } = useSelect(
+	const { rootClientId, index } = useSelect(
 		( select ) => {
 			const editor = select( blockEditorStore );
-			const root = editor.getBlockRootClientId( clientId );
 			return {
-				rootClientId: root,
+				rootClientId: editor.getBlockRootClientId( clientId ),
 				index: editor.getBlockIndex( clientId ),
-				allowed: editor.__experimentalGetAllowedPatterns( root ),
 			};
 		},
 		[ clientId ]
 	);
-	const patterns = useMemo(
-		() =>
-			( allowed || [] ).filter( ( pattern ) =>
-				pattern.categories?.includes( CATEGORY )
-			),
-		[ allowed ]
-	);
+	const patterns = useProfileSections( rootClientId );
 	const { insertBlocks } = useDispatch( blockEditorStore );
 	const { setIsInserterOpened } = useDispatch( editorStore );
 

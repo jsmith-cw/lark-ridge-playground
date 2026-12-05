@@ -482,6 +482,66 @@ a:where(:not(.wp-element-button)):hover {
 	.wp-block-group[class*="has-shapes-"] > :first-child {
 		margin-block-start: 0;
 	}
+
+	/*
+	 * Words beside the shapes: the shapes run the block's full height, the
+	 * drawing anchored to the bottom right corner so its ground line meets
+	 * the block's edge. Their width grows only into the space the words
+	 * leave (the widest text column in a shaped band is 40rem), from 22rem
+	 * at a 64rem block to 36rem.
+	 */
+	[class*="has-shapes-"]::before {
+		bottom: 0;
+		width: min(36rem, max(22rem, 100cqi - 44rem));
+		aspect-ratio: auto;
+		-webkit-mask-position: right bottom;
+		mask-position: right bottom;
+		-webkit-mask-size: cover;
+		mask-size: cover;
+	}
+}
+
+/*
+ * Soft panel: a Group section style (registered in functions.php). A
+ * rounded pale panel, set in from the page edges, runs behind the top of the
+ * section, so the section's heading and the top of its tiles sit on it. When
+ * the block right above is a hero with the page color behind it (Split or
+ * Plain), the hero joins the panel: it takes the same pale color and the
+ * same inset, and the two read as one shape. Field band and Photo keep
+ * their own colors, and the panel then rounds all four corners.
+ *
+ * The inset is the page's root padding. A full-width hero gets it by
+ * dropping its negative margins, so it sits inside the padding of the page
+ * group around it, the same way the panel's own edges do.
+ */
+.wp-block-group.is-style-soft-panel {
+	position: relative;
+	isolation: isolate;
+}
+
+.wp-block-group.is-style-soft-panel::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	left: var(--wp--style--root--padding-left);
+	right: var(--wp--style--root--padding-right);
+	height: calc(var(--wp--preset--spacing--70) + 14rem);
+	background-color: var(--wp--preset--color--base-2);
+	border-radius: var(--wp--custom--radius--large);
+	pointer-events: none;
+}
+
+body .wp-block-cover:is(.is-style-hero-split, .is-style-hero-plain, :not([class*="is-style-"])):has(+ .is-style-soft-panel) {
+	margin: var(--wp--preset--spacing--30) 0 0;
+	background-color: var(--wp--preset--color--base-2);
+	border-bottom: 0;
+	border-radius: var(--wp--custom--radius--large) var(--wp--custom--radius--large) 0 0;
+}
+
+:is(.wp-block-cover.is-style-hero-split, .wp-block-cover.is-style-hero-plain, .wp-block-cover:not([class*="is-style-"])) + .wp-block-group.is-style-soft-panel::before {
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
 }
 
 /* Quotes: no side stripe. */

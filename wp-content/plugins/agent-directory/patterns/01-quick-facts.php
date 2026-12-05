@@ -22,12 +22,12 @@ $fact = static function ( string $label, string $value ): string {
 <!-- /wp:group -->';
 };
 ?>
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Quick facts', 'agent-directory' ); ?>"},"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Quick facts', 'agent-directory' ); ?>"},"align":"wide","className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide is-style-card"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Quick facts', 'agent-directory' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Facts', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","minimumColumnWidth":"11rem"}} -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Facts', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"11rem"}} -->
 <div class="wp-block-group"><?php echo $fact( __( 'Serving the area since', 'agent-directory' ), '2004' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 <!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'From agent system', 'agent-directory' ); ?>"},"className":"agent-directory-synced","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"},"templateLock":"all"} -->

@@ -171,7 +171,7 @@ final class ShareView {
 			. 'border-bottom:3px solid var(--wp--preset--color--contrast);'
 			. 'font-family:var(--wp--preset--font-family--body);font-size:var(--wp--preset--font-size--small);line-height:1.5;'
 			. 'padding:var(--wp--preset--spacing--30) var(--wp--preset--spacing--40)}'
-			. '.agent-directory-review-banner__inner{max-width:75rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);align-items:baseline}'
+			. '.agent-directory-review-banner__inner{max-width:var(--wp--style--global--wide-size,75rem);margin:0 auto;display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);align-items:baseline}'
 			. '.agent-directory-review-banner p{margin:0}'
 			. '.agent-directory-review-banner__title{font-weight:700;font-size:var(--wp--preset--font-size--medium)}'
 			. '.agent-directory-review-banner a{color:inherit;text-decoration:underline}'
