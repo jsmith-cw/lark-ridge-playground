@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <!--
 	The short link: GitHub Pages serves this file at
-	https://jsmith-cw.github.io/lark-ridge-playground/ and it sends the visitor
-	straight to the demo in WordPress Playground. Published as index.html at the
-	public repo's root by scripts/publish-playground.sh.
+	https://jsmith-cw.github.io/lark-ridge-playground/ and its button opens the
+	demo in WordPress Playground. Published as index.html at the public repo's
+	root by scripts/publish-playground.sh.
+
+	No automatic redirect, by Jeffrey's choice (Dec 5): a first load on an iPhone
+	in Safari once stalled and a reload fixed it, and a redirect would hide the
+	reload note before anyone could read it.
 -->
 <html lang="en">
 <head>
@@ -11,13 +15,20 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
 	<title>Lark Ridge Insurance concept demo</title>
-	<meta http-equiv="refresh" content="0; url=https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json">
-	<script>window.location.replace( 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json' );</script>
-	<style>body { font: 1.125rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem; color: #19273a; }</style>
+	<style>
+		body { font: 1.125rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem; color: #19273a; }
+		h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 1rem; }
+		.open { display: inline-block; margin: 0.75rem 0 1.5rem; padding: 0.8em 1.5em; border-radius: 999px; background: #a7491f; color: #fff; font-weight: 600; text-decoration: none; }
+		.open:hover { background: #19273a; }
+		.open:focus-visible { outline: 3px solid #19273a; outline-offset: 3px; }
+		.small { font-size: 1rem; color: #3d4a5c; }
+	</style>
 </head>
 <body>
-	<p>Opening the Lark Ridge Insurance demo in WordPress Playground. It takes a few seconds to build your own copy of the site.</p>
-	<p>If nothing happens, <a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json">open the demo</a>.</p>
-	<p>Lark Ridge Insurance is a fictional company in a concept demo by Clockwork.</p>
+	<h1>Lark Ridge Insurance concept demo</h1>
+	<p>The button builds your own copy of the site in your browser, signed in and ready to try. It takes about 20 seconds, and nothing you change reaches anyone else.</p>
+	<a class="open" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json">Open the demo</a>
+	<p>If it doesn't load the first time, reload the page. On a phone, open this link in Safari or Chrome rather than inside another app.</p>
+	<p class="small">Lark Ridge Insurance is a fictional company in a concept demo by Clockwork.</p>
 </body>
 </html>

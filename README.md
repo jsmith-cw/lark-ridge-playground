@@ -8,7 +8,7 @@ Open the demo in your browser, no sign-in or install needed:
 
 https://jsmith-cw.github.io/lark-ridge-playground/
 
-That short link opens https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json
+That page's Open the demo button opens https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json. If it doesn't load the first time, reload the page.
 
 It runs in WordPress Playground, so the whole site lives in your own browser. Nothing you change reaches anyone else. Playground keeps your copy in this browser under Playgrounds, so you can come back to it, and opening the link again starts a fresh copy. Use a current version of Edge, Chrome, Firefox or Safari.
 
