@@ -6,7 +6,9 @@ Lark Ridge Insurance is a made-up insurer with 61 made-up local agents in real N
 
 Open the demo in your browser, no sign-in or install needed:
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json
+https://jsmith-cw.github.io/lark-ridge-playground/
+
+That short link opens https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jsmith-cw/lark-ridge-playground/main/playground/blueprint.json
 
 It runs in WordPress Playground, so the whole site lives in your own browser. Nothing you change reaches anyone else. Playground keeps your copy in this browser under Playgrounds, so you can come back to it, and opening the link again starts a fresh copy. Use a current version of Edge, Chrome, Firefox or Safari.
 
@@ -15,6 +17,7 @@ It runs in WordPress Playground, so the whole site lives in your own browser. No
 - `wp-content/plugins/agent-directory/`: agent sync from a mock agent system, the agent finder, agent profile blocks and the quote request flow.
 - `wp-content/themes/lark-ridge/`: the block theme.
 - `playground/`: the blueprint that builds the demo site, and the setup script it runs.
+- `index.html`: the short link above, served by GitHub Pages.
 
 Everything runs offline inside WordPress: the agent data and map data are bundled files, and there are no API keys.
 
