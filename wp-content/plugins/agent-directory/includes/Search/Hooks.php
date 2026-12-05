@@ -1,6 +1,6 @@
 <?php
 /**
- * Wires the finder's search to WordPress: REST, WP-CLI and robots.
+ * Wires the finder's search to WordPress: REST, WP-CLI, robots and caching.
  *
  * @package AgentDirectory
  */
@@ -18,6 +18,7 @@ final class Hooks {
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
 		add_filter( 'wp_robots', array( self::class, 'noindex_searches' ) );
+		add_action( 'template_redirect', array( self::class, 'no_cache_finder_pages' ) );
 		// Fired by `wp agents setup-pages` (WS4): put the finder block on the Find an agent page.
 		add_action( 'agent_directory_setup_pages', array( FinderPage::class, 'setup' ), 10, 0 );
 
@@ -79,5 +80,27 @@ final class Hooks {
 			$robots['follow']  = true;
 		}
 		return $robots;
+	}
+
+	/**
+	 * Pages with the finder block are never cached, by browsers or a CDN.
+	 *
+	 * A search swaps the results in from a fetch of the results page, and
+	 * the Interactivity router brings that page's stylesheets with it. With
+	 * Pantheon's default (public, max-age of a week, sent at send_headers
+	 * before the page is known), the fetch could come from a cached copy
+	 * made before a deploy, whose old styles then replaced the current ones
+	 * and broke the layout (Dec 5). Core's no-cache headers replace
+	 * Pantheon's here. Searches always run PHP; with one finder page and a
+	 * few dozen agents that costs nothing that matters.
+	 *
+	 * Detects the block in the page's own content, which is where
+	 * `wp agents setup-pages` puts it. A finder placed in a template or a
+	 * synced pattern isn't seen.
+	 */
+	public static function no_cache_finder_pages(): void {
+		if ( is_singular() && has_block( 'agent-directory/finder', get_queried_object_id() ) ) {
+			nocache_headers();
+		}
 	}
 }
