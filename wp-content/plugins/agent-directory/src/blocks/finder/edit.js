@@ -161,7 +161,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ showRadius && (
 							<div className="agent-finder__field agent-finder__field--radius">
 								<span className="agent-finder__label">
-									{ __( 'Distance from a town or ZIP', 'agent-directory' ) }
+									{ __( 'Distance', 'agent-directory' ) }
 								</span>
 								<span className="agent-finder__input agent-finder__input--preview">
 									{ sprintf(

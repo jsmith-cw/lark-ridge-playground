@@ -148,7 +148,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 			</div>
 			<?php if ( $agent_finder_show_rd ) : ?>
 				<div class="agent-finder__field agent-finder__field--radius">
-					<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-radius"><?php esc_html_e( 'Distance from a town or ZIP', 'agent-directory' ); ?></label>
+					<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-radius"><?php esc_html_e( 'Distance', 'agent-directory' ); ?></label>
 					<select class="agent-finder__input" id="<?php echo esc_attr( $agent_finder_id ); ?>-radius" name="radius" data-wp-on--change="actions.changeRadius">
 						<?php foreach ( Finder::RADIUS_OPTIONS as $agent_finder_option ) : ?>
 							<option value="<?php echo (int) $agent_finder_option; ?>" <?php selected( $agent_finder_option, $agent_finder_radius ); ?>>
