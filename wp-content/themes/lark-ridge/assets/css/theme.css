@@ -500,15 +500,20 @@ a:where(:not(.wp-element-button)):hover {
 	 * the block's edge. Their width grows only into the space the words
 	 * leave (the widest text column in a shaped band is 40rem), from 22rem
 	 * at a 64rem block to 36rem.
+	 *
+	 * Filling a tall block crops the drawing's left side, which left a hard
+	 * vertical edge through the hill (the Find an agent tile, Dec 5). A
+	 * second mask layer fades the left 8rem out, so a cropped drawing
+	 * dissolves into the block instead.
 	 */
 	[class*="has-shapes-"]::before {
 		bottom: 0;
 		width: min(36rem, max(22rem, 100cqi - 44rem));
 		aspect-ratio: auto;
-		-webkit-mask-position: right bottom;
-		mask-position: right bottom;
-		-webkit-mask-size: cover;
-		mask-size: cover;
+		-webkit-mask: var(--lr-shapes) right bottom / cover no-repeat, linear-gradient(to right, transparent, #000 8rem);
+		-webkit-mask-composite: source-in;
+		mask: var(--lr-shapes) right bottom / cover no-repeat, linear-gradient(to right, transparent, #000 8rem);
+		mask-composite: intersect;
 	}
 }
 
