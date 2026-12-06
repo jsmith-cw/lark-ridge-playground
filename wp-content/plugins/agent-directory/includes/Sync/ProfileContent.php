@@ -16,8 +16,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Builds the starting post content for a new agent, in three sections:
  *
- * 1. Agent header (a soft band), split in two: on the left the photo, name,
- *    title, office towns and lines of business; on the right a contact card
+ * 1. Agent header (a soft band): the photo, name, title, office towns and
+ *    lines of business in one row, then a contact bar across the wide width
  *    (phone and email as text links, Get a quote as the one filled button)
  *    that sits on the band's bottom edge.
  * 2. About the agent: an empty bio paragraph. Marketing adds the promotion,
@@ -166,26 +166,26 @@ final class ProfileContent {
 			"<div class=\"wp-block-group\">\n" . $photo . "\n\n" . $identity . "\n</div>"
 		);
 
-		// Phone and email, stacked, then Get a quote: the contact card docked on the band's bottom edge.
+		// Phone and email on the left, Get a quote on the right: the contact bar docked on the band's bottom edge.
 		$contact = self::block(
 			'group',
 			array(
-				'metadata'  => array( 'name' => __( 'Contact card', 'agent-directory' ) ),
+				'metadata'  => array( 'name' => __( 'Contact bar', 'agent-directory' ) ),
 				'className' => self::CONTACT_CLASS,
-				'style'     => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|30' ) ),
-				'layout'    => array( 'type' => 'default' ),
+				'style'     => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|40' ) ),
+				'layout'    => array(
+					'type'              => 'flex',
+					'flexWrap'          => 'wrap',
+					'justifyContent'    => 'space-between',
+					'verticalAlignment' => 'center',
+				),
 			),
 			'<div class="wp-block-group ' . self::CONTACT_CLASS . "\">\n"
 			. self::synced_group(
 				array(
 					self::block(
 						'buttons',
-						array(
-							'layout' => array(
-								'type'        => 'flex',
-								'orientation' => 'vertical',
-							),
-						),
+						array(),
 						"<div class=\"wp-block-buttons\">\n"
 						. self::text_link_button( 'agent_phone_display', 'agent_phone_link', __( 'Call (from agent system)', 'agent-directory' ) )
 						. "\n\n"
@@ -203,12 +203,7 @@ final class ProfileContent {
 				'metadata' => array( 'name' => __( 'Header row', 'agent-directory' ) ),
 				'align'    => 'wide',
 				'style'    => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|50' ) ),
-				'layout'   => array(
-					'type'              => 'flex',
-					'flexWrap'          => 'wrap',
-					'justifyContent'    => 'space-between',
-					'verticalAlignment' => 'bottom',
-				),
+				'layout'   => array( 'type' => 'default' ),
 			),
 			"<div class=\"wp-block-group alignwide\">\n" . $who . "\n\n" . $contact . "\n</div>"
 		);

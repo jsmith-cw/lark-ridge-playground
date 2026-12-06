@@ -280,29 +280,23 @@ a:where(:not(.wp-element-button)):hover {
 }
 
 /*
- * The header is split: who the agent is on the left, a contact card on the
- * right (phone, email, Get a quote). The card docks on the band's bottom
- * edge, the same move as the finder's Docked style: page color, the Lift
- * shadow, the large radius, no border. It hangs spacing 60 below the band
- * (2rem on phones, 3rem on wide screens), and the next section starts that
- * far down plus spacing 40, so the card never covers its words and clears
- * the office section's top rule. On phones the card wraps under the
- * agent's details, still docked.
+ * The header is two rows: who the agent is (photo, name, title, towns,
+ * lines), then a contact bar across the wide width (phone and email on the
+ * left, Get a quote on the right). The bar docks on the band's bottom edge,
+ * the same move as the finder's Docked style: page color, the Lift shadow,
+ * the large radius, no border. It hangs spacing 60 below the band (2rem on
+ * phones, 3rem on wide screens), and the next section starts that far down
+ * plus spacing 40, so the bar never covers its words. On phones its items
+ * stack, still docked.
  */
 .wp-block-post-content > .agent-profile-header + * {
 	margin-block-start: calc(var(--wp--preset--spacing--60) + var(--wp--preset--spacing--40));
 }
 
-.agent-profile-header .wp-block-group:has(> .agent-profile-contact) > :first-child {
-	flex: 1 1 26rem;
-}
-
-/* Specific enough to beat core's margin reset on flex children. */
+/* Specific enough to beat core's margin reset on layout children. */
 .agent-profile-header .wp-block-group > .agent-profile-contact {
 	position: relative;
 	z-index: 1;
-	flex: 1 1 18rem;
-	max-width: 25rem;
 	box-sizing: border-box;
 	margin-block-end: calc(-2 * var(--wp--preset--spacing--60));
 	padding: var(--wp--preset--spacing--40);
@@ -312,19 +306,12 @@ a:where(:not(.wp-element-button)):hover {
 	box-shadow: var(--wp--preset--shadow--lift);
 }
 
-/* Phone and email line up with the card's left edge; a long address wraps rather than overflowing. */
+/* Phone and email are text links: no side padding, so the phone lines up with the bar's inner edge. */
 .agent-profile-contact .is-style-text .wp-block-button__link {
 	justify-content: flex-start;
 	padding-inline: 0;
 	text-align: start;
 	overflow-wrap: anywhere;
-}
-
-/* Get a quote spans the card, so it reads as the card's one action. */
-.agent-profile-contact .wp-block-agent-directory-quote-button .wp-block-button,
-.agent-profile-contact .wp-block-agent-directory-quote-button .wp-block-button__link {
-	display: flex;
-	width: 100%;
 }
 
 .agent-profile-header h1 {
@@ -379,9 +366,22 @@ a:where(:not(.wp-element-button)):hover {
 }
 
 @media (max-width: 599px) {
-	/* Room for a long email address on one line. */
+	/* The bar stacks: phone, email, then Get a quote across its width. Narrower sides leave room for a long email address. */
 	.agent-profile-header .wp-block-group > .agent-profile-contact {
-		padding-inline: var(--wp--preset--spacing--30);
+		flex-direction: column;
+		align-items: stretch;
+		padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+	}
+
+	.agent-profile-contact .wp-block-buttons {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.agent-profile-contact .wp-block-agent-directory-quote-button .wp-block-button,
+	.agent-profile-contact .wp-block-agent-directory-quote-button .wp-block-button__link {
+		display: flex;
+		width: 100%;
 	}
 
 	.agent-profile-header .wp-block-post-featured-image {
@@ -408,8 +408,14 @@ a:where(:not(.wp-element-button)):hover {
 	margin-block-start: 0;
 }
 
-/* A rule between the profile and its office, so the section reads as its own part. */
-.agent-profile-office {
+/*
+ * A rule between the agent's own sections and the office, so the office
+ * reads as its own part. Only after About the agent: with nothing in it,
+ * that section prints nothing (agent-directory
+ * Enrichment::skip_empty_section), the office follows the header directly,
+ * and the contact bar's edge and shadow already mark the break.
+ */
+.agent-profile-content + .agent-profile-office {
 	border-block-start: 1px solid var(--wp--preset--color--border);
 }
 
