@@ -65,9 +65,17 @@
 	stroke: color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent);
 	stroke-width: 1;
 	stroke-linejoin: round;
-	filter:
-		drop-shadow(0 1px 1px color-mix(in srgb, var(--wp--preset--color--contrast) 12%, transparent))
-		drop-shadow(0 10px 14px color-mix(in srgb, var(--wp--preset--color--contrast) 18%, transparent));
+}
+
+/* The shadow's two layers (the filter is in render.php): a close contact line, then a soft drop. */
+.wp-block-agent-directory-office-map__shadow-near {
+	flood-color: var(--wp--preset--color--contrast);
+	flood-opacity: 0.12;
+}
+
+.wp-block-agent-directory-office-map__shadow-far {
+	flood-color: var(--wp--preset--color--contrast);
+	flood-opacity: 0.18;
 }
 
 .wp-block-agent-directory-office-map__city circle {
@@ -84,6 +92,14 @@
 	fill: var(--wp--preset--color--accent);
 	stroke: var(--wp--preset--color--base);
 	stroke-width: 4;
+}
+
+/* Each office's town, named in the pin's color. */
+.wp-block-agent-directory-office-map__pin-label {
+	fill: var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 20px;
+	font-weight: 700;
 }
 
 .wp-block-agent-directory-office-map__pin text {

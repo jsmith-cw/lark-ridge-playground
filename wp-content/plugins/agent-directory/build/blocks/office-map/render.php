@@ -78,8 +78,22 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 						);
 						?>
 					</title>
-					<path class="wp-block-agent-directory-office-map__state" d="<?php echo esc_attr( Offices::outline_path() ); ?>" />
-					<?php foreach ( Offices::landmarks( $agent_directory_offices ) as $agent_directory_town ) : ?>
+					<?php
+					/*
+					 * The state's shadow is an SVG filter, not CSS drop-shadow(): Safari
+					 * ignores CSS filter functions on shapes inside an SVG. Its color and
+					 * strength come from style.css (flood-color, flood-opacity).
+					 */
+					?>
+					<defs>
+						<filter id="<?php echo esc_attr( $agent_directory_uid . '-shadow' ); ?>" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+							<feDropShadow class="wp-block-agent-directory-office-map__shadow-near" dx="0" dy="1" stdDeviation="1" />
+							<feDropShadow class="wp-block-agent-directory-office-map__shadow-far" dx="0" dy="10" stdDeviation="7" />
+						</filter>
+					</defs>
+					<path class="wp-block-agent-directory-office-map__state" d="<?php echo esc_attr( Offices::outline_path() ); ?>" filter="url(#<?php echo esc_attr( $agent_directory_uid . '-shadow' ); ?>)" />
+					<?php $agent_directory_labels = Offices::labels( $agent_directory_offices ); ?>
+					<?php foreach ( $agent_directory_labels['towns'] as $agent_directory_town ) : ?>
 						<g class="wp-block-agent-directory-office-map__city" aria-hidden="true">
 							<circle cx="<?php echo esc_attr( $agent_directory_town['x'] ); ?>" cy="<?php echo esc_attr( $agent_directory_town['y'] ); ?>" r="5" />
 							<text x="<?php echo esc_attr( $agent_directory_town['label_x'] ); ?>" y="<?php echo esc_attr( $agent_directory_town['label_y'] ); ?>" text-anchor="<?php echo esc_attr( $agent_directory_town['anchor'] ); ?>" dominant-baseline="central"><?php echo esc_html( $agent_directory_town['name'] ); ?></text>
@@ -92,6 +106,9 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 								<text text-anchor="middle" dominant-baseline="central"><?php echo (int) ( array_search( $agent_directory_pin, $agent_directory_offices, true ) + 1 ); ?></text>
 							<?php endif; ?>
 						</g>
+					<?php endforeach; ?>
+					<?php foreach ( $agent_directory_labels['pins'] as $agent_directory_label ) : ?>
+						<text class="wp-block-agent-directory-office-map__pin-label" aria-hidden="true" x="<?php echo esc_attr( $agent_directory_label['label_x'] ); ?>" y="<?php echo esc_attr( $agent_directory_label['label_y'] ); ?>" text-anchor="<?php echo esc_attr( $agent_directory_label['anchor'] ); ?>" dominant-baseline="central"><?php echo esc_html( $agent_directory_label['name'] ); ?></text>
 					<?php endforeach; ?>
 				</svg>
 			</figure>

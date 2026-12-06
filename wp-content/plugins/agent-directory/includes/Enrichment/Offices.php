@@ -77,69 +77,103 @@ final class Offices {
 	private const LABEL_GAP    = 10;
 
 	/**
-	 * Landmark towns to draw, each label placed where it overlaps no office
-	 * pin, no other town dot and no other label. A town too close to an
-	 * office to read, or whose label fits nowhere, is left out.
+	 * Labels for the drawing. Each office pin is named first, in the pin's
+	 * color, so an office in a small town (or in a landmark town, whose own
+	 * label it replaces) is never an unnamed dot. Then the landmark towns,
+	 * each label placed where it overlaps no pin, no other town dot and no
+	 * other label. A landmark too close to an office to read, or any label
+	 * that fits nowhere, is left out; numbered pins still match the list.
 	 *
 	 * @param array<int, array<string, mixed>> $offices Decorated offices.
-	 * @return array<int, array{name: string, x: float, y: float, label_x: float, label_y: float, anchor: string}>
+	 * @return array{pins: array<int, array{name: string, label_x: float, label_y: float, anchor: string}>, towns: array<int, array{name: string, x: float, y: float, label_x: float, label_y: float, anchor: string}>}
 	 */
-	public static function landmarks( array $offices ): array {
+	public static function labels( array $offices ): array {
 		$pin_radius = ( count( $offices ) > 1 ? 16 : 12 ) + 4;
 		$pins       = array_filter( $offices, static fn( $office ) => $office['has_coordinates'] );
-		$dots       = array();
-		foreach ( self::LANDMARKS as $name => $point ) {
-			$dots[ $name ] = self::project( $point[0], $point[1] );
-		}
 
-		$out    = array();
-		$placed = array();
+		// Landmark dots that are drawn: none within reading distance of a pin.
+		$dots = array();
 		foreach ( self::LANDMARKS as $name => $point ) {
-			[ $x, $y ] = $dots[ $name ];
+			[ $x, $y ] = self::project( $point[0], $point[1] );
 			foreach ( $pins as $office ) {
 				if ( hypot( $office['x'] - $x, $office['y'] - $y ) < 40 ) {
 					continue 2;
 				}
 			}
+			$dots[ $name ] = array( $x, $y );
+		}
 
-			// Toward the middle of the state first, so labels stay inside the drawing.
-			$inward = $x > self::WIDTH / 2 ? 'left' : 'right';
-			$sides  = array_unique( array_filter( array( $point[2], $inward, 'left' === $inward ? 'right' : 'left', 'below', 'above' ) ) );
+		$placed = array();
+		$place  = static function ( string $name, float $x, float $y, array $sides, float $gap ) use ( $dots, $pins, $pin_radius, &$placed ): ?array {
 			foreach ( $sides as $side ) {
-				$label = self::label_box( $x, $y, mb_strlen( $name ) * self::LABEL_LETTER, $side );
+				$label = self::label_box( $x, $y, mb_strlen( $name ) * self::LABEL_LETTER, $side, $gap );
 				if ( self::label_fits( $label, $name, $dots, $pins, $pin_radius, $placed ) ) {
 					$placed[] = $label;
-					$out[]    = array(
-						'name'    => $name,
-						'x'       => $x,
-						'y'       => $y,
-						'label_x' => $label['text_x'],
-						'label_y' => $label['text_y'],
-						'anchor'  => $label['anchor'],
-					);
-					continue 2;
+					return $label;
 				}
+			}
+			return null;
+		};
+		// Toward the middle of the state first, so labels stay inside the drawing.
+		$sides = static function ( float $x, string $preferred = '' ): array {
+			$inward = $x > self::WIDTH / 2 ? 'left' : 'right';
+			return array_values( array_unique( array_filter( array( $preferred, $inward, 'left' === $inward ? 'right' : 'left', 'below', 'above' ) ) ) );
+		};
+
+		$out = array(
+			'pins'  => array(),
+			'towns' => array(),
+		);
+		$named = array();
+		foreach ( $pins as $office ) {
+			$name = (string) ( $office['city'] ?? '' );
+			if ( '' === $name || isset( $named[ $name ] ) ) {
+				continue;
+			}
+			$named[ $name ] = true;
+			// Clear of the pin's own circle and its outline.
+			$label = $place( $name, (float) $office['x'], (float) $office['y'], $sides( (float) $office['x'] ), $pin_radius );
+			if ( $label ) {
+				$out['pins'][] = array(
+					'name'    => $name,
+					'label_x' => $label['text_x'],
+					'label_y' => $label['text_y'],
+					'anchor'  => $label['anchor'],
+				);
+			}
+		}
+		foreach ( $dots as $name => [ $x, $y ] ) {
+			$label = $place( $name, $x, $y, $sides( $x, self::LANDMARKS[ $name ][2] ), self::LABEL_GAP );
+			if ( $label ) {
+				$out['towns'][] = array(
+					'name'    => $name,
+					'x'       => $x,
+					'y'       => $y,
+					'label_x' => $label['text_x'],
+					'label_y' => $label['text_y'],
+					'anchor'  => $label['anchor'],
+				);
 			}
 		}
 		return $out;
 	}
 
 	/**
-	 * Where a label sits on one side of its dot: its box, and the text position and anchor.
+	 * Where a label sits on one side of its dot, $gap away: its box, and the text position and anchor.
 	 *
 	 * @return array{left: float, right: float, top: float, bottom: float, text_x: float, text_y: float, anchor: string}
 	 */
-	private static function label_box( float $x, float $y, float $width, string $side ): array {
+	private static function label_box( float $x, float $y, float $width, string $side, float $gap = self::LABEL_GAP ): array {
 		$half = self::LABEL_HEIGHT / 2;
 		switch ( $side ) {
 			case 'left':
-				return array( 'left' => $x - self::LABEL_GAP - $width, 'right' => $x - self::LABEL_GAP, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x - self::LABEL_GAP, 'text_y' => $y, 'anchor' => 'end' );
+				return array( 'left' => $x - $gap - $width, 'right' => $x - $gap, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x - $gap, 'text_y' => $y, 'anchor' => 'end' );
 			case 'below':
 			case 'above':
-				$text_y = 'below' === $side ? $y + self::LABEL_GAP + $half : $y - self::LABEL_GAP - $half;
+				$text_y = 'below' === $side ? $y + $gap + $half : $y - $gap - $half;
 				return array( 'left' => $x - $width / 2, 'right' => $x + $width / 2, 'top' => $text_y - $half, 'bottom' => $text_y + $half, 'text_x' => $x, 'text_y' => $text_y, 'anchor' => 'middle' );
 			default:
-				return array( 'left' => $x + self::LABEL_GAP, 'right' => $x + self::LABEL_GAP + $width, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x + self::LABEL_GAP, 'text_y' => $y, 'anchor' => 'start' );
+				return array( 'left' => $x + $gap, 'right' => $x + $gap + $width, 'top' => $y - $half, 'bottom' => $y + $half, 'text_x' => $x + $gap, 'text_y' => $y, 'anchor' => 'start' );
 		}
 	}
 
