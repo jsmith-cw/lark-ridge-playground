@@ -16,9 +16,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Builds the starting post content for a new agent, in three sections:
  *
- * 1. Agent header (a soft band): photo, name, title, office towns, lines of
- *    business, phone and email as text links, and Get a quote as the one
- *    filled button.
+ * 1. Agent header (a soft band), split in two: on the left the photo, name,
+ *    title, office towns and lines of business; on the right a contact card
+ *    (phone and email as text links, Get a quote as the one filled button)
+ *    that sits on the band's bottom edge.
  * 2. About the agent: an empty bio paragraph. Marketing adds the promotion,
  *    Google rating and Our team here. With nothing in it, the section prints
  *    nothing (see Enrichment::skip_empty_section()).
@@ -51,6 +52,7 @@ final class ProfileContent {
 	public const HEADER_CLASS  = 'agent-profile-header';
 	public const CONTENT_CLASS = 'agent-profile-content';
 	public const OFFICE_CLASS  = 'agent-profile-office';
+	public const CONTACT_CLASS = 'agent-profile-contact';
 
 	/**
 	 * Initial content for a newly synced agent.
@@ -131,15 +133,6 @@ final class ProfileContent {
 					),
 					'<p class="agent-profile-lines"></p>'
 				),
-				self::block(
-					'buttons',
-					array(),
-					"<div class=\"wp-block-buttons\">\n"
-					. self::text_link_button( 'agent_phone_display', 'agent_phone_link', __( 'Call (from agent system)', 'agent-directory' ) )
-					. "\n\n"
-					. self::text_link_button( 'agent_email', 'agent_email_link', __( 'Email (from agent system)', 'agent-directory' ) )
-					. "\n</div>"
-				),
 			)
 		);
 
@@ -156,14 +149,13 @@ final class ProfileContent {
 				),
 				'layout'   => array( 'type' => 'default' ),
 			),
-			"<div class=\"wp-block-group\">\n" . implode( "\n\n", array( $name, $title, $details, '<!-- wp:agent-directory/quote-button /-->' ) ) . "\n</div>"
+			"<div class=\"wp-block-group\">\n" . implode( "\n\n", array( $name, $title, $details ) ) . "\n</div>"
 		);
 
-		$row = self::block(
+		$who = self::block(
 			'group',
 			array(
 				'metadata' => array( 'name' => __( 'Photo and details', 'agent-directory' ) ),
-				'align'    => 'wide',
 				'style'    => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|50' ) ),
 				'layout'   => array(
 					'type'              => 'flex',
@@ -171,7 +163,54 @@ final class ProfileContent {
 					'verticalAlignment' => 'center',
 				),
 			),
-			"<div class=\"wp-block-group alignwide\">\n" . $photo . "\n\n" . $identity . "\n</div>"
+			"<div class=\"wp-block-group\">\n" . $photo . "\n\n" . $identity . "\n</div>"
+		);
+
+		// Phone and email, stacked, then Get a quote: the contact card docked on the band's bottom edge.
+		$contact = self::block(
+			'group',
+			array(
+				'metadata'  => array( 'name' => __( 'Contact card', 'agent-directory' ) ),
+				'className' => self::CONTACT_CLASS,
+				'style'     => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|30' ) ),
+				'layout'    => array( 'type' => 'default' ),
+			),
+			'<div class="wp-block-group ' . self::CONTACT_CLASS . "\">\n"
+			. self::synced_group(
+				array(
+					self::block(
+						'buttons',
+						array(
+							'layout' => array(
+								'type'        => 'flex',
+								'orientation' => 'vertical',
+							),
+						),
+						"<div class=\"wp-block-buttons\">\n"
+						. self::text_link_button( 'agent_phone_display', 'agent_phone_link', __( 'Call (from agent system)', 'agent-directory' ) )
+						. "\n\n"
+						. self::text_link_button( 'agent_email', 'agent_email_link', __( 'Email (from agent system)', 'agent-directory' ) )
+						. "\n</div>"
+					),
+				)
+			)
+			. "\n\n<!-- wp:agent-directory/quote-button /-->\n</div>"
+		);
+
+		$row = self::block(
+			'group',
+			array(
+				'metadata' => array( 'name' => __( 'Header row', 'agent-directory' ) ),
+				'align'    => 'wide',
+				'style'    => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|50' ) ),
+				'layout'   => array(
+					'type'              => 'flex',
+					'flexWrap'          => 'wrap',
+					'justifyContent'    => 'space-between',
+					'verticalAlignment' => 'bottom',
+				),
+			),
+			"<div class=\"wp-block-group alignwide\">\n" . $who . "\n\n" . $contact . "\n</div>"
 		);
 
 		return self::section(

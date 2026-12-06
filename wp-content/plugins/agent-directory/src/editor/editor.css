@@ -33,3 +33,14 @@
 .block-editor-block-list__block + .agent-directory-synced {
 	margin-block-start: 2.25rem !important;
 }
+
+/*
+ * With no photo set, core's Featured image placeholder is a fixed 200px
+ * tall and ignores the block's 1:1 ratio, so the header's round crop turns
+ * into an oval. Keep the placeholder square, like the photo it stands for.
+ */
+.agent-profile-header .wp-block-post-featured-image > .components-placeholder {
+	height: auto !important;
+	min-height: 0;
+	aspect-ratio: 1;
+}

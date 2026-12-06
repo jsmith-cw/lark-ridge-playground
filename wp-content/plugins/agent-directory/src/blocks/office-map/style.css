@@ -1,7 +1,16 @@
 /*
- * Office map: the state drawing beside the office cards on wide screens,
- * stacked on phones. Colors are theme presets, so the drawing follows the look.
+ * Office map: the offices in a row (one column each, numbered to match the
+ * pins when there is more than one), then the state drawing centered below
+ * them. The drawing is a cut-paper piece: the state in the page color with
+ * a shadow that follows its outline, over a faint grid of section lines
+ * that fades out from the middle. Colors are theme presets, so the drawing
+ * follows the look.
  */
+/* The grid behind the drawing runs past it, but never past the block. */
+.wp-block-agent-directory-office-map {
+	overflow-x: clip;
+}
+
 .wp-block-agent-directory-office-map > * + * {
 	margin-block-start: var(--wp--preset--spacing--40);
 }
@@ -12,35 +21,53 @@
 
 .wp-block-agent-directory-office-map__layout {
 	display: grid;
-	gap: var(--wp--preset--spacing--40);
-	align-items: start;
-}
-
-@media (min-width: 48em) {
-
-	.wp-block-agent-directory-office-map__layout {
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-	}
+	gap: var(--wp--preset--spacing--50);
 }
 
 .wp-block-agent-directory-office-map__locator {
+	position: relative;
+	isolation: isolate;
+	justify-self: center;
+	width: min(100%, 56rem);
 	margin: 0;
-	padding: var(--wp--preset--spacing--30);
-	border-radius: var(--wp--custom--radius--large);
-	background-color: var(--wp--preset--color--base-2);
+	padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+}
+
+/* Section lines behind the state, fading out toward the edges. */
+.wp-block-agent-directory-office-map__locator::before {
+	--agent-directory-grid: 2.75rem;
+	--agent-directory-grid-ink: color-mix(in srgb, var(--wp--preset--color--contrast) 16%, transparent);
+	content: "";
+	position: absolute;
+	z-index: -1;
+	/* Wider than the drawing, so the lines run out past the state's edges. */
+	inset: calc(-1 * var(--wp--preset--spacing--50)) -15%;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, var(--agent-directory-grid-ink) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--agent-directory-grid-ink) 1px, transparent 1px);
+	background-size: var(--agent-directory-grid) var(--agent-directory-grid);
+	background-position: center;
+	-webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+	mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
 }
 
 .wp-block-agent-directory-office-map__locator svg {
 	display: block;
 	width: 100%;
 	height: auto;
+	overflow: visible;
 }
 
+/* The state as a piece of paper: page color, no outline, a shadow that follows its shape. */
 .wp-block-agent-directory-office-map__state {
 	fill: var(--wp--preset--color--base);
-	stroke: var(--wp--preset--color--contrast-2);
-	stroke-width: 2;
+	stroke: color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent);
+	stroke-width: 1;
 	stroke-linejoin: round;
+	filter:
+		drop-shadow(0 1px 1px color-mix(in srgb, var(--wp--preset--color--contrast) 12%, transparent))
+		drop-shadow(0 10px 14px color-mix(in srgb, var(--wp--preset--color--contrast) 18%, transparent));
 }
 
 .wp-block-agent-directory-office-map__city circle {
@@ -66,9 +93,11 @@
 	font-weight: 700;
 }
 
+/* One column per office, as many across as fit. */
 .wp-block-agent-directory-office-map__offices {
 	display: grid;
-	gap: var(--wp--preset--spacing--40);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
 	margin: 0;
 	padding: 0;
 	list-style: none;

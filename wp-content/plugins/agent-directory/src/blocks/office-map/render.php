@@ -39,6 +39,30 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 	<h2 class="wp-block-agent-directory-office-map__heading" id="<?php echo esc_attr( $agent_directory_uid . '-heading' ); ?>"><?php echo esc_html( $agent_directory_heading ); ?></h2>
 
 	<div class="wp-block-agent-directory-office-map__layout">
+		<ol class="wp-block-agent-directory-office-map__offices<?php echo $agent_directory_many ? ' is-numbered' : ''; ?>">
+			<?php foreach ( $agent_directory_offices as $agent_directory_office ) : ?>
+				<li class="wp-block-agent-directory-office-map__office">
+					<h3 class="wp-block-agent-directory-office-map__office-name"><?php echo esc_html( '' !== $agent_directory_office['label'] ? $agent_directory_office['label'] : $agent_directory_office['city_state'] ); ?></h3>
+					<p class="wp-block-agent-directory-office-map__address"><?php echo esc_html( $agent_directory_office['address'] ); ?></p>
+					<?php if ( '' !== $agent_directory_office['phone_display'] ) : ?>
+						<p><a href="<?php echo esc_url( $agent_directory_office['phone_link'], array( 'tel' ) ); ?>"><?php echo esc_html( $agent_directory_office['phone_display'] ); ?></a></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $attributes['showHours'] ) && '' !== (string) $agent_directory_office['hours'] ) : ?>
+						<p class="wp-block-agent-directory-office-map__hours"><?php echo esc_html( $agent_directory_office['hours'] ); ?></p>
+					<?php endif; ?>
+					<p>
+						<a class="wp-block-agent-directory-office-map__directions" href="<?php echo esc_url( $agent_directory_office['directions_url'] ); ?>">
+							<?php esc_html_e( 'Get directions', 'agent-directory' ); ?><span class="agent-directory-visually-hidden">
+							<?php
+							/* translators: %s: office name. */
+							echo esc_html( sprintf( __( ' to the %s', 'agent-directory' ), '' !== $agent_directory_office['label'] ? $agent_directory_office['label'] : $agent_directory_office['city'] ) );
+							?>
+							</span>
+						</a>
+					</p>
+				</li>
+			<?php endforeach; ?>
+		</ol>
 		<?php if ( $agent_directory_pins ) : ?>
 			<figure class="wp-block-agent-directory-office-map__locator">
 				<svg viewBox="0 0 <?php echo (int) Offices::WIDTH; ?> <?php echo (int) Offices::height(); ?>" role="img" aria-labelledby="<?php echo esc_attr( $agent_directory_uid . '-title' ); ?>" focusable="false">
@@ -73,29 +97,5 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 			</figure>
 		<?php endif; ?>
 
-		<ol class="wp-block-agent-directory-office-map__offices<?php echo $agent_directory_many ? ' is-numbered' : ''; ?>">
-			<?php foreach ( $agent_directory_offices as $agent_directory_office ) : ?>
-				<li class="wp-block-agent-directory-office-map__office">
-					<h3 class="wp-block-agent-directory-office-map__office-name"><?php echo esc_html( '' !== $agent_directory_office['label'] ? $agent_directory_office['label'] : $agent_directory_office['city_state'] ); ?></h3>
-					<p class="wp-block-agent-directory-office-map__address"><?php echo esc_html( $agent_directory_office['address'] ); ?></p>
-					<?php if ( '' !== $agent_directory_office['phone_display'] ) : ?>
-						<p><a href="<?php echo esc_url( $agent_directory_office['phone_link'], array( 'tel' ) ); ?>"><?php echo esc_html( $agent_directory_office['phone_display'] ); ?></a></p>
-					<?php endif; ?>
-					<?php if ( ! empty( $attributes['showHours'] ) && '' !== (string) $agent_directory_office['hours'] ) : ?>
-						<p class="wp-block-agent-directory-office-map__hours"><?php echo esc_html( $agent_directory_office['hours'] ); ?></p>
-					<?php endif; ?>
-					<p>
-						<a class="wp-block-agent-directory-office-map__directions" href="<?php echo esc_url( $agent_directory_office['directions_url'] ); ?>">
-							<?php esc_html_e( 'Get directions', 'agent-directory' ); ?><span class="agent-directory-visually-hidden">
-							<?php
-							/* translators: %s: office name. */
-							echo esc_html( sprintf( __( ' to the %s', 'agent-directory' ), '' !== $agent_directory_office['label'] ? $agent_directory_office['label'] : $agent_directory_office['city'] ) );
-							?>
-							</span>
-						</a>
-					</p>
-				</li>
-			<?php endforeach; ?>
-		</ol>
 	</div>
 </section>
