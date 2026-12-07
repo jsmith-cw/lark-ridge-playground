@@ -109,6 +109,11 @@ a:where(:not(.wp-element-button)):hover {
 	border-bottom: 1px solid var(--wp--custom--header--border);
 }
 
+/* The button focus ring follows the header's text color: the global dark ring was 1.46:1 on County Road's brown header. */
+.lark-ridge-header :is(.wp-element-button, .wp-block-button__link):focus-visible {
+	outline-color: var(--wp--custom--header--text);
+}
+
 /* Specific enough to beat core's white overlay default for navigations without a set color. */
 .lark-ridge-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
 	background-color: var(--wp--custom--header--background);
@@ -320,11 +325,11 @@ a:where(:not(.wp-element-button)):hover {
 
 .agent-profile-header .agent-profile-title {
 	margin-block-start: var(--wp--preset--spacing--20);
-	color: var(--wp--preset--color--contrast-2);
+	color: var(--lr-muted, var(--wp--preset--color--contrast-2));
 }
 
 .agent-profile-header .agent-profile-lines {
-	color: var(--wp--preset--color--contrast-2);
+	color: var(--lr-muted, var(--wp--preset--color--contrast-2));
 	font-size: var(--wp--preset--font-size--small);
 }
 
@@ -444,6 +449,39 @@ a:where(:not(.wp-element-button)):hover {
 .is-style-section-dark {
 	--lr-on: var(--wp--custom--band--text);
 	--lr-shapes-ink: var(--wp--custom--band--action);
+}
+
+/*
+ * Muted text (--lr-muted): the quote attribution, the agent header's title
+ * and lines, and the Muted paragraph style. On white and light sections it
+ * is the look's contrast-2; a filled section uses its own text color at 85%,
+ * which stays above 4.5:1 in every look and style (80% fell to 4.33:1 on
+ * Kitchen Table's Warm tile in the Dec 7 contrast audit). A fixed gray was
+ * unreadable once the section color button turned the section dark.
+ */
+:is([class*="is-style-tile-"], .is-style-section-dark) {
+	--lr-muted: color-mix(in srgb, var(--lr-on) 85%, transparent);
+}
+
+/*
+ * White panels inside a filled section (cards, the agent contact bar) go
+ * back to the page's own colors, so their focus rings and muted text don't
+ * take the section's light ones and vanish on white.
+ */
+:is([class*="is-style-tile-"], .is-style-section-dark) :is(.is-style-card, .agent-profile-contact) {
+	--lr-on: var(--wp--preset--color--contrast);
+	--lr-muted: var(--wp--preset--color--contrast-2);
+}
+
+/* And the contact bar's Get a quote keeps the site's button colors, not the section's, which can match the white bar. */
+:is([class*="is-style-tile-"], .is-style-section-dark) .agent-profile-contact .wp-block-button:not(.is-style-text) .wp-block-button__link {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+}
+
+:is([class*="is-style-tile-"], .is-style-section-dark) .agent-profile-contact .wp-block-button:not(.is-style-text) .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
 }
 
 /* The global button focus ring is the dark text color, which disappears on a deep tile or a dark band. */

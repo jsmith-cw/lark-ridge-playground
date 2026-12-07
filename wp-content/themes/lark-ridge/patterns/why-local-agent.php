@@ -10,6 +10,7 @@
  * @package lark-ridge
  */
 
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Why a local agent"},"align":"full","className":"has-map-section-route","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"},"templateLock":"contentOnly"} -->
 <section class="wp-block-group alignfull has-map-section-route" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
@@ -18,8 +19,8 @@
 <h2 class="wp-block-heading">Why a local agent</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"fontSize":"large","textColor":"contrast-2"} -->
-<p class="has-contrast-2-color has-text-color has-large-font-size">Someone who lives where you do already knows the roads, the weather and the people you would call after a storm.</p>
+<!-- wp:paragraph {"className":"is-style-muted","fontSize":"large"} -->
+<p class="is-style-muted has-large-font-size">Someone who lives where you do already knows the roads, the weather and the people you would call after a storm.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

@@ -51,6 +51,9 @@ final class Hooks {
 						'description'       => __( 'An agent name, a North Dakota town, or a ZIP code.', 'agent-directory' ),
 						'type'              => 'string',
 						'default'           => '',
+						// Its own sanitizer skips core's type check, so check the type
+						// here: ?q[]=x would otherwise reach clean_query() and fatal.
+						'validate_callback' => 'rest_validate_request_arg',
 						'sanitize_callback' => array( Finder::class, 'clean_query' ),
 					),
 					'radius' => array(

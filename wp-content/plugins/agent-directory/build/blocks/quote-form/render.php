@@ -56,7 +56,6 @@ $agent_directory_context = array(
 	'busy'        => false,
 	'error'       => '',
 	'endpoint'    => QuoteEndpoint::url(),
-	'nonce'       => wp_create_nonce( 'wp_rest' ),
 	'showPayload' => ! empty( $attributes['showPayload'] ),
 	'agentId'     => $agent_directory_agent['source_id'] ?? '',
 	'hasAgent'    => (bool) $agent_directory_agent,

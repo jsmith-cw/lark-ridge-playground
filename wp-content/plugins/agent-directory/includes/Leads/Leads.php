@@ -120,14 +120,15 @@ final class Leads {
 	 * analytics tools count it), so the landing page always matches the
 	 * campaign. First-party sessionStorage only: no cookie, cleared when the
 	 * tab closes, never sent anywhere except with a quote request the visitor
-	 * submits.
+	 * submits. A review link's key is left out of the landing page, so a
+	 * reviewer's working link never reaches the lead system.
 	 */
 	public static function print_first_touch_script(): void {
 		if ( is_admin() || is_feed() ) {
 			return;
 		}
 		$script = <<<'JS'
-(function(){try{var k='larkRidgeFirstTouch',p=new URLSearchParams(location.search),u={};['source','medium','campaign','term','content'].forEach(function(n){var v=p.get('utm_'+n);if(v)u[n]=v.slice(0,200);});var s=JSON.parse(sessionStorage.getItem(k)||'null');if(s&&(!Object.keys(u).length||JSON.stringify(s.utm)===JSON.stringify(u)))return;var r=document.referrer;if(r&&new URL(r).host===location.host)r='';sessionStorage.setItem(k,JSON.stringify({landing_page:location.href.slice(0,500),referrer:r.slice(0,500),utm:u}));}catch(e){}})();
+(function(){try{var k='larkRidgeFirstTouch',p=new URLSearchParams(location.search),u={};['source','medium','campaign','term','content'].forEach(function(n){var v=p.get('utm_'+n);if(v)u[n]=v.slice(0,200);});var s=JSON.parse(sessionStorage.getItem(k)||'null');if(s&&(!Object.keys(u).length||JSON.stringify(s.utm)===JSON.stringify(u)))return;var r=document.referrer;if(r&&new URL(r).host===location.host)r='';var l=new URL(location.href);l.searchParams.delete('review_key');sessionStorage.setItem(k,JSON.stringify({landing_page:l.href.slice(0,500),referrer:r.slice(0,500),utm:u}));}catch(e){}})();
 JS;
 		wp_print_inline_script_tag( $script, array( 'id' => 'agent-directory-first-touch' ) );
 	}

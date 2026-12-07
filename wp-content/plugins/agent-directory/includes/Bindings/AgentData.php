@@ -13,6 +13,7 @@
 
 namespace AgentDirectory\Bindings;
 
+use AgentDirectory\Review\ShareView;
 use AgentDirectory\AgentMeta;
 use AgentDirectory\PostType;
 
@@ -170,7 +171,9 @@ final class AgentData {
 			return null;
 		}
 		$post = get_post( $post_id );
-		if ( ( ! is_post_publicly_viewable( $post ) && ! current_user_can( 'read_post', $post_id ) ) || post_password_required( $post ) ) {
+		// A review link shows its draft to someone without a login.
+		$readable = is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post_id ) || ShareView::serving( $post_id );
+		if ( ! $readable || post_password_required( $post ) ) {
 			return null;
 		}
 		$values = self::values( $post_id );
@@ -199,7 +202,10 @@ final class AgentData {
 	/**
 	 * Drops a block whose only content is agent data that's empty for this
 	 * agent, such as "Other offices" for a single-office agent, so the page
-	 * doesn't render an empty paragraph.
+	 * doesn't render an empty paragraph. Off an agent profile there is no
+	 * agent data at all, so a bound block placed on a page (the Now hiring
+	 * promotion's email button) is dropped instead of rendering a button
+	 * with no link.
 	 *
 	 * @param string         $html     Rendered block.
 	 * @param array          $block    Parsed block.
@@ -211,15 +217,16 @@ final class AgentData {
 			return $html;
 		}
 		$post_id = (int) ( $instance->context['postId'] ?? 0 );
-		if ( ! $post_id || PostType::NAME !== get_post_type( $post_id ) ) {
+		if ( ! $post_id ) {
 			return $html;
 		}
-		$values = null;
+		$is_agent = PostType::NAME === get_post_type( $post_id );
+		$values   = null;
 		foreach ( $bindings as $binding ) {
 			if ( self::SOURCE !== ( $binding['source'] ?? '' ) ) {
 				return $html;
 			}
-			$values ??= self::values( $post_id );
+			$values ??= $is_agent ? self::values( $post_id ) : array();
 			if ( '' !== ( $values[ $binding['args']['key'] ?? '' ] ?? '' ) ) {
 				return $html;
 			}

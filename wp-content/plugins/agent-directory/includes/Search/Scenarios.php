@@ -93,6 +93,8 @@ final class Scenarios {
 			self::make( 'G9', 'Towns and ZIP codes', 'ZIP code outside North Dakota', '12345', 'none', array(), array(), 'The standard no-results message says the ZIP isn\'t on file.' ),
 			self::make( 'G10', 'Towns and ZIP codes', 'Name and town together', 'John Olson Minot', 'results', array( 'John Olson, Minot: exact, 2 mi to Minot', 'John Olson, Fargo: exact, 230 mi to Fargo' ), array(), 'This is what /john-olson-minot becomes. The Minot John Olson comes first; the other is still listed.', array( 'place' => 'Minot, ND' ) ),
 			self::make( 'G11', 'Towns and ZIP codes', 'Town with no agent nearby, smallest distance chosen', 'Harvey', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'Nobody within 10 or 25 miles, so it widens to 50 and the note names the last distance that found nobody.', array( 'radius' => 50, 'message' => 'No agents within 25 miles, so we searched within 50 miles.' ), 10 ),
+			self::make( 'G12', 'Towns and ZIP codes', 'Town, state and ZIP code, as in a mailing address', 'Bismarck, ND 58501', 'results', array( 'Sarah Lund, Bismarck: nearby, 1 mi to Bismarck', 'Greg Bauer, Bismarck: nearby, 4 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 4 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 4 mi to Bismarck', 'Paige Wolden, Bismarck: nearby, 5 mi to Bismarck', 'Leah Schaff, Mandan: nearby, 6 mi to Mandan' ), array(), 'The state and ZIP after the comma are read as part of the address, not as a first name. Before Dec 7 this found no one.', array( 'place' => 'Bismarck, ND' ) ),
+			self::make( 'G13', 'Towns and ZIP codes', 'Name, comma, town', 'John Olson, Minot', 'results', array( 'John Olson, Minot: exact, 2 mi to Minot', 'John Olson, Fargo: exact, 230 mi to Fargo' ), array(), 'A town after the comma is a town, so this reads like G10, not as "Last, First".', array( 'place' => 'Minot, ND' ) ),
 
 			// Lines of business (the finder's Which agents setting, or ?line= in a link).
 			self::make( 'H1', 'Lines of business', 'Farm and ranch agents near a city', 'Minot', 'results', array( 'John Olson, Minot: nearby, 2 mi to Minot' ), array(), 'Only agents who write farm and ranch. The other Minot agents don\'t.', array(), 0, array( 'farm-ranch' ) ),
@@ -380,7 +382,96 @@ final class Scenarios {
 		}
 		$out[] = self::invariant( 'An empty search shows no results unless the finder lists its agents (then all of them), and an unoffered radius falls back to the default', $problems );
 
+		// 7. The rendered block: a ?line= link filters, "Show all agents" clears
+		// it, and searches stay at the page's own address (?page_id= on a
+		// draft, the review link on a review copy). Dec 7: a search on the
+		// pending Farm and ranch page went to /?q=Minot, the home page.
+		$problems = array();
+		$finder_page = get_page_by_path( 'find-an-agent' );
+		$business    = get_page_by_path( 'business' );
+		if ( $finder_page ) {
+			$html = self::render( array(), array( 'q' => 'Minot', 'line' => 'farm-ranch' ), $finder_page );
+			if ( ! str_contains( $html, 'farm and ranch insurance within' ) ) {
+				$problems[] = '?line=farm-ranch on Find an agent did not filter the results';
+			}
+			if ( ! preg_match( '/name="line" value="farm-ranch"/', $html ) ) {
+				$problems[] = 'the ?line= filter is not carried into the next search';
+			}
+			if ( ! preg_match( '/agent-finder__filter">.*?href="([^"]+)"/s', $html, $link ) || str_contains( html_entity_decode( $link[1] ), 'line=' ) ) {
+				$problems[] = 'Show all agents on a ?line= link does not drop the filter';
+			}
+		}
+		if ( $business ) {
+			$html = self::render( array( 'lines' => array( 'business' ) ), array( 'q' => 'Minot' ), $business );
+			if ( ! preg_match( '/agent-finder__filter">.*?href="([^"]+)"/s', $html, $link ) || ! str_contains( html_entity_decode( $link[1] ), 'line=all' ) ) {
+				$problems[] = 'Show all agents on a filtered page does not link to ?line=all';
+			}
+			$html = self::render( array( 'lines' => array( 'business' ) ), array( 'q' => 'Minot', 'line' => 'all' ), $business );
+			if ( str_contains( $html, 'business insurance within' ) ) {
+				$problems[] = '?line=all did not clear a page\'s own filter';
+			}
+		}
+		$draft = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'pending',
+				'post_title'   => 'search-check draft',
+				'post_content' => '<!-- wp:agent-directory/finder /-->',
+			)
+		);
+		if ( $draft && ! is_wp_error( $draft ) ) {
+			$page = get_post( $draft );
+			$html = self::render( array(), array(), $page );
+			if ( ! str_contains( $html, 'page_id=' . $draft ) || ! preg_match( '/name="page_id" value="' . $draft . '"/', $html ) ) {
+				$problems[] = 'a search on a draft page would leave the page (no ?page_id= in the form)';
+			}
+			$key  = str_repeat( 'a', 40 );
+			$html = self::render( array(), array(), $page, $key );
+			if ( ! str_contains( $html, 'review_key=' . $key ) || ! preg_match( '/name="review_key" value="' . $key . '"/', $html ) ) {
+				$problems[] = 'a search on a review copy would leave the review link';
+			}
+			wp_delete_post( $draft, true );
+		}
+		$out[] = self::invariant( 'The finder keeps its line filter and the page\'s own address (a draft\'s ?page_id=, a review link) in every search', $problems );
+
 		return $out;
+	}
+
+	/**
+	 * Renders the finder block as if on that page, with that query string.
+	 *
+	 * @param array    $attrs  Block attributes.
+	 * @param array    $get    Query string.
+	 * @param \WP_Post $page   The page the block is on.
+	 * @param string   $review A review link's key, as if the page were opened with it.
+	 */
+	private static function render( array $attrs, array $get, \WP_Post $page, string $review = '' ): string {
+		global $wp_query, $post;
+		$saved = array( $wp_query, $post, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Saved and restored, not read.
+
+		$_GET                        = $get; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$wp_query                    = new \WP_Query(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+		$wp_query->is_singular       = true;
+		$wp_query->is_page           = true;
+		$wp_query->queried_object    = $page;
+		$wp_query->queried_object_id = $page->ID;
+		if ( '' !== $review ) {
+			$wp_query->set( \AgentDirectory\Review\ShareView::QUERY_VAR, $review );
+		}
+		$post = $page; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+
+		$html = render_block(
+			array(
+				'blockName'    => 'agent-directory/finder',
+				'attrs'        => $attrs,
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+
+		[ $wp_query, $post, $_GET ] = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		return $html;
 	}
 
 	private static function invariant( string $name, array $problems ): array {

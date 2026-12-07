@@ -107,7 +107,7 @@ final class StartHere {
 				<p>
 					<?php
 					if ( self::is_playground() ) {
-						esc_html_e( 'This copy of the site runs in your browser and belongs to you alone. Try anything: nothing you change reaches anyone else, and closing the tab throws it all away.', 'site-guides' );
+						esc_html_e( 'This copy of the site runs in your browser and belongs to you alone. Try anything: nothing you change reaches anyone else. Playground keeps your copy in this browser so you can come back to it, and opening the demo link again starts a fresh one.', 'site-guides' );
 					} else {
 						esc_html_e( 'Nothing here is real, so try anything.', 'site-guides' );
 					}
@@ -246,7 +246,7 @@ final class StartHere {
 	}
 
 	/**
-	 * Whether this copy runs in WordPress Playground (in the browser, thrown away on close).
+	 * Whether this copy runs in WordPress Playground (in the visitor's own browser).
 	 */
 	public static function is_playground(): bool {
 		$playground = defined( 'SITE_GUIDES_PLAYGROUND' )

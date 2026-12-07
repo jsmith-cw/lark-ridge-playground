@@ -14,6 +14,11 @@ const TYPING_DELAY = 350;
 
 let typingTimer;
 let latest = 0;
+// The address the results show, or are on their way to showing. Compared
+// with each new search instead of the address bar, which the router only
+// updates once a page arrives: typing "Far", then back to "" before Far's
+// results land, must still ask for "" so Far's late results don't win.
+let current = window.location.href;
 
 const { state } = store( 'agent-directory/finder', {
 	state: {
@@ -78,6 +83,7 @@ const { state } = store( 'agent-directory/finder', {
 	callbacks: {
 		// Back and Forward: the router restores the results; this restores the form.
 		syncFromUrl() {
+			current = window.location.href;
 			syncFields( new URL( window.location.href ) );
 		},
 	},
@@ -137,9 +143,10 @@ function syncFields( url ) {
 }
 
 async function search( href, { replace, focusSummary = false } ) {
-	if ( href === window.location.href && ! focusSummary ) {
+	if ( href === current && ! focusSummary ) {
 		return;
 	}
+	current = href;
 	const id = ++latest;
 	state.busy = true;
 	try {

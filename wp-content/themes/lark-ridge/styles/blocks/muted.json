@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "muted",
+	"title": "Muted",
+	"description": "Softer secondary text, such as a lead-in under a heading. Stays readable when the section's color changes.",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--lr-muted, var(--wp--preset--color--contrast-2))"
+		}
+	}
+}

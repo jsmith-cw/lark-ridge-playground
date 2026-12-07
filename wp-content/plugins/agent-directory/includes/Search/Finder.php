@@ -178,7 +178,7 @@ final class Finder {
 			return $this->near( $answer, $place, $radius );
 		}
 
-		$name_query = self::split_state( $query );
+		$name_query = $this->split_state( $query );
 		$town = $this->places->town( $name_query );
 		if ( null !== $town ) {
 			return $this->near( $answer, $town, $radius );
@@ -226,17 +226,22 @@ final class Finder {
 	}
 
 	/**
-	 * "Olson, John" becomes "John Olson"; "Minot, ND" becomes "Minot".
-	 *
+	 * Reads a comma. "Olson, John" becomes "John Olson"; "Minot, ND" and
+	 * "Bismarck, ND 58501" become the town; "John Olson, Minot" (a name,
+	 * then a town) becomes "John Olson Minot", which the name search reads
+	 * as a name near a town.
 	 */
-	private static function split_state( string $query ): string {
+	private function split_state( string $query ): string {
 		if ( ! str_contains( $query, ',' ) ) {
 			return $query;
 		}
 		[ $before, $after ] = array_map( 'trim', explode( ',', $query, 2 ) );
 		$after_normalized   = Text::normalize( $after );
-		if ( '' === $after_normalized || in_array( $after_normalized, array( 'nd', 'north dakota' ), true ) ) {
+		if ( '' === $after_normalized || preg_match( '/^(?:nd|north dakota)(?:\s+\d{5}(?:\s*-?\s*\d{4})?)?$/', $after_normalized ) ) {
 			return $before;
+		}
+		if ( null !== $this->places->town( $after ) ) {
+			return $before . ' ' . $after;
 		}
 		return $after . ' ' . $before;
 	}

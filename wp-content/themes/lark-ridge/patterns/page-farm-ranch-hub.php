@@ -12,6 +12,7 @@
  * @package lark-ridge
  */
 
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/prairie-sunrise.svg' ) ); ?>","alt":"Illustration of a prairie horizon at sunrise","dimRatio":0,"overlayColor":"contrast","isUserOverlayColor":true,"isDark":false,"tagName":"section","metadata":{"name":"Hero"},"align":"full","className":"is-style-hero-field-band","layout":{"type":"default"},"templateLock":"contentOnly"} -->
 <section class="wp-block-cover alignfull is-light is-style-hero-field-band"><span aria-hidden="true" class="wp-block-cover__background has-contrast-background-color has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="Illustration of a prairie horizon at sunrise" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/prairie-sunrise.svg' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1} -->
@@ -55,7 +56,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/farm-and-ranch/property/">Property coverage</a></p>
+<p><a href="/get-a-quote/?line=farm-ranch">Get a quote</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -69,7 +70,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/farm-and-ranch/equipment/">Equipment coverage</a></p>
+<p><a href="/get-a-quote/?line=farm-ranch">Get a quote</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -83,7 +84,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/farm-and-ranch/livestock/">Livestock coverage</a></p>
+<p><a href="/get-a-quote/?line=farm-ranch">Get a quote</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -97,7 +98,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/farm-and-ranch/crop/">Crop coverage</a></p>
+<p><a href="/get-a-quote/?line=crop">Get a quote</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -111,7 +112,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/farm-and-ranch/liability/">Liability coverage</a></p>
+<p><a href="/get-a-quote/?line=farm-ranch">Get a quote</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>

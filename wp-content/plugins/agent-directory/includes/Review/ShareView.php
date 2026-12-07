@@ -45,6 +45,15 @@ final class ShareView {
 		add_action( 'template_redirect', array( self::class, 'prepare' ), 0 );
 	}
 
+	/**
+	 * Whether this request is a working review link showing that post. Lets
+	 * code that hides drafts from visitors (such as the agent data bindings)
+	 * show the draft the link was made for.
+	 */
+	public static function serving( int $post_id ): bool {
+		return null !== self::$post && self::$post->ID === $post_id && '' === self::$problem;
+	}
+
 	public static function query_vars( array $vars ): array {
 		$vars[] = self::QUERY_VAR;
 		return $vars;

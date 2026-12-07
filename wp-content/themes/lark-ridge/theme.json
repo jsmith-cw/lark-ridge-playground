@@ -447,7 +447,7 @@
 				"elements": {
 					"cite": {
 						"color": {
-							"text": "var:preset|color|contrast-2"
+							"text": "var(--lr-muted, var(--wp--preset--color--contrast-2))"
 						},
 						"typography": {
 							"fontFamily": "var:preset|font-family|body",

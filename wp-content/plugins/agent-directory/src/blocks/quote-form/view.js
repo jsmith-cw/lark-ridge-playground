@@ -257,9 +257,11 @@ store( 'agent-directory/quote-form', {
 				const response = yield window.fetch( context.endpoint, {
 					method: 'POST',
 					credentials: 'same-origin',
+					// No X-WP-Nonce: the route is public, and this page can be
+					// served from a cache long after a nonce would expire, which
+					// core rejects with a 403 even for logged-out visitors.
 					headers: {
 						'Content-Type': 'application/json',
-						'X-WP-Nonce': context.nonce,
 					},
 					body: JSON.stringify( body ),
 				} );
@@ -295,9 +297,12 @@ store( 'agent-directory/quote-form', {
 			}
 			context.attribution.referring_page =
 				document.referrer || touch.referrer || '';
-			context.attribution.landing_page =
-				touch.landing_page || window.location.href;
-			context.attribution.quote_page = window.location.href;
+			context.attribution.landing_page = withoutReviewKey(
+				touch.landing_page || window.location.href
+			);
+			context.attribution.quote_page = withoutReviewKey(
+				window.location.href
+			);
 		},
 		// After a step change, put focus on the new step's heading so keyboard
 		// and screen reader users start at the top of it.
@@ -320,3 +325,20 @@ store( 'agent-directory/quote-form', {
 		},
 	},
 } );
+
+/**
+ * A page address without a review link's key, so a reviewer's working
+ * review link never travels with a quote request to the lead system.
+ *
+ * @param {string} href Page address.
+ * @return {string} The address without ?review_key=.
+ */
+function withoutReviewKey( href ) {
+	try {
+		const url = new URL( href );
+		url.searchParams.delete( 'review_key' );
+		return url.href;
+	} catch {
+		return href;
+	}
+}
