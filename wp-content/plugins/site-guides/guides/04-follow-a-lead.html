@@ -30,11 +30,45 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>From Bill’s page, the request goes straight to Bill and is credited to him.</li>
+<li>From Bill’s page, the request goes straight to Bill and is credited to him, whatever coverage was chosen: he’s the agent the visitor picked.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>The confirmation lists the credit: the agent ID from the link, the campaign tags, the page the visitor came from, the page where they first landed, and the quote page.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Without an agent, the request goes to an agent near that ZIP code who writes every kind of coverage chosen. Agents who qualify take turns, so each new request goes to whoever has waited longest. Your second request goes to someone else.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How the agent is chosen</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>From an agent’s page:</strong> the request goes to that agent, as long as they’re still an active agent with a published page.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Otherwise:</strong> the site looks for active agents who write every kind of coverage chosen (or, if nobody does, the most of them) with an office within 50 miles of the ZIP code. If nobody is that close, it looks within 100 miles, then takes the three nearest in the state.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Taking turns:</strong> of those agents, whoever has waited longest since their last request gets it. A tie goes to the nearer agent.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The confirmation explains the choice in plain words, so a visitor, an agent or a manager can see why a request went where it did.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where the request goes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Nothing is kept in WordPress.</strong> The form hands the request to the lead system and forgets it: no saved record, no log, no email. The one thing the site remembers is whose turn is next, which holds no visitor details.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>On this site,</strong> the lead system is a stand-in. It accepts every request and sends it nowhere, so the confirmation can show exactly what a real one would receive.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>On a live site,</strong> a small connector would send the same record, securely, to the company’s own CRM or lead platform. Nothing else about the form or the routing changes. A live site would also add a spam check to the form.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Campaign credit uses no cookies.</strong> The page where a visit started, the site that sent it and any campaign tags are held in the browser tab until the visitor asks for a quote, and go along with the request. Nothing is sent anywhere before then.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -55,5 +89,7 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <li>Add the usual campaign tags (utm_source, utm_medium, utm_campaign) to links in emails and ads. They’re remembered for the whole visit, so the credit holds even if the visitor looks around before asking for a quote.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Add a <strong>Get a quote button</strong> block anywhere. On an agent’s profile it carries that agent’s ID; on any other page, requests are shared out by turns.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>On a page about one kind of coverage, set the button’s <strong>Start the quote with</strong> setting, so that coverage is already ticked on the form. Visitors can still change it. A link does the same: <a href="/get-a-quote/?line=farm-ranch">/get-a-quote/?line=farm-ranch</a>.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
