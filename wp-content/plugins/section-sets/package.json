@@ -1,0 +1,17 @@
+{
+	"name": "section-sets",
+	"version": "0.1.0",
+	"private": true,
+	"description": "An editor-only box that offers the patterns in one pattern category, with Previous and Next buttons to swap a placed section.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --blocks-manifest",
+		"start": "wp-scripts start --blocks-manifest",
+		"lint:js": "wp-scripts lint-js src",
+		"format": "wp-scripts format src"
+	},
+	"devDependencies": {
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/scripts": "^37.3.0"
+	}
+}

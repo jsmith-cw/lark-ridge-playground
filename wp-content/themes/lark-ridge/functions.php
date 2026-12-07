@@ -281,6 +281,24 @@ function register_pattern_categories(): void {
 add_action( 'init', __NAMESPACE__ . '\register_pattern_categories', 9 );
 
 /**
+ * Lark Ridge sections as a section set (the Section Sets plugin), so an "Add a
+ * section" box on a page offers them one click each, and a placed section
+ * gets Previous and Next buttons to flip through the others. The starter
+ * pages end with that box. A pattern a content manager files under Lark Ridge
+ * sections in the Site Editor joins the set too. Without the plugin, nothing
+ * changes.
+ *
+ * @param array $sets Sets declared so far.
+ */
+function declare_section_set( array $sets ): array {
+	$sets['lark-ridge-sections'] = array(
+		'title' => __( 'Add a section', 'lark-ridge' ),
+	);
+	return $sets;
+}
+add_filter( 'section_sets', __NAMESPACE__ . '\declare_section_set' );
+
+/**
  * Marked slot for the agent finder.
  *
  * The finder page template and the front page place the agent-directory

@@ -241,9 +241,22 @@ final class ProfileContent {
 				'paragraph',
 				array( 'placeholder' => __( 'Introduce this agent: who they help, where, and what they are known for.', 'agent-directory' ) ),
 				'<p></p>'
-			) . "\n\n" . self::block( 'agent-directory/section-picker', array() ) . "\n</div>"
+			) . self::section_box() . "\n</div>"
 		);
 		return self::section( __( 'About the agent', 'agent-directory' ), self::CONTENT_CLASS, '70', $column );
+	}
+
+	/**
+	 * The "Add to this profile" box (the Section Sets plugin's box, pointed at
+	 * Profile sections), or nothing when that plugin isn't active, so a profile
+	 * never holds a block the editor can't show.
+	 */
+	private static function section_box(): string {
+		if ( ! class_exists( \SectionSets\Sets::class ) ) {
+			return '';
+		}
+		$box = \SectionSets\Sets::markup( \AgentDirectory\Enrichment\ProfileSections::CATEGORY );
+		return '' === $box ? '' : "\n\n" . $box;
 	}
 
 	/**

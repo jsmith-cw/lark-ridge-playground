@@ -25,12 +25,20 @@ defined( 'ABSPATH' ) || exit;
  *
  * These live in a category of their own, not with the Agent header, because
  * core offers to swap a pattern for another one from the same category.
+ *
+ * The category is also a section set (the Section Sets plugin): the "Add to
+ * this profile" box and the Previous and Next section buttons offer it, along
+ * with any pattern a content manager files under Profile sections in the Site
+ * Editor. Keep the slug: placed sections have it saved in their markup, and
+ * the buttons find their set by it.
  */
 final class ProfileSections {
 
 	public const CATEGORY = 'agent-profile-sections';
 
 	public static function register(): void {
+		add_filter( 'section_sets', array( self::class, 'declare_set' ) );
+
 		register_block_pattern_category(
 			self::CATEGORY,
 			array(
@@ -70,6 +78,19 @@ final class ProfileSections {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Profile sections as a section set, offered by an "Add to this profile" box.
+	 *
+	 * @param array $sets Sets declared so far.
+	 */
+	public static function declare_set( array $sets ): array {
+		$sets[ self::CATEGORY ] = array(
+			'title'        => __( 'Add to this profile', 'agent-directory' ),
+			'instructions' => __( 'Pick a section to add it above this box. This box shows only here in the editor, never on the live page.', 'agent-directory' ),
+		);
+		return $sets;
 	}
 
 	/**

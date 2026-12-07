@@ -44,6 +44,10 @@
 			"pluginPath": "agent-directory/agent-directory.php"
 		},
 		{
+			"step": "activatePlugin",
+			"pluginPath": "section-sets/section-sets.php"
+		},
+		{
 			"step": "setSiteOptions",
 			"options": {
 				"blogname": "Lark Ridge Insurance",

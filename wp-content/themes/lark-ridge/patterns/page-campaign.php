@@ -136,3 +136,10 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->
+
+<?php
+// The "Add a section" box, offering Lark Ridge sections (Section Sets plugin). Editor only.
+if ( class_exists( '\\SectionSets\\Sets' ) ) {
+	echo \SectionSets\Sets::markup( 'lark-ridge-sections' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup built by the plugin.
+}
+?>

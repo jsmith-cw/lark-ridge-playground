@@ -6,7 +6,7 @@
   "title": "Add to this profile",
   "category": "agent-directory",
   "icon": "insert",
-  "description": "Shows the profile sections, such as Quick facts and Client stories, so you can add one with a click. It shows only in the editor, never on the live page.",
+  "description": "Legacy box on profiles synced before the Section Sets plugin. New profiles use Section Sets' Add to this profile box. It shows only in the editor, never on the live page.",
   "keywords": [
     "section",
     "pattern",
@@ -19,7 +19,8 @@
   "supports": {
     "html": false,
     "multiple": false,
-    "reusable": false
+    "reusable": false,
+    "inserter": false
   },
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css"

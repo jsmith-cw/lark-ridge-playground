@@ -11,7 +11,6 @@ import { store as coreDataStore } from '@wordpress/core-data';
 import { sprintf } from '@wordpress/i18n';
 
 import './panel';
-import './section-shuffle';
 import './editor.css';
 
 const settings = window.agentDirectoryBindings;
