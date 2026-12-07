@@ -67,6 +67,10 @@ return array(
 					
 				)
 			),
+			'listBeforeSearch' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'noResultsHelp' => array(
 				'type' => 'string',
 				'default' => 'Try just the last name, the first few letters of a name, or a nearby town or ZIP code.'

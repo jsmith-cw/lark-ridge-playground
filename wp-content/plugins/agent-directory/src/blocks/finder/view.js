@@ -46,6 +46,13 @@ const { state } = store( 'agent-directory/finder', {
 			if ( ! field( form, 'q' )?.value.trim() ) {
 				return;
 			}
+			// Distance only changes town and ZIP code results. After a name
+			// search, keep the choice for the next place search without
+			// running a search (and adding a history entry) that changes nothing.
+			const mode = document.querySelector( REGION )?.dataset.mode;
+			if ( mode !== 'place' && mode !== 'departed' ) {
+				return;
+			}
 			window.clearTimeout( typingTimer );
 			search( urlFromForm( form ), { replace: false } );
 		},

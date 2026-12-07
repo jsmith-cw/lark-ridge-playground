@@ -101,7 +101,7 @@ final class FinderPage {
 	 * The classes are the Lark Ridge theme's Deep tile and Fields shapes;
 	 * under another theme the tile is a plain group.
 	 */
-	public static function starting_content( string $intro = '', array $lines = array() ): string {
+	public static function starting_content( string $intro = '', array $lines = array(), bool $list = false ): string {
 		if ( '' === $intro ) {
 			$intro = __( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' );
 		}
@@ -110,6 +110,9 @@ final class FinderPage {
 			'align'     => 'wide',
 			'className' => 'is-style-docked',
 		);
+		if ( $list ) {
+			$finder = array( 'listBeforeSearch' => true ) + $finder;
+		}
 		if ( $lines ) {
 			$finder = array( 'lines' => array_values( $lines ) ) + $finder;
 		}

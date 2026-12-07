@@ -15,7 +15,9 @@ defined( 'ABSPATH' ) || exit;
  * creates each page below if nothing is at its URL: the same title tile as
  * Find an agent, with an introduction and the finder docked on it, set to
  * show only agents who write that page's lines. Editors change the lines in
- * the finder's Which agents setting. Like Find an agent, the pages use the
+ * the finder's Which agents setting. Business, with few agents, also lists
+ * them all before a search (the List agents before a search setting); Home
+ * and auto would list nearly everyone, so it starts with the search. Like Find an agent, the pages use the
  * Lark Ridge theme's Find an agent template, which leaves out the page title
  * at the top because the tile holds it.
  *
@@ -26,19 +28,21 @@ defined( 'ABSPATH' ) || exit;
 final class LinePages {
 
 	/**
-	 * @return array<string, array{title: string, intro: string, lines: string[]}> Keyed by page slug.
+	 * @return array<string, array{title: string, intro: string, lines: string[], list: bool}> Keyed by page slug.
 	 */
 	public static function pages(): array {
 		return array(
 			'home-and-auto' => array(
 				'title' => __( 'Home and auto insurance', 'agent-directory' ),
-				'intro' => __( 'Your house, your cars and what’s in them, insured by an agent who lives nearby. Search by town or ZIP code to find one who writes home and auto.', 'agent-directory' ),
+				'intro' => __( 'Your house, your cars and what’s in them, insured by an agent who lives nearby. Search by town or ZIP code to find one who writes home or auto.', 'agent-directory' ),
 				'lines' => array( 'auto', 'home' ),
+				'list'  => false,
 			),
 			'business'      => array(
 				'title' => __( 'Business insurance', 'agent-directory' ),
 				'intro' => __( 'From Main Street shops to trucking outfits, Lark Ridge agents insure businesses across North Dakota. Fewer of them write business coverage, so a search reaches farther to find one near you.', 'agent-directory' ),
 				'lines' => array( 'business' ),
+				'list'  => true,
 			),
 		);
 	}
@@ -63,7 +67,7 @@ final class LinePages {
 					'post_status'  => 'publish',
 					'post_title'   => $page['title'],
 					'post_name'    => $slug,
-					'post_content' => FinderPage::starting_content( $page['intro'], $page['lines'] ),
+					'post_content' => FinderPage::starting_content( $page['intro'], $page['lines'], $page['list'] ),
 					'meta_input'   => $template ? array( '_wp_page_template' => $template ) : array(),
 				)
 			);

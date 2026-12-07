@@ -48,7 +48,8 @@ if ( isset( $_GET['line'] ) && is_string( $_GET['line'] ) ) {
 }
 // phpcs:enable
 
-$agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius, $agent_finder_lines );
+// "List agents before a search": with nothing typed, list every agent this finder shows.
+$agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius, $agent_finder_lines, ! empty( $attributes['listBeforeSearch'] ) );
 $agent_finder_action  = is_singular() ? (string) get_permalink() : Plugin::finder_url();
 $agent_finder_id      = wp_unique_id( 'agent-finder-' );
 $agent_finder_show_rd = ! empty( $attributes['showRadius'] );
@@ -69,17 +70,15 @@ $agent_finder_url = static function ( string $query, ?int $radius = null, ?strin
 };
 
 /*
- * The filter note: which agents a town or ZIP search shows, and a link to
- * show everyone (the same search, with ?line=all when the block has a
- * filter of its own, or without ?line= when only the link set one).
+ * The filter note: which agents the finder shows, and a link to show
+ * everyone (the same search, with ?line=all when the block has a filter of
+ * its own, or without ?line= when only the link set one). Not shown before
+ * a search unless the finder lists its agents, so it never sits over nothing.
  */
 $agent_finder_filter = '';
-if ( $agent_finder['lines'] ) {
-	$agent_finder_filter = 'name' === $agent_finder['mode']
-		/* translators: %s: lines of business, such as "farm and ranch". */
-		? sprintf( __( 'Name searches show every agent. Town and ZIP code searches show agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] )
-		/* translators: %s: lines of business, such as "farm and ranch". */
-		: sprintf( __( 'Showing agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] );
+if ( $agent_finder['lines'] && 'empty' !== $agent_finder['status'] ) {
+	/* translators: %s: lines of business, such as "farm and ranch". */
+	$agent_finder_filter = sprintf( __( 'Showing agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] );
 }
 $agent_finder_clear_url = $agent_finder_url( $agent_finder_query, $agent_finder_radius, $agent_finder_page_lines ? 'all' : '' );
 
@@ -101,7 +100,9 @@ $agent_finder_card = static function ( array $item ): string {
 		<h3 class="agent-card__name">
 			<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['name'] ); ?><span class="agent-finder__sr-only">, <?php echo esc_html( $item['town'] ); ?></span></a>
 		</h3>
-		<p class="agent-card__why"><span class="agent-card__badge"><?php echo esc_html( $badge ); ?></span></p>
+		<?php if ( '' !== $badge ) : ?>
+			<p class="agent-card__why"><span class="agent-card__badge"><?php echo esc_html( $badge ); ?></span></p>
+		<?php endif; ?>
 		<p class="agent-card__place"><?php echo esc_html( $place ); ?></p>
 		<?php if ( $item['other_towns'] ) : ?>
 			<p class="agent-card__also">
@@ -122,6 +123,40 @@ $agent_finder_card = static function ( array $item ): string {
 	return (string) ob_get_clean();
 };
 
+/**
+ * Agents a filtered name search matched who don't write the line, after the matches.
+ */
+$agent_finder_others = static function () use ( $agent_finder, $agent_finder_id, $agent_finder_card ): string {
+	if ( ! $agent_finder['others'] ) {
+		return '';
+	}
+	ob_start();
+	?>
+	<section class="agent-finder__also" aria-labelledby="<?php echo esc_attr( $agent_finder_id ); ?>-others">
+		<h3 class="agent-finder__subhead" id="<?php echo esc_attr( $agent_finder_id ); ?>-others">
+			<?php
+			/* translators: %s: search. */
+			echo esc_html( sprintf( __( 'Also matching “%s”', 'agent-directory' ), $agent_finder['query'] ) );
+			?>
+		</h3>
+		<p class="agent-finder__note">
+			<?php
+			/* translators: %s: lines of business, such as "farm and ranch". */
+			echo esc_html( sprintf( __( 'These agents don’t write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] ) );
+			?>
+		</p>
+		<ul class="agent-finder__list" role="list">
+			<?php
+			foreach ( $agent_finder['others'] as $agent_finder_item ) {
+				echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+			}
+			?>
+		</ul>
+	</section>
+	<?php
+	return (string) ob_get_clean();
+};
+
 // What screen readers hear after an in-place search: the heading, plus any suggestions that follow.
 $agent_finder_announce = $agent_finder['summary'];
 if ( '' !== $agent_finder_announce && ! preg_match( '/[.!?]$/u', $agent_finder_announce ) ) {
@@ -135,6 +170,14 @@ if ( $agent_finder['suggestions'] ) {
 		/* translators: %d: number of suggested agents. */
 		_n( '%d suggestion follows.', '%d suggestions follow.', count( $agent_finder['suggestions'] ), 'agent-directory' ),
 		count( $agent_finder['suggestions'] )
+	);
+}
+if ( $agent_finder['others'] ) {
+	$agent_finder_announce .= ' ' . sprintf(
+		/* translators: 1: number of agents, 2: lines of business. */
+		_n( '%1$d more who doesn’t write %2$s insurance follows.', '%1$d more who don’t write %2$s insurance follow.', count( $agent_finder['others'] ), 'agent-directory' ),
+		count( $agent_finder['others'] ),
+		$agent_finder['lines_label']
 	);
 }
 if ( $agent_finder['alternatives'] ) {
@@ -214,14 +257,13 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 		data-wp-router-region="agent-directory/finder"
 		data-wp-bind--aria-busy="state.busy"
 		data-status="<?php echo esc_attr( $agent_finder['status'] ); ?>"
+		data-mode="<?php echo esc_attr( $agent_finder['mode'] ); ?>"
 		data-announce="<?php echo esc_attr( $agent_finder_announce ); ?>"
 	>
 		<?php if ( '' !== $agent_finder_filter ) : ?>
 			<p class="agent-finder__filter">
 				<?php echo esc_html( $agent_finder_filter ); ?>
-				<?php if ( 'name' !== $agent_finder['mode'] ) : ?>
-					<a href="<?php echo esc_url( $agent_finder_clear_url ); ?>" data-wp-on--click="actions.follow"><?php esc_html_e( 'Show all agents', 'agent-directory' ); ?></a>
-				<?php endif; ?>
+				<a href="<?php echo esc_url( $agent_finder_clear_url ); ?>" data-wp-on--click="actions.follow"><?php esc_html_e( 'Show all agents', 'agent-directory' ); ?></a>
 			</p>
 		<?php endif; ?>
 		<?php if ( 'results' === $agent_finder['status'] ) : ?>
@@ -229,7 +271,9 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 			<?php if ( 'departed' === $agent_finder['mode'] || $agent_finder['widened'] || $agent_finder['beyond'] ) : ?>
 				<p class="agent-finder__notice"><?php echo esc_html( $agent_finder['message'] ); ?></p>
 			<?php endif; ?>
-			<?php if ( 'name' === $agent_finder['mode'] ) : ?>
+			<?php if ( 'list' === $agent_finder['mode'] ) : ?>
+				<p class="agent-finder__note"><?php esc_html_e( 'By last name. Search a name, or a town or ZIP code to see who’s nearest.', 'agent-directory' ); ?></p>
+			<?php elseif ( 'name' === $agent_finder['mode'] ) : ?>
 				<p class="agent-finder__note">
 					<?php
 					echo esc_html(
@@ -250,6 +294,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 				}
 				?>
 			</ol>
+			<?php echo $agent_finder_others(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the template. ?>
 			<?php if ( $agent_finder['suggestions'] ) : ?>
 				<section class="agent-finder__also" aria-labelledby="<?php echo esc_attr( $agent_finder_id ); ?>-also">
 					<h3 class="agent-finder__subhead" id="<?php echo esc_attr( $agent_finder_id ); ?>-also"><?php esc_html_e( 'Did you mean', 'agent-directory' ); ?></h3>
@@ -278,6 +323,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
+				<?php echo $agent_finder_others(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the template. ?>
 				<?php if ( $agent_finder['suggestions'] ) : ?>
 					<ul class="agent-finder__list agent-finder__list--suggestions" role="list">
 						<?php

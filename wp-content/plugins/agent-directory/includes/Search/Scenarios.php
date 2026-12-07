@@ -73,6 +73,7 @@ final class Scenarios {
 			self::make( 'E4', 'Typos ("Did you mean")', 'An exact match with a similar name nearby', 'Hagen', 'results', array( 'Bill Hagen, Jamestown: exact' ), array( 'Maren Haugen, Fargo: close_spelling' ), 'Hagen and Haugen are easy to confuse, so Haugen is offered too, clearly labeled.' ),
 			self::make( 'E5', 'Typos ("Did you mean")', 'Misspelled town', 'Bismark', 'none', array(), array(), 'Offers a search near Bismarck.', array( 'alternatives' => array( 'Bismarck' ) ) ),
 			self::make( 'E6', 'Typos ("Did you mean")', 'Nothing close', 'Zzyzx', 'none', array(), array(), 'The standard no-results message, with tips.' ),
+			self::make( 'E7', 'Typos ("Did you mean")', 'The start of a town, while it is still being typed', 'Far', 'none', array(), array(), 'Offers a search near Fargo before the visitor finishes typing it.', array( 'alternatives' => array( 'Fargo' ) ) ),
 
 			// Departed agents.
 			self::make( 'F1', 'Departed agents', 'Full name of an agent who has left', 'Dale Kvamme', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'Says Dale Kvamme is no longer with Lark Ridge and lists agents near that agent\'s former office in Harvey. Nobody is within 25 miles, so it widens to 50 and says so. The departed agent never appears in the list.', array( 'mode' => 'departed', 'departed' => 'Dale Kvamme', 'radius' => 50, 'message' => 'Here are agents near Harvey, ND, where their office was. No agents within 25 miles, so we searched within 50 miles.', 'absent' => array( 'Dale Kvamme' ) ) ),
@@ -97,8 +98,11 @@ final class Scenarios {
 			self::make( 'H1', 'Lines of business', 'Farm and ranch agents near a city', 'Minot', 'results', array( 'John Olson, Minot: nearby, 2 mi to Minot' ), array(), 'Only agents who write farm and ranch. The other Minot agents don\'t.', array(), 0, array( 'farm-ranch' ) ),
 			self::make( 'H2', 'Lines of business', 'A line with few agents widens on its own', 'Hettinger', 'results', array( 'Shane Dvorak, Dickinson: nearby, 61 mi to Dickinson', 'Kayla Bachmeier, Beulah: nearby, 96 mi to Beulah' ), array(), 'Nobody who writes business within 25 or 50 miles, so it searches 100 and says so.', array( 'radius' => 100, 'message' => 'No agents who write business insurance within 50 miles, so we searched within 100 miles.' ), 0, array( 'business' ) ),
 			self::make( 'H3', 'Lines of business', 'Nobody within 100 miles lists the nearest three', 'Hettinger', 'results', array( 'Sarah Lund, Bismarck: nearby, 105 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 108 mi to Bismarck', 'Molly Herr, Washburn: nearby, 117 mi to Washburn' ), array(), 'Life agents are farthest apart. Rather than no results, the three nearest, however far, with a note.', array( 'message' => 'No agents who write life insurance within 100 miles, so these are the nearest.' ), 0, array( 'life' ) ),
-			self::make( 'H4', 'Lines of business', 'A name search ignores the filter', 'John Olson', 'results', array( 'John Olson, Fargo: exact', 'John Olson, Minot: exact' ), array(), 'Both John Olsons are listed, whatever lines they write: someone typing a name wants that person.', array(), 0, array( 'business' ) ),
+			self::make( 'H4', 'Lines of business', 'A name search lists the line\'s agents first, then the others', 'John Olson', 'results', array( 'John Olson, Fargo: exact' ), array(), 'The Fargo John Olson writes business. The Minot one doesn\'t, so he follows under "Also matching": someone looking for their own agent still finds them.', array( 'others' => array( 'John Olson, Minot: exact' ) ), 0, array( 'business' ) ),
 			self::make( 'H5', 'Lines of business', 'Two lines: agents who write either', 'Williston', 'results', array( 'Justus Moe, Williston: nearby, 0 mi to Williston' ), array(), 'Crop alone would widen to 100 miles; Justus Moe writes business in Williston, so crop or business stays at 25.', array( 'radius' => 25 ), 0, array( 'crop', 'business' ) ),
+			self::make( 'H6', 'Lines of business', 'A finder set to list its agents, before a search', '', 'results', array( 'Kayla Bachmeier, Beulah: listed', 'Shane Dvorak, Dickinson: listed', 'Nathan Fisk, Bismarck: listed', 'Ava Kraft, Bismarck: listed', 'Jared Lunde, New Town: listed', 'Justus Moe, Williston: listed', 'Aaron Nygaard, Grand Forks: listed', 'John Olson, Fargo: listed', 'Erik Solberg, Fargo: listed', 'Derek Stenberg, Minot: listed', 'Cody Tveit, Watford City: listed' ), array(), 'The Business page: every agent who writes business, by last name, until someone searches.', array( 'list' => true, 'mode' => 'list' ), 0, array( 'business' ) ),
+			self::make( 'H7', 'Lines of business', 'A name only an agent outside the line has', 'Ben', 'none', array(), array(), 'No business agent is named Ben, so it says so and lists Ben Tollefson under "Also matching".', array( 'others' => array( 'Ben Tollefson, Fargo: exact' ) ), 0, array( 'business' ) ),
+			self::make( 'H8', 'Lines of business', 'A departed agent on a line page', 'Dale Kvamme', 'results', array( 'Ava Kraft, Bismarck: nearby, 73 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 73 mi to Bismarck', 'Derek Stenberg, Minot: nearby, 73 mi to Minot', 'Kayla Bachmeier, Beulah: nearby, 85 mi to Hazen' ), array(), 'Says he has left, then lists business agents near his old office, widening to 100 miles.', array( 'departed' => 'Dale Kvamme', 'radius' => 100 ), 0, array( 'business' ) ),
 		);
 	}
 
@@ -126,7 +130,7 @@ final class Scenarios {
 		$scenarios = array();
 		$seen      = array();
 		foreach ( self::all() as $scenario ) {
-			$answer   = $finder->search( $scenario['query'], $scenario['radius'] ? $scenario['radius'] : Finder::DEFAULT_RADIUS, $scenario['lines'] );
+			$answer   = $finder->search( $scenario['query'], $scenario['radius'] ? $scenario['radius'] : Finder::DEFAULT_RADIUS, $scenario['lines'], ! empty( $scenario['also']['list'] ) );
 			$seen[]   = $answer;
 			$got      = array_map( array( self::class, 'describe' ), $answer['results'] );
 			$got_dym  = array_map( array( self::class, 'describe' ), $answer['suggestions'] );
@@ -160,6 +164,12 @@ final class Scenarios {
 			}
 			if ( isset( $also['message'] ) && $also['message'] !== $answer['message'] ) {
 				$problems[] = sprintf( 'note "%s"', $answer['message'] );
+			}
+			if ( isset( $also['others'] ) ) {
+				$others = array_map( array( self::class, 'describe' ), $answer['others'] );
+				if ( $others !== $also['others'] ) {
+					$problems[] = 'others were [' . implode( ' | ', $others ) . ']';
+				}
 			}
 			if ( isset( $also['place'] ) && ( $answer['place']['label'] ?? '' ) !== $also['place'] ) {
 				$problems[] = sprintf( 'place "%s", expected "%s"', $answer['place']['label'] ?? '', $also['place'] );
@@ -320,18 +330,18 @@ final class Scenarios {
 
 		// 4. Every result links to the agent's canonical profile URL and says why it matched.
 		$problems = array();
-		$codes    = array_merge( array_values( NameMatcher::CODES ), array( 'nearby' ) );
+		$codes    = array_merge( array_values( NameMatcher::CODES ), array( 'nearby', 'listed' ) );
 		foreach ( $seen as $answer ) {
-			foreach ( array_merge( $answer['results'], $answer['suggestions'] ) as $item ) {
+			foreach ( array_merge( $answer['results'], $answer['others'], $answer['suggestions'] ) as $item ) {
 				if ( (string) get_permalink( $item['id'] ) !== $item['url'] || ! str_contains( $item['url'], '/agents/' ) ) {
 					$problems[] = sprintf( '%s links to %s', $item['name'], $item['url'] );
 				}
-				if ( ! in_array( $item['match'], $codes, true ) || '' === $item['why'] ) {
+				if ( ! in_array( $item['match'], $codes, true ) || ( '' === $item['why'] && 'listed' !== $item['match'] ) ) {
 					$problems[] = sprintf( '%s has no reason', $item['name'] );
 				}
 			}
 		}
-		$out[] = self::invariant( 'Every result links to the agent\'s own /agents/ page and says why it matched', array_unique( $problems ) );
+		$out[] = self::invariant( 'Every result links to the agent\'s own /agents/ page and says why it matched (a list before a search has no reason to give)', array_unique( $problems ) );
 
 		// 5. The REST endpoint gives the same answer as the finder.
 		$problems = array();
@@ -364,7 +374,11 @@ final class Scenarios {
 		if ( 25 !== $finder->search( 'Minot', 37 )['radius_requested'] ) {
 			$problems[] = 'a radius that isn\'t offered was not reset to 25';
 		}
-		$out[] = self::invariant( 'An empty search shows no results, and an unoffered radius falls back to the default', $problems );
+		$listed = $finder->search( '', Finder::DEFAULT_RADIUS, array(), true );
+		if ( 'list' !== $listed['mode'] || count( $listed['results'] ) !== count( $index ) ) {
+			$problems[] = sprintf( 'a finder that lists its agents listed %d of %d', count( $listed['results'] ), count( $index ) );
+		}
+		$out[] = self::invariant( 'An empty search shows no results unless the finder lists its agents (then all of them), and an unoffered radius falls back to the default', $problems );
 
 		return $out;
 	}
@@ -392,14 +406,14 @@ final class Scenarios {
 				$lines[] = '| ID | Scenario | Visitor searches | Expected possible matches, in order | Expected "Did you mean" | Notes | Result |';
 				$lines[] = '|---|---|---|---|---|---|---|';
 			}
-			$search = '`' . $s['query'] . '`' . ( $s['radius'] ? ' within ' . $s['radius'] . ' miles' : '' ) . ( $s['lines'] ? ', only `' . implode( ',', $s['lines'] ) . '`' : '' );
+			$search = ( '' === $s['query'] ? '(nothing yet, listing on)' : '`' . $s['query'] . '`' ) . ( $s['radius'] ? ' within ' . $s['radius'] . ' miles' : '' ) . ( $s['lines'] ? ', only `' . implode( ',', $s['lines'] ) . '`' : '' );
 			$lines[] = sprintf(
 				'| %s | %s | %s | %s | %s | %s | %s |',
 				$s['id'],
 				$s['title'],
 				$search,
 				$s['matches'] ? implode( '<br>', array_map( static fn( $m, $i ) => ( $i + 1 ) . '. ' . $m, $s['matches'], array_keys( $s['matches'] ) ) ) : '(none: no-results message)',
-				$s['did_you_mean'] ? implode( '<br>', $s['did_you_mean'] ) : '',
+				implode( '<br>', array_merge( $s['did_you_mean'], array_map( static fn( $row ) => 'Also matching: ' . $row, $s['also']['others'] ?? array() ) ) ),
 				str_replace( '|', '/', $s['why'] ),
 				$s['pass'] ? 'Pass' : 'FAIL'
 			);

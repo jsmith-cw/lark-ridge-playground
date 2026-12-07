@@ -114,7 +114,9 @@ final class Places {
 	}
 
 	/**
-	 * Towns whose names are a close spelling of the search ("Bismark"), for "Did you mean".
+	 * Towns that start with the search ("Far" for Fargo, at least three letters,
+	 * up to three towns), then towns whose names are a close spelling of it
+	 * ("Bismark"), for "Did you mean".
 	 *
 	 * @return string[] Town names.
 	 */
@@ -123,9 +125,21 @@ final class Places {
 		if ( '' === $key ) {
 			return array();
 		}
-		$found = array();
+		// Towns that start with what was typed first ("Far" offers Fargo while
+		// someone is still typing it), up to three, then close spellings.
+		$starts = array();
+		if ( mb_strlen( $key ) >= 3 ) {
+			foreach ( $this->towns as $town_key => $town ) {
+				if ( str_starts_with( $town_key, $key ) && $town_key !== $key ) {
+					$starts[] = $town['name'];
+				}
+			}
+			sort( $starts );
+			$starts = array_slice( $starts, 0, 3 );
+		}
+		$found = $starts;
 		foreach ( $this->towns as $town_key => $town ) {
-			if ( Text::is_close( $key, $town_key ) ) {
+			if ( Text::is_close( $key, $town_key ) && ! in_array( $town['name'], $found, true ) ) {
 				$found[] = $town['name'];
 			}
 		}

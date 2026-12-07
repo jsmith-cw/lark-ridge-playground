@@ -5,7 +5,10 @@
  * says what visitors will see. The search itself only runs on the live
  * page, so the editor shows the search box and a note about the results.
  */
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { useEffect, useState } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 import {
 	InspectorControls,
 	RichText,
@@ -63,8 +66,31 @@ export default function Edit( { attributes, setAttributes } ) {
 		showRadius,
 		searchAsYouType,
 		lines,
+		listBeforeSearch,
 		noResultsHelp,
 	} = attributes;
+
+	// How many agents the list would show today, so editors know what they turn on.
+	const [ listCount, setListCount ] = useState( null );
+	const linesKey = lines.join( ',' );
+	useEffect( () => {
+		let current = true;
+		apiFetch( {
+			path: addQueryArgs( '/agent-directory/v1/search', {
+				list: true,
+				line: linesKey,
+			} ),
+		} )
+			.then( ( answer ) => {
+				if ( current ) {
+					setListCount( answer?.results?.length ?? null );
+				}
+			} )
+			.catch( () => {} );
+		return () => {
+			current = false;
+		};
+	}, [ linesKey ] );
 
 	const toggleLine = ( value, checked ) =>
 		setAttributes( {
@@ -168,7 +194,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							'agent-directory'
 						) }
 						help={ __(
-							'Town and ZIP code searches show only agents who write one of the checked lines, and reach farther when few agents nearby do. Name searches still find every agent. Leave all unchecked to show everyone. A link can set its own: /find-an-agent/?line=farm-ranch',
+							'Searches show agents who write one of the checked lines, and town and ZIP code searches reach farther when few agents nearby do. A name search also lists, in their own group, agents with that name who write other lines. Leave all unchecked to show everyone. A link can set its own: /find-an-agent/?line=farm-ranch',
 							'agent-directory'
 						) }
 					>
@@ -184,6 +210,34 @@ export default function Edit( { attributes, setAttributes } ) {
 							/>
 						) ) }
 					</BaseControl>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'List agents before a search',
+							'agent-directory'
+						) }
+						help={
+							null === listCount
+								? __(
+										'Until someone searches, lists every agent this finder shows, by last name.',
+										'agent-directory'
+								  )
+								: sprintf(
+										/* translators: %d: number of agents. */
+										_n(
+											'Until someone searches, lists every agent this finder shows, by last name: %d agent today.',
+											'Until someone searches, lists every agent this finder shows, by last name: %d agents today.',
+											listCount,
+											'agent-directory'
+										),
+										listCount
+								  )
+						}
+						checked={ listBeforeSearch }
+						onChange={ ( value ) =>
+							setAttributes( { listBeforeSearch: value } )
+						}
+					/>
 				</PanelBody>
 				<PanelBody title={ __( 'When nothing is found', 'agent-directory' ) }>
 					<TextareaControl

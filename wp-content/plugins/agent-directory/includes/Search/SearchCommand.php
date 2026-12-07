@@ -30,6 +30,9 @@ final class SearchCommand {
 	 * [--line=<lines>]
 	 * : Only agents who write these lines of business, comma-separated: auto, home, farm-ranch, crop, business, life. Town and ZIP searches only.
 	 *
+	 * [--list]
+	 * : With an empty search (""), list every agent the finder shows, by last name.
+	 *
 	 * [--format=<format>]
 	 * : Output format.
 	 * ---
@@ -50,7 +53,7 @@ final class SearchCommand {
 	 * @param array $assoc_args Flags.
 	 */
 	public static function search( array $args, array $assoc_args ): void {
-		$answer = Finder::instance()->search( (string) $args[0], (int) ( $assoc_args['radius'] ?? Finder::DEFAULT_RADIUS ), Finder::lines( (string) ( $assoc_args['line'] ?? '' ) ) );
+		$answer = Finder::instance()->search( (string) $args[0], (int) ( $assoc_args['radius'] ?? Finder::DEFAULT_RADIUS ), Finder::lines( (string) ( $assoc_args['line'] ?? '' ) ), ! empty( $assoc_args['list'] ) );
 
 		if ( 'json' === ( $assoc_args['format'] ?? 'table' ) ) {
 			WP_CLI::line( (string) wp_json_encode( $answer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
@@ -61,7 +64,7 @@ final class SearchCommand {
 		if ( $answer['message'] ) {
 			WP_CLI::line( $answer['message'] );
 		}
-		$rows = array_merge( $answer['results'], $answer['suggestions'] );
+		$rows = array_merge( $answer['results'], array_map( static fn( $item ) => array( 'group' => 'other line' ) + $item, $answer['others'] ), $answer['suggestions'] );
 		if ( $rows ) {
 			WP_CLI\Utils\format_items( 'table', $rows, array( 'group', 'match', 'name', 'town', 'distance', 'why', 'url' ) );
 		}

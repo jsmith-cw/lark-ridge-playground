@@ -18,7 +18,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * How a search is read, in order:
  *
- * 1. Empty: nothing to search yet (the block shows its prompt).
+ * 1. Empty: nothing to search yet (the block shows its prompt). A finder set
+ *    to list its agents before a search ($list) lists every agent it shows,
+ *    by last name, instead.
  * 2. A five-digit ZIP code (or ZIP+4): agents near that ZIP's center.
  * 3. A North Dakota town name, with or without ", ND": agents near the town's
  *    center. A town name wins over a name search; no agent's first or last
@@ -39,7 +41,9 @@ defined( 'ABSPATH' ) || exit;
  * Some lines have few agents covering wide areas, so a filtered search
  * widens the same way, and when even 100 miles finds nobody it lists the
  * NEAREST_BEYOND nearest agents who write it, however far, and says so.
- * Name searches ignore the filter: someone typing a name wants that person.
+ * A name search with a filter lists the agents who write the line as its
+ * matches, and other agents the name matches in their own group (`others`),
+ * so someone looking for their own agent still finds them.
  *
  * A name with no active match that names a departed agent (exactly or by
  * nickname) says the agent is no longer with Lark Ridge and lists agents
@@ -120,16 +124,18 @@ final class Finder {
 	 *
 	 * @param string $query  What the visitor typed.
 	 * @param int      $radius Miles, for place searches.
-	 * @param string[] $lines  Only agents who write any of these lines (slugs), for place searches. Empty for everyone.
+	 * @param string[] $lines  Only agents who write any of these lines (slugs). Empty for everyone.
+	 * @param bool     $list   With nothing typed, list every agent the finder shows instead of nothing.
 	 * @return array{
 	 *   query: string, mode: string, status: string, radius: int, radius_requested: int, widened: bool,
-	 *   lines: string[], lines_label: string, beyond: bool,
+	 *   lines: string[], lines_label: string, beyond: bool, others: array[],
 	 *   radius_options: int[], place: array|null, departed: array|null, summary: string, message: string,
 	 *   results: array[], suggestions: array[], alternatives: array[]
 	 * } `radius` is the distance actually searched; it is larger than `radius_requested` when the search widened.
 	 * `beyond` is true when a filtered search found nobody within 100 miles and lists the nearest instead.
+	 * `others` are agents a filtered name search matched who don't write the line.
 	 */
-	public function search( string $query, int $radius = self::DEFAULT_RADIUS, array $lines = array() ): array {
+	public function search( string $query, int $radius = self::DEFAULT_RADIUS, array $lines = array(), bool $list = false ): array {
 		$query  = self::clean_query( $query );
 		$radius = self::radius( $radius );
 		$lines  = self::lines( $lines );
@@ -144,6 +150,7 @@ final class Finder {
 			'lines'            => $lines,
 			'lines_label'      => self::lines_label( $lines ),
 			'beyond'           => false,
+			'others'           => array(),
 			'radius_options'   => self::RADIUS_OPTIONS,
 			'place'            => null,
 			'departed'         => null,
@@ -155,7 +162,7 @@ final class Finder {
 		);
 
 		if ( '' === $query ) {
-			return $answer;
+			return $list ? $this->listing( $answer ) : $answer;
 		}
 
 		if ( preg_match( '/^(\d{5})(?:\s*-?\s*\d{4})?$/', $query, $zip ) ) {
@@ -178,6 +185,44 @@ final class Finder {
 		}
 
 		return $this->by_name( $answer, $name_query );
+	}
+
+	/**
+	 * Every agent the finder shows (those who write its lines, if it has
+	 * any), by last name, before anyone searches.
+	 */
+	private function listing( array $answer ): array {
+		$items = array();
+		foreach ( $this->agents as $agent ) {
+			if ( ! self::writes( $agent, $answer['lines'] ) ) {
+				continue;
+			}
+			$item          = $this->item( $agent, null );
+			$item['group'] = 'match';
+			$item['match'] = 'listed';
+			$items[]       = $item;
+		}
+		usort( $items, static fn( $a, $b ) => $a['sort_name'] <=> $b['sort_name'] );
+
+		$count            = count( $items );
+		$answer['mode']   = 'list';
+		$answer['status'] = $items ? 'results' : 'none';
+		$answer['results'] = self::finish( $items );
+		$answer['summary'] = $answer['lines']
+			/* translators: 1: number of agents, 2: lines of business, such as "farm and ranch". */
+			? sprintf( _n( '%1$d agent who writes %2$s insurance', '%1$d agents who write %2$s insurance', $count, 'agent-directory' ), $count, $answer['lines_label'] )
+			/* translators: %d: number of agents. */
+			: sprintf( _n( '%d agent', '%d agents', $count, 'agent-directory' ), $count );
+		return $answer;
+	}
+
+	/**
+	 * Whether an agent writes any of the lines (always, with no lines).
+	 *
+	 * @param string[] $lines Line slugs.
+	 */
+	private static function writes( array $agent, array $lines ): bool {
+		return ! $lines || (bool) array_intersect( $lines, $agent['line_slugs'] ?? array() );
 	}
 
 	/**
@@ -206,7 +251,7 @@ final class Finder {
 		$lines = $answer['lines'];
 		$all   = array();
 		foreach ( $this->agents as $agent ) {
-			if ( $lines && ! array_intersect( $lines, $agent['line_slugs'] ?? array() ) ) {
+			if ( ! self::writes( $agent, $lines ) ) {
 				continue;
 			}
 			$item = $this->item( $agent, $place );
@@ -387,11 +432,28 @@ final class Finder {
 			}
 		}
 
-		$results     = array_values( array_filter( $items, static fn( $item ) => 'match' === $item['group'] ) );
+		$lines       = $answer['lines'];
+		$label       = $answer['lines_label'];
+		$matches     = array_values( array_filter( $items, static fn( $item ) => 'match' === $item['group'] ) );
+		$results     = array_values( array_filter( $matches, static fn( $item ) => self::writes( $item, $lines ) ) );
+		$others      = array_values( array_filter( $matches, static fn( $item ) => ! self::writes( $item, $lines ) ) );
 		$suggestions = array_values( array_filter( $items, static fn( $item ) => 'suggestion' === $item['group'] ) );
 
 		$answer['results']     = self::finish( $results );
+		$answer['others']      = self::finish( $others );
 		$answer['suggestions'] = self::finish( $suggestions );
+
+		if ( $results && $lines ) {
+			$answer['status']  = 'results';
+			$answer['summary'] = sprintf(
+				/* translators: 1: number of agents, 2: search, 3: lines of business, such as "farm and ranch". */
+				_n( '%1$d possible match for “%2$s” who writes %3$s insurance', '%1$d possible matches for “%2$s” who write %3$s insurance', count( $results ), 'agent-directory' ),
+				count( $results ),
+				$query,
+				$label
+			);
+			return $answer;
+		}
 
 		if ( $results ) {
 			$answer['status']  = 'results';
@@ -412,9 +474,12 @@ final class Finder {
 			return $answer;
 		}
 
-		$answer['status'] = $suggestions ? 'suggestions' : 'none';
-		/* translators: %s: search. */
-		$answer['summary'] = sprintf( __( 'No agent found for “%s”.', 'agent-directory' ), $query );
+		$answer['status']  = $suggestions ? 'suggestions' : 'none';
+		$answer['summary'] = $others
+			/* translators: 1: search, 2: lines of business, such as "farm and ranch". */
+			? sprintf( __( 'No agent who writes %2$s insurance found for “%1$s”.', 'agent-directory' ), $query, $label )
+			/* translators: %s: search. */
+			: sprintf( __( 'No agent found for “%s”.', 'agent-directory' ), $query );
 
 		foreach ( $this->places->similar_towns( $query ) as $town ) {
 			$answer['alternatives'][] = array(
@@ -540,6 +605,7 @@ final class Finder {
 			'distance'       => null === $miles ? null : round( $miles, 1 ),
 			'distance_label' => null === $miles ? '' : self::miles_label( round( $miles, 1 ) ),
 			'lines'          => $agent['lines'],
+			'line_slugs'     => $agent['line_slugs'] ?? array(),
 			'phone'          => $agent['phone'],
 			'phone_link'     => $agent['phone_link'],
 			'sort_name'      => Text::normalize( $agent['last'] . ' ' . $agent['name'] . ' ' . ( $offices[0]['city'] ?? '' ) ),
@@ -562,7 +628,7 @@ final class Finder {
 	private static function finish( array $items ): array {
 		return array_map(
 			static function ( $item ) {
-				unset( $item['sort_name'], $item['level'] );
+				unset( $item['sort_name'], $item['level'], $item['line_slugs'] );
 				return $item;
 			},
 			array_values( $items )

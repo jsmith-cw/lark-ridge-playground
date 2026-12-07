@@ -32,6 +32,7 @@ final class Hooks {
 
 	/**
 	 * GET /wp-json/agent-directory/v1/search?q=justin&radius=25&line=farm-ranch
+	 * (&list=1 lists every agent the finder shows when q is empty)
 	 *
 	 * Public and read-only: the same answer the finder block renders.
 	 */
@@ -43,7 +44,7 @@ final class Hooks {
 				'methods'             => \WP_REST_Server::READABLE,
 				'permission_callback' => '__return_true',
 				'callback'            => static fn( \WP_REST_Request $request ) => rest_ensure_response(
-					Finder::instance()->search( (string) $request['q'], (int) $request['radius'], Finder::lines( (string) $request['line'] ) )
+					Finder::instance()->search( (string) $request['q'], (int) $request['radius'], Finder::lines( (string) $request['line'] ), (bool) $request['list'] )
 				),
 				'args'                => array(
 					'q'      => array(
@@ -62,6 +63,11 @@ final class Hooks {
 						'description' => __( 'Only agents who write these lines of business, comma-separated: auto, home, farm-ranch, crop, business, life. Town and ZIP searches only.', 'agent-directory' ),
 						'type'        => 'string',
 						'default'     => '',
+					),
+					'list'   => array(
+						'description' => __( 'With an empty search, list every agent the finder shows (by last name) instead of nothing.', 'agent-directory' ),
+						'type'        => 'boolean',
+						'default'     => false,
 					),
 				),
 			)
