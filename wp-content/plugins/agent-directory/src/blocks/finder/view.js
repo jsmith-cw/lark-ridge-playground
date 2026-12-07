@@ -93,7 +93,11 @@ function finderForm() {
 
 function urlFromForm( form ) {
 	const url = new URL( form.action, window.location.href );
-	url.search = '';
+	// Keep the page's own address (?page_id= on a draft, ?review_key= on a
+	// review copy) and replace only the search.
+	[ 'q', 'radius', 'line' ].forEach( ( key ) =>
+		url.searchParams.delete( key )
+	);
 	const query = field( form, 'q' )?.value.trim() ?? '';
 	const radius = field( form, 'radius' )?.value;
 	// A line of business filter from the URL (or "all"), kept for every search.

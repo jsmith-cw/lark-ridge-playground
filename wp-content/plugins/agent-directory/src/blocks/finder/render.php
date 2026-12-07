@@ -17,6 +17,8 @@
  */
 
 use AgentDirectory\Plugin;
+use AgentDirectory\Review\ReviewState;
+use AgentDirectory\Review\ShareView;
 use AgentDirectory\Search\Finder;
 
 defined( 'ABSPATH' ) || exit;
@@ -50,7 +52,26 @@ if ( isset( $_GET['line'] ) && is_string( $_GET['line'] ) ) {
 
 // "List agents before a search": with nothing typed, list every agent this finder shows.
 $agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius, $agent_finder_lines, ! empty( $attributes['listBeforeSearch'] ) );
-$agent_finder_action  = is_singular() ? (string) get_permalink() : Plugin::finder_url();
+/*
+ * Searches stay on the page the finder is on, at the address that page
+ * needs: ?page_id= for a draft or pending page, the review link for a review
+ * copy. A search on the pending Farm and ranch page once went to /?q=Minot,
+ * the home page, whose stylesheets the router then swapped in (Dec 7).
+ */
+$agent_finder_review = is_singular() ? (string) get_query_var( ShareView::QUERY_VAR ) : '';
+if ( '' !== $agent_finder_review ) {
+	$agent_finder_action = ReviewState::url( $agent_finder_review );
+} else {
+	$agent_finder_action = is_singular() ? (string) get_permalink() : Plugin::finder_url();
+}
+// The address's own arguments (page_id, review_key), sent as hidden fields
+// because a GET form replaces its action's query string.
+$agent_finder_keep = array();
+wp_parse_str( (string) wp_parse_url( $agent_finder_action, PHP_URL_QUERY ), $agent_finder_keep );
+$agent_finder_keep = array_filter(
+	array_diff_key( $agent_finder_keep, array_flip( array( 'q', 'radius', 'line' ) ) ),
+	'is_string'
+);
 $agent_finder_id      = wp_unique_id( 'agent-finder-' );
 $agent_finder_show_rd = ! empty( $attributes['showRadius'] );
 
@@ -211,6 +232,9 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 			aria-label="<?php esc_attr_e( 'Find an agent', 'agent-directory' ); ?>"
 			data-wp-on--submit="actions.submit"
 		>
+			<?php foreach ( $agent_finder_keep as $agent_finder_name => $agent_finder_value ) : ?>
+				<input type="hidden" name="<?php echo esc_attr( $agent_finder_name ); ?>" value="<?php echo esc_attr( $agent_finder_value ); ?>" />
+			<?php endforeach; ?>
 			<div class="agent-finder__field agent-finder__field--query">
 				<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-q"><?php echo esc_html( $attributes['label'] ?? '' ); ?></label>
 				<input
