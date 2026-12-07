@@ -27,6 +27,9 @@ final class SearchCommand {
 	 * default: 25
 	 * ---
 	 *
+	 * [--line=<lines>]
+	 * : Only agents who write these lines of business, comma-separated: auto, home, farm-ranch, crop, business, life. Town and ZIP searches only.
+	 *
 	 * [--format=<format>]
 	 * : Output format.
 	 * ---
@@ -40,13 +43,14 @@ final class SearchCommand {
 	 *
 	 *     wp agents search "bill hagen"
 	 *     wp agents search 58701 --radius=50
+	 *     wp agents search Hettinger --line=business
 	 *     wp agents search j --format=json
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Flags.
 	 */
 	public static function search( array $args, array $assoc_args ): void {
-		$answer = Finder::instance()->search( (string) $args[0], (int) ( $assoc_args['radius'] ?? Finder::DEFAULT_RADIUS ) );
+		$answer = Finder::instance()->search( (string) $args[0], (int) ( $assoc_args['radius'] ?? Finder::DEFAULT_RADIUS ), Finder::lines( (string) ( $assoc_args['line'] ?? '' ) ) );
 
 		if ( 'json' === ( $assoc_args['format'] ?? 'table' ) ) {
 			WP_CLI::line( (string) wp_json_encode( $answer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );

@@ -9,7 +9,7 @@ return array(
 		'title' => 'Agent finder',
 		'category' => 'widgets',
 		'icon' => 'search',
-		'description' => 'A search box that finds Lark Ridge agents by name, town or ZIP code. It lists every possible match and says why each one matched, so visitors pick the right agent. Every search has its own link you can share.',
+		'description' => 'A search box that finds Lark Ridge agents by name, town or ZIP code. It lists every possible match and says why each one matched, so visitors pick the right agent. It can show only agents who write certain lines of business. Every search has its own link you can share.',
 		'keywords' => array(
 			'agent',
 			'find',
@@ -49,6 +49,23 @@ return array(
 			'searchAsYouType' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'lines' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string',
+					'enum' => array(
+						'auto',
+						'home',
+						'farm-ranch',
+						'crop',
+						'business',
+						'life'
+					)
+				),
+				'default' => array(
+					
+				)
 			),
 			'noResultsHelp' => array(
 				'type' => 'string',
@@ -377,33 +394,6 @@ return array(
 		'style' => 'file:./style-index.css',
 		'viewScriptModule' => 'file:./view.js',
 		'render' => 'file:./render.php'
-	),
-	'section-picker' => array(
-		'$schema' => 'https://schemas.wp.org/trunk/block.json',
-		'apiVersion' => 3,
-		'name' => 'agent-directory/section-picker',
-		'version' => '0.1.0',
-		'title' => 'Add to this profile',
-		'category' => 'agent-directory',
-		'icon' => 'insert',
-		'description' => 'Legacy box on profiles synced before the Section Sets plugin. New profiles use Section Sets\' Add to this profile box. It shows only in the editor, never on the live page.',
-		'keywords' => array(
-			'section',
-			'pattern',
-			'add',
-			'facts',
-			'stories',
-			'questions'
-		),
-		'textdomain' => 'agent-directory',
-		'supports' => array(
-			'html' => false,
-			'multiple' => false,
-			'reusable' => false,
-			'inserter' => false
-		),
-		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./index.css'
 	),
 	'team' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',

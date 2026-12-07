@@ -89,6 +89,8 @@ function urlFromForm( form ) {
 	url.search = '';
 	const query = field( form, 'q' )?.value.trim() ?? '';
 	const radius = field( form, 'radius' )?.value;
+	// A line of business filter from the URL (or "all"), kept for every search.
+	const line = field( form, 'line' )?.value ?? '';
 	const { defaultRadius } = JSON.parse(
 		form.closest( '[data-wp-context]' )?.dataset.wpContext ?? '{}'
 	);
@@ -98,6 +100,9 @@ function urlFromForm( form ) {
 	if ( query && radius && Number( radius ) !== Number( defaultRadius ) ) {
 		url.searchParams.set( 'radius', radius );
 	}
+	if ( line ) {
+		url.searchParams.set( 'line', line );
+	}
 	return url.href;
 }
 
@@ -105,8 +110,12 @@ function syncFields( url ) {
 	const form = finderForm();
 	const input = field( form, 'q' );
 	const select = field( form, 'radius' );
+	const line = field( form, 'line' );
 	if ( input ) {
 		input.value = url.searchParams.get( 'q' ) ?? '';
+	}
+	if ( line ) {
+		line.value = url.searchParams.get( 'line' ) ?? '';
 	}
 	if ( select ) {
 		const { defaultRadius } = JSON.parse(

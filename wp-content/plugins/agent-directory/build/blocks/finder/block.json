@@ -6,7 +6,7 @@
   "title": "Agent finder",
   "category": "widgets",
   "icon": "search",
-  "description": "A search box that finds Lark Ridge agents by name, town or ZIP code. It lists every possible match and says why each one matched, so visitors pick the right agent. Every search has its own link you can share.",
+  "description": "A search box that finds Lark Ridge agents by name, town or ZIP code. It lists every possible match and says why each one matched, so visitors pick the right agent. It can show only agents who write certain lines of business. Every search has its own link you can share.",
   "keywords": [
     "agent",
     "find",
@@ -46,6 +46,21 @@
     "searchAsYouType": {
       "type": "boolean",
       "default": true
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "home",
+          "farm-ranch",
+          "crop",
+          "business",
+          "life"
+        ]
+      },
+      "default": []
     },
     "noResultsHelp": {
       "type": "string",

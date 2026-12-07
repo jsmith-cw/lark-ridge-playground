@@ -7,7 +7,6 @@
 
 namespace AgentDirectory\Search;
 
-use AgentDirectory\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,6 +20,8 @@ final class Hooks {
 		add_action( 'template_redirect', array( self::class, 'no_cache_finder_pages' ) );
 		// Fired by `wp agents setup-pages` (WS4): put the finder block on the Find an agent page.
 		add_action( 'agent_directory_setup_pages', array( FinderPage::class, 'setup' ), 10, 0 );
+		// And the Home and auto and Business pages, each with a filtered finder.
+		add_action( 'agent_directory_setup_pages', array( LinePages::class, 'setup' ), 20, 0 );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			// Added under `wp agents` (WS1's command), which WP-CLI attaches once that exists.
@@ -30,7 +31,7 @@ final class Hooks {
 	}
 
 	/**
-	 * GET /wp-json/agent-directory/v1/search?q=justin&radius=25
+	 * GET /wp-json/agent-directory/v1/search?q=justin&radius=25&line=farm-ranch
 	 *
 	 * Public and read-only: the same answer the finder block renders.
 	 */
@@ -42,7 +43,7 @@ final class Hooks {
 				'methods'             => \WP_REST_Server::READABLE,
 				'permission_callback' => '__return_true',
 				'callback'            => static fn( \WP_REST_Request $request ) => rest_ensure_response(
-					Finder::instance()->search( (string) $request['q'], (int) $request['radius'] )
+					Finder::instance()->search( (string) $request['q'], (int) $request['radius'], Finder::lines( (string) $request['line'] ) )
 				),
 				'args'                => array(
 					'q'      => array(
@@ -57,15 +58,21 @@ final class Hooks {
 						'enum'        => Finder::RADIUS_OPTIONS,
 						'default'     => Finder::DEFAULT_RADIUS,
 					),
+					'line'   => array(
+						'description' => __( 'Only agents who write these lines of business, comma-separated: auto, home, farm-ranch, crop, business, life. Town and ZIP searches only.', 'agent-directory' ),
+						'type'        => 'string',
+						'default'     => '',
+					),
 				),
 			)
 		);
 	}
 
 	/**
-	 * Search result URLs (/find-an-agent/?q=...) stay out of search engines:
-	 * each agent's canonical page is /agents/{name}, and the finder page
-	 * itself (without ?q=) stays indexable.
+	 * Search result URLs (/find-an-agent/?q=..., or ?q= on any other page
+	 * with a finder, such as /business/) stay out of search engines: each
+	 * agent's canonical page is /agents/{name}, and the pages themselves
+	 * (without ?q=) stay indexable.
 	 *
 	 * @param array $robots Robots directives.
 	 */
@@ -73,9 +80,7 @@ final class Hooks {
 		if ( ! isset( $_GET['q'] ) || ! is_page() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check.
 			return $robots;
 		}
-		$finder_path = untrailingslashit( (string) wp_parse_url( Plugin::finder_url(), PHP_URL_PATH ) );
-		$this_path   = untrailingslashit( (string) wp_parse_url( (string) get_permalink(), PHP_URL_PATH ) );
-		if ( $finder_path === $this_path ) {
+		if ( has_block( 'agent-directory/finder', get_queried_object_id() ) ) {
 			$robots['noindex'] = true;
 			$robots['follow']  = true;
 		}

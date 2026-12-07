@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1400
- * Description: For a page that gathers everything one audience needs, like farmers and ranchers. It has a hero, a card for each kind of coverage, a customer story, common questions and a way to find an agent.
+ * Description: For a page that gathers everything one audience needs, like farmers and ranchers. It has a hero, a card for each kind of coverage, a customer story, common questions and a search that shows only farm and ranch agents.
  *
  * @package lark-ridge
  */
@@ -24,7 +24,7 @@
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/find-an-agent/">Find a farm agent</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/find-an-agent/?line=farm-ranch">Find a farm agent</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
@@ -145,7 +145,30 @@
 <!-- /wp:group --></section>
 <!-- /wp:group -->
 
+<?php
+/*
+ * The agent finder, set to farm and ranch agents (its Which agents setting),
+ * docked on a Bright tile. Without the agent directory plugin, the plain
+ * Find an agent band instead.
+ */
+if ( class_exists( '\\AgentDirectory\\Plugin' ) ) :
+	?>
+<!-- wp:group {"tagName":"section","metadata":{"name":"Find a farm and ranch agent"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"metadata":{"name":"Tile"},"className":"is-style-tile-bright has-shapes-fields","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"36rem","justifyContent":"left"}} -->
+<div class="wp-block-group is-style-tile-bright has-shapes-fields"><!-- wp:heading -->
+<h2 class="wp-block-heading">Find a farm and ranch agent</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Search by town or ZIP code to see the agents who write farm and ranch coverage, nearest first.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:agent-directory/finder {"prompt":"","lines":["farm-ranch"],"className":"is-style-docked"} /--></section>
+<!-- /wp:group -->
+<?php else : ?>
 <!-- wp:pattern {"slug":"lark-ridge/find-an-agent-band"} /-->
+<?php endif; ?>
 
 <?php
 // The "Add a section" box, offering Lark Ridge sections (Section Sets plugin). Editor only.

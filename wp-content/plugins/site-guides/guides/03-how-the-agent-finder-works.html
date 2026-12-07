@@ -23,6 +23,8 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <li>Search <strong>Minot</strong>, or a ZIP code such as <strong>58103</strong>. Agents are listed nearest first, with the distance to their office.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Search <strong>Dale Kvamme</strong>. He has left Lark Ridge, so the finder says so and lists the agents nearest his old office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open the <a href="/business/">Business insurance page</a> and search <strong>Hettinger</strong>. Its finder shows only agents who write business insurance. Few do, so the search reaches 100 miles and says so.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
@@ -42,6 +44,8 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>A town or ZIP code searches within 25 miles. If nobody is that close, the search widens to 50 miles, then 100, and says so.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
+<li>A finder can show only agents who write certain lines of business, such as farm and ranch. It says so above the results, with a link to show every agent. If nobody who writes the line is within 100 miles, it lists the three nearest, however far. Name searches always find every agent.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
 <li>Only active agents with a published page are shown.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
@@ -60,6 +64,10 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 
 <!-- wp:paragraph -->
 <p>The finder is a block on the <a href="/wp-admin/admin.php?page=start-here&amp;open=page:find-an-agent">Find an agent page</a>. Select it to change the prompt and button, the starting distance, whether visitors can change the distance, whether results update as they type, and the tips shown when nothing is found.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To show only some agents, add the Agent finder block to any page and tick lines under <strong>Which agents</strong>, as the <a href="/home-and-auto/">Home and auto</a> and <a href="/business/">Business</a> pages do. Or link to the finder with the line in the address: <code>/find-an-agent/?line=farm-ranch</code> (or <code>?line=home,auto</code> for either). The lines are auto, home, farm-ranch, crop, business and life.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

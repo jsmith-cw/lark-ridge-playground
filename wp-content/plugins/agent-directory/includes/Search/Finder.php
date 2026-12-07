@@ -7,6 +7,7 @@
 
 namespace AgentDirectory\Search;
 
+use AgentDirectory\AgentMeta;
 use const AgentDirectory\DIR;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,6 +34,13 @@ defined( 'ABSPATH' ) || exit;
  * next offered radius (25, then 50, then 100 miles) and says so; only when
  * 100 miles finds nobody is it a no-results answer.
  *
+ * A line of business filter (the block's setting, or ?line= in the URL)
+ * narrows town and ZIP searches to agents who write any of those lines.
+ * Some lines have few agents covering wide areas, so a filtered search
+ * widens the same way, and when even 100 miles finds nobody it lists the
+ * NEAREST_BEYOND nearest agents who write it, however far, and says so.
+ * Name searches ignore the filter: someone typing a name wants that person.
+ *
  * A name with no active match that names a departed agent (exactly or by
  * nickname) says the agent is no longer with Lark Ridge and lists agents
  * near that agent's former primary office, as the departed profile URL does.
@@ -43,6 +51,9 @@ final class Finder {
 
 	public const RADIUS_OPTIONS = array( 10, 25, 50, 100 );
 	public const DEFAULT_RADIUS = 25;
+
+	/** How many agents a filtered search lists when nobody who writes the line is within 100 miles. */
+	public const NEAREST_BEYOND = 3;
 
 	/** Longest search kept, in characters. */
 	public const MAX_LENGTH = 100;
@@ -69,6 +80,33 @@ final class Finder {
 	}
 
 	/**
+	 * Line of business slugs from a setting or the URL ("farm-ranch",
+	 * "home,auto" or an array): known lines only, in AgentMeta::LINES order.
+	 *
+	 * @return string[]
+	 */
+	public static function lines( mixed $value ): array {
+		$given = is_array( $value ) ? $value : explode( ',', (string) $value );
+		$given = array_map( static fn( $slug ) => sanitize_key( (string) $slug ), $given );
+		return array_values( array_intersect( array_keys( AgentMeta::LINES ), $given ) );
+	}
+
+	/**
+	 * Lines in words, for "agents who write ___ insurance": "farm and ranch", "home or auto".
+	 *
+	 * @param string[] $lines Slugs from lines().
+	 */
+	public static function lines_label( array $lines ): string {
+		$words = array_map( static fn( $slug ) => strtolower( AgentMeta::LINES[ $slug ] ?? $slug ), $lines );
+		if ( count( $words ) < 2 ) {
+			return (string) ( $words[0] ?? '' );
+		}
+		$last = array_pop( $words );
+		/* translators: 1: comma-separated lines of business, 2: the last one. */
+		return sprintf( __( '%1$s or %2$s', 'agent-directory' ), implode( ', ', $words ), $last );
+	}
+
+	/**
 	 * The search as it should be kept: trimmed, single-spaced, at most MAX_LENGTH characters.
 	 */
 	public static function clean_query( string $query ): string {
@@ -81,16 +119,20 @@ final class Finder {
 	 * Runs a search.
 	 *
 	 * @param string $query  What the visitor typed.
-	 * @param int    $radius Miles, for place searches.
+	 * @param int      $radius Miles, for place searches.
+	 * @param string[] $lines  Only agents who write any of these lines (slugs), for place searches. Empty for everyone.
 	 * @return array{
 	 *   query: string, mode: string, status: string, radius: int, radius_requested: int, widened: bool,
+	 *   lines: string[], lines_label: string, beyond: bool,
 	 *   radius_options: int[], place: array|null, departed: array|null, summary: string, message: string,
 	 *   results: array[], suggestions: array[], alternatives: array[]
 	 * } `radius` is the distance actually searched; it is larger than `radius_requested` when the search widened.
+	 * `beyond` is true when a filtered search found nobody within 100 miles and lists the nearest instead.
 	 */
-	public function search( string $query, int $radius = self::DEFAULT_RADIUS ): array {
+	public function search( string $query, int $radius = self::DEFAULT_RADIUS, array $lines = array() ): array {
 		$query  = self::clean_query( $query );
 		$radius = self::radius( $radius );
+		$lines  = self::lines( $lines );
 
 		$answer = array(
 			'query'          => $query,
@@ -99,6 +141,9 @@ final class Finder {
 			'radius'           => $radius,
 			'radius_requested' => $radius,
 			'widened'          => false,
+			'lines'            => $lines,
+			'lines_label'      => self::lines_label( $lines ),
+			'beyond'           => false,
 			'radius_options'   => self::RADIUS_OPTIONS,
 			'place'            => null,
 			'departed'         => null,
@@ -158,8 +203,12 @@ final class Finder {
 		$answer['mode']  = 'place';
 		$answer['place'] = $place;
 
-		$all = array();
+		$lines = $answer['lines'];
+		$all   = array();
 		foreach ( $this->agents as $agent ) {
+			if ( $lines && ! array_intersect( $lines, $agent['line_slugs'] ?? array() ) ) {
+				continue;
+			}
 			$item = $this->item( $agent, $place );
 			if ( null !== $item['distance'] ) {
 				$all[] = $item;
@@ -179,40 +228,77 @@ final class Finder {
 		}
 		$answer['radius']  = $searched;
 		$answer['widened'] = $searched !== $radius;
+		$label             = $answer['lines_label'];
+
+		if ( ! $within && $lines && $all ) {
+			// Few agents write this line here: list the nearest ones, however far.
+			$within           = array_slice( $all, 0, self::NEAREST_BEYOND );
+			$answer['beyond'] = true;
+		}
 
 		if ( ! $within ) {
-			$answer['status'] = 'none';
-			/* translators: 1: miles, 2: place. */
-			$answer['summary'] = sprintf( __( 'No agents within %1$d miles of %2$s.', 'agent-directory' ), $searched, $place['label'] );
+			$answer['status']  = 'none';
+			$answer['summary'] = $lines
+				/* translators: 1: miles, 2: place, 3: lines of business, such as "farm and ranch". */
+				? sprintf( __( 'No agents who write %3$s insurance within %1$d miles of %2$s.', 'agent-directory' ), $searched, $place['label'], $label )
+				/* translators: 1: miles, 2: place. */
+				: sprintf( __( 'No agents within %1$d miles of %2$s.', 'agent-directory' ), $searched, $place['label'] );
 			return $answer;
 		}
 
 		foreach ( $within as &$item ) {
 			$item['group'] = 'match';
 			$item['match'] = 'nearby';
-			/* translators: %d: miles. */
-			$item['why'] = sprintf( _n( 'Within %d mile', 'Within %d miles', $searched, 'agent-directory' ), $searched );
+			$item['why']   = $answer['beyond']
+				? __( 'Among the nearest', 'agent-directory' )
+				/* translators: %d: miles. */
+				: sprintf( _n( 'Within %d mile', 'Within %d miles', $searched, 'agent-directory' ), $searched );
 		}
 		unset( $item );
 
 		$answer['status']  = 'results';
 		$answer['results'] = self::finish( $within );
-		$answer['summary'] = sprintf(
-			/* translators: 1: number of agents, 2: miles, 3: place. */
-			_n( '%1$d agent within %2$d miles of %3$s', '%1$d agents within %2$d miles of %3$s', count( $within ), 'agent-directory' ),
-			count( $within ),
-			$searched,
-			$place['label']
-		);
+		$count             = count( $within );
+		if ( $answer['beyond'] ) {
+			$answer['summary'] = sprintf(
+				/* translators: 1: number of agents, 2: lines of business, 3: place. */
+				_n( 'The nearest agent who writes %2$s insurance to %3$s', 'The %1$d nearest agents who write %2$s insurance to %3$s', $count, 'agent-directory' ),
+				$count,
+				$label,
+				$place['label']
+			);
+			/* translators: %s: lines of business. */
+			$answer['message'] = sprintf( __( 'No agents who write %s insurance within 100 miles, so these are the nearest.', 'agent-directory' ), $label );
+			return $answer;
+		}
+		$answer['summary'] = $lines
+			? sprintf(
+				/* translators: 1: number of agents, 2: miles, 3: place, 4: lines of business, such as "farm and ranch". */
+				_n( '%1$d agent who writes %4$s insurance within %2$d miles of %3$s', '%1$d agents who write %4$s insurance within %2$d miles of %3$s', $count, 'agent-directory' ),
+				$count,
+				$searched,
+				$place['label'],
+				$label
+			)
+			: sprintf(
+				/* translators: 1: number of agents, 2: miles, 3: place. */
+				_n( '%1$d agent within %2$d miles of %3$s', '%1$d agents within %2$d miles of %3$s', $count, 'agent-directory' ),
+				$count,
+				$searched,
+				$place['label']
+			);
 		if ( $answer['widened'] ) {
-			$answer['message'] = self::widened_note( $empty, $searched );
+			$answer['message'] = self::widened_note( $empty, $searched, $label );
 		}
 		return $answer;
 	}
 
-	private static function widened_note( int $empty, int $searched ): string {
-		/* translators: 1: widest distance that found no agents, 2: distance searched in the end. */
-		return sprintf( __( 'No agents within %1$d miles, so we searched within %2$d miles.', 'agent-directory' ), $empty, $searched );
+	private static function widened_note( int $empty, int $searched, string $label = '' ): string {
+		return '' !== $label
+			/* translators: 1: widest distance that found no agents, 2: distance searched in the end, 3: lines of business. */
+			? sprintf( __( 'No agents who write %3$s insurance within %1$d miles, so we searched within %2$d miles.', 'agent-directory' ), $empty, $searched, $label )
+			/* translators: 1: widest distance that found no agents, 2: distance searched in the end. */
+			: sprintf( __( 'No agents within %1$d miles, so we searched within %2$d miles.', 'agent-directory' ), $empty, $searched );
 	}
 
 	/**

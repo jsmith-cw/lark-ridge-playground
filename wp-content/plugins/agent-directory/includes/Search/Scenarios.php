@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 final class Scenarios {
 
 	/**
-	 * @return array<int, array{id: string, area: string, title: string, query: string, radius?: int, status: string, matches: string[], did_you_mean: string[], also?: array, why: string}>
+	 * @return array<int, array{id: string, area: string, title: string, query: string, radius?: int, lines?: string[], status: string, matches: string[], did_you_mean: string[], also?: array, why: string}>
 	 */
 	public static function all(): array {
 		return array(
@@ -92,11 +92,18 @@ final class Scenarios {
 			self::make( 'G9', 'Towns and ZIP codes', 'ZIP code outside North Dakota', '12345', 'none', array(), array(), 'The standard no-results message says the ZIP isn\'t on file.' ),
 			self::make( 'G10', 'Towns and ZIP codes', 'Name and town together', 'John Olson Minot', 'results', array( 'John Olson, Minot: exact, 2 mi to Minot', 'John Olson, Fargo: exact, 230 mi to Fargo' ), array(), 'This is what /john-olson-minot becomes. The Minot John Olson comes first; the other is still listed.', array( 'place' => 'Minot, ND' ) ),
 			self::make( 'G11', 'Towns and ZIP codes', 'Town with no agent nearby, smallest distance chosen', 'Harvey', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'Nobody within 10 or 25 miles, so it widens to 50 and the note names the last distance that found nobody.', array( 'radius' => 50, 'message' => 'No agents within 25 miles, so we searched within 50 miles.' ), 10 ),
+
+			// Lines of business (the finder's Which agents setting, or ?line= in a link).
+			self::make( 'H1', 'Lines of business', 'Farm and ranch agents near a city', 'Minot', 'results', array( 'John Olson, Minot: nearby, 2 mi to Minot' ), array(), 'Only agents who write farm and ranch. The other Minot agents don\'t.', array(), 0, array( 'farm-ranch' ) ),
+			self::make( 'H2', 'Lines of business', 'A line with few agents widens on its own', 'Hettinger', 'results', array( 'Shane Dvorak, Dickinson: nearby, 61 mi to Dickinson', 'Kayla Bachmeier, Beulah: nearby, 96 mi to Beulah' ), array(), 'Nobody who writes business within 25 or 50 miles, so it searches 100 and says so.', array( 'radius' => 100, 'message' => 'No agents who write business insurance within 50 miles, so we searched within 100 miles.' ), 0, array( 'business' ) ),
+			self::make( 'H3', 'Lines of business', 'Nobody within 100 miles lists the nearest three', 'Hettinger', 'results', array( 'Sarah Lund, Bismarck: nearby, 105 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 108 mi to Bismarck', 'Molly Herr, Washburn: nearby, 117 mi to Washburn' ), array(), 'Life agents are farthest apart. Rather than no results, the three nearest, however far, with a note.', array( 'message' => 'No agents who write life insurance within 100 miles, so these are the nearest.' ), 0, array( 'life' ) ),
+			self::make( 'H4', 'Lines of business', 'A name search ignores the filter', 'John Olson', 'results', array( 'John Olson, Fargo: exact', 'John Olson, Minot: exact' ), array(), 'Both John Olsons are listed, whatever lines they write: someone typing a name wants that person.', array(), 0, array( 'business' ) ),
+			self::make( 'H5', 'Lines of business', 'Two lines: agents who write either', 'Williston', 'results', array( 'Justus Moe, Williston: nearby, 0 mi to Williston' ), array(), 'Crop alone would widen to 100 miles; Justus Moe writes business in Williston, so crop or business stays at 25.', array( 'radius' => 25 ), 0, array( 'crop', 'business' ) ),
 		);
 	}
 
-	private static function make( string $id, string $area, string $title, string $query, string $status, array $matches, array $did_you_mean, string $why, array $also = array(), int $radius = 0 ): array {
-		return compact( 'id', 'area', 'title', 'query', 'radius', 'status', 'matches', 'did_you_mean', 'why', 'also' );
+	private static function make( string $id, string $area, string $title, string $query, string $status, array $matches, array $did_you_mean, string $why, array $also = array(), int $radius = 0, array $lines = array() ): array {
+		return compact( 'id', 'area', 'title', 'query', 'radius', 'lines', 'status', 'matches', 'did_you_mean', 'why', 'also' );
 	}
 
 	/**
@@ -119,7 +126,7 @@ final class Scenarios {
 		$scenarios = array();
 		$seen      = array();
 		foreach ( self::all() as $scenario ) {
-			$answer   = $finder->search( $scenario['query'], $scenario['radius'] ? $scenario['radius'] : Finder::DEFAULT_RADIUS );
+			$answer   = $finder->search( $scenario['query'], $scenario['radius'] ? $scenario['radius'] : Finder::DEFAULT_RADIUS, $scenario['lines'] );
 			$seen[]   = $answer;
 			$got      = array_map( array( self::class, 'describe' ), $answer['results'] );
 			$got_dym  = array_map( array( self::class, 'describe' ), $answer['suggestions'] );
@@ -283,6 +290,26 @@ final class Scenarios {
 		}
 		$out[] = self::invariant( 'Town and ZIP searches list each agent once, nearest first, within the distance searched, and widen (with a note) only when a smaller distance found nobody', $problems );
 
+		// 3a. Filtered place searches list only agents who write one of the lines, and never come back empty while someone writes them.
+		$problems = array();
+		foreach ( array( 'Minot', 'Hettinger', 'Crosby', 'Pembina', 'Grenora', '58103' ) as $place ) {
+			foreach ( array_keys( \AgentDirectory\AgentMeta::LINES ) as $line ) {
+				$answer = $finder->search( $place, Finder::DEFAULT_RADIUS, array( $line ) );
+				if ( 'results' !== $answer['status'] ) {
+					$problems[] = sprintf( '%s, %s: %s', $place, $line, $answer['status'] );
+				}
+				foreach ( $answer['results'] as $item ) {
+					if ( ! in_array( $line, $index[ $item['id'] ]['line_slugs'], true ) ) {
+						$problems[] = sprintf( '%s, %s: %s doesn\'t write it', $place, $line, $item['name'] );
+					}
+				}
+				if ( $answer['beyond'] && ( count( $answer['results'] ) > Finder::NEAREST_BEYOND || '' === $answer['message'] ) ) {
+					$problems[] = sprintf( '%s, %s: nearest list without its note, or too long', $place, $line );
+				}
+			}
+		}
+		$out[] = self::invariant( 'A line of business filter lists only agents who write it, and lists the nearest ones when nobody is within 100 miles', $problems );
+
 		// 3b. Only 100 miles with nobody is a no-results answer. The demo state has an agent within 100 miles of every town, so this runs on an empty agent list.
 		$problems = array();
 		$nobody   = ( new Finder( array(), Places::from_file( \AgentDirectory\DIR . '/data/zip-centroids.json' ) ) )->search( 'Minot' );
@@ -308,17 +335,18 @@ final class Scenarios {
 
 		// 5. The REST endpoint gives the same answer as the finder.
 		$problems = array();
-		foreach ( array( array( 'john olson', 25 ), array( 'j', 25 ), array( '58341', 25 ), array( 'Bowbells', 50 ), array( 'jstin', 25 ), array( 'dale kvamme', 10 ) ) as [ $query, $radius ] ) {
+		foreach ( array( array( 'john olson', 25, '' ), array( 'j', 25, '' ), array( '58341', 25, '' ), array( 'Bowbells', 50, '' ), array( 'jstin', 25, '' ), array( 'dale kvamme', 10, '' ), array( 'Hettinger', 25, 'life' ), array( 'Fargo', 25, 'home,auto' ) ) as [ $query, $radius, $line ] ) {
 			$request = new \WP_REST_Request( 'GET', '/' . Hooks::REST_NAMESPACE . '/search' );
 			$request->set_query_params(
 				array(
 					'q'      => $query,
 					'radius' => $radius,
+					'line'   => $line,
 				)
 			);
 			$response = rest_do_request( $request );
 			$data     = json_decode( (string) wp_json_encode( $response->get_data() ), true );
-			$direct   = json_decode( (string) wp_json_encode( $finder->search( $query, $radius ) ), true );
+			$direct   = json_decode( (string) wp_json_encode( $finder->search( $query, $radius, Finder::lines( $line ) ) ), true );
 			if ( 200 !== $response->get_status() || $data !== $direct ) {
 				$problems[] = sprintf( '"%s" differs (HTTP %d)', $query, $response->get_status() );
 			}
@@ -364,7 +392,7 @@ final class Scenarios {
 				$lines[] = '| ID | Scenario | Visitor searches | Expected possible matches, in order | Expected "Did you mean" | Notes | Result |';
 				$lines[] = '|---|---|---|---|---|---|---|';
 			}
-			$search = '`' . $s['query'] . '`' . ( $s['radius'] ? ' within ' . $s['radius'] . ' miles' : '' );
+			$search = '`' . $s['query'] . '`' . ( $s['radius'] ? ' within ' . $s['radius'] . ' miles' : '' ) . ( $s['lines'] ? ', only `' . implode( ',', $s['lines'] ) . '`' : '' );
 			$lines[] = sprintf(
 				'| %s | %s | %s | %s | %s | %s | %s |',
 				$s['id'],

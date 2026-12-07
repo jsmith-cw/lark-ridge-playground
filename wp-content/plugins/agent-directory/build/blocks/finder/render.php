@@ -3,7 +3,8 @@
  * Agent finder block: server render.
  *
  * Everything visitors see is drawn here, from Search\Finder, for the search
- * in the page URL (?q=, and ?radius= when it isn't the default). So a shared
+ * in the page URL (?q=, ?radius= when it isn't the default, and ?line= for a
+ * line of business filter other than the block's own). So a shared
  * or redirected link such as /find-an-agent/?q=justin shows its results with
  * no JavaScript. view.js then fetches this same markup for each new search
  * and swaps in the results region, keeping the URL in step.
@@ -24,9 +25,30 @@ defined( 'ABSPATH' ) || exit;
 $agent_finder_default_radius = Finder::radius( $attributes['defaultRadius'] ?? Finder::DEFAULT_RADIUS );
 $agent_finder_query          = isset( $_GET['q'] ) && is_string( $_GET['q'] ) ? Finder::clean_query( wp_unslash( $_GET['q'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_query strips tags and trims.
 $agent_finder_radius         = isset( $_GET['radius'] ) && is_string( $_GET['radius'] ) ? Finder::radius( wp_unslash( $_GET['radius'] ), $agent_finder_default_radius ) : $agent_finder_default_radius; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Snapped to an offered value.
+
+/*
+ * Line of business filter. The block's setting is the page's own filter
+ * (a Business page shows business agents). ?line=farm-ranch (or
+ * "home,auto") replaces it for a link, and ?line=all clears it. A ?line=
+ * the finder doesn't know is ignored. $agent_finder_line_arg is what the
+ * URL said, kept in a hidden field so the next search keeps it.
+ */
+$agent_finder_page_lines = Finder::lines( $attributes['lines'] ?? array() );
+$agent_finder_lines      = $agent_finder_page_lines;
+$agent_finder_line_arg   = '';
+if ( isset( $_GET['line'] ) && is_string( $_GET['line'] ) ) {
+	$agent_finder_given = sanitize_text_field( wp_unslash( $_GET['line'] ) );
+	if ( 'all' === $agent_finder_given ) {
+		$agent_finder_lines    = array();
+		$agent_finder_line_arg = 'all';
+	} elseif ( Finder::lines( $agent_finder_given ) ) {
+		$agent_finder_lines    = Finder::lines( $agent_finder_given );
+		$agent_finder_line_arg = implode( ',', $agent_finder_lines );
+	}
+}
 // phpcs:enable
 
-$agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius );
+$agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius, $agent_finder_lines );
 $agent_finder_action  = is_singular() ? (string) get_permalink() : Plugin::finder_url();
 $agent_finder_id      = wp_unique_id( 'agent-finder-' );
 $agent_finder_show_rd = ! empty( $attributes['showRadius'] );
@@ -34,13 +56,32 @@ $agent_finder_show_rd = ! empty( $attributes['showRadius'] );
 /**
  * A finder URL for another search, keeping the default radius out of the URL.
  */
-$agent_finder_url = static function ( string $query, ?int $radius = null ) use ( $agent_finder_action, $agent_finder_default_radius ): string {
-	$args = array( 'q' => $query );
-	if ( null !== $radius && $radius !== $agent_finder_default_radius ) {
+$agent_finder_url = static function ( string $query, ?int $radius = null, ?string $line = null ) use ( $agent_finder_action, $agent_finder_default_radius, $agent_finder_line_arg ): string {
+	$args = '' === $query ? array() : array( 'q' => $query );
+	if ( '' !== $query && null !== $radius && $radius !== $agent_finder_default_radius ) {
 		$args['radius'] = $radius;
+	}
+	$line ??= $agent_finder_line_arg;
+	if ( '' !== $line ) {
+		$args['line'] = $line;
 	}
 	return add_query_arg( array_map( 'rawurlencode', $args ), $agent_finder_action );
 };
+
+/*
+ * The filter note: which agents a town or ZIP search shows, and a link to
+ * show everyone (the same search, with ?line=all when the block has a
+ * filter of its own, or without ?line= when only the link set one).
+ */
+$agent_finder_filter = '';
+if ( $agent_finder['lines'] ) {
+	$agent_finder_filter = 'name' === $agent_finder['mode']
+		/* translators: %s: lines of business, such as "farm and ranch". */
+		? sprintf( __( 'Name searches show every agent. Town and ZIP code searches show agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] )
+		/* translators: %s: lines of business, such as "farm and ranch". */
+		: sprintf( __( 'Showing agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] );
+}
+$agent_finder_clear_url = $agent_finder_url( $agent_finder_query, $agent_finder_radius, $agent_finder_page_lines ? 'all' : '' );
 
 /**
  * One agent card.
@@ -145,6 +186,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					<?php endif; ?>
 					data-wp-on--input="actions.type"
 				/>
+				<input type="hidden" name="line" value="<?php echo esc_attr( $agent_finder_line_arg ); ?>" />
 			</div>
 			<?php if ( $agent_finder_show_rd ) : ?>
 				<div class="agent-finder__field agent-finder__field--radius">
@@ -174,9 +216,17 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 		data-status="<?php echo esc_attr( $agent_finder['status'] ); ?>"
 		data-announce="<?php echo esc_attr( $agent_finder_announce ); ?>"
 	>
+		<?php if ( '' !== $agent_finder_filter ) : ?>
+			<p class="agent-finder__filter">
+				<?php echo esc_html( $agent_finder_filter ); ?>
+				<?php if ( 'name' !== $agent_finder['mode'] ) : ?>
+					<a href="<?php echo esc_url( $agent_finder_clear_url ); ?>" data-wp-on--click="actions.follow"><?php esc_html_e( 'Show all agents', 'agent-directory' ); ?></a>
+				<?php endif; ?>
+			</p>
+		<?php endif; ?>
 		<?php if ( 'results' === $agent_finder['status'] ) : ?>
 			<h2 class="agent-finder__summary" tabindex="-1" data-finder-summary><?php echo esc_html( $agent_finder['summary'] ); ?></h2>
-			<?php if ( 'departed' === $agent_finder['mode'] || $agent_finder['widened'] ) : ?>
+			<?php if ( 'departed' === $agent_finder['mode'] || $agent_finder['widened'] || $agent_finder['beyond'] ) : ?>
 				<p class="agent-finder__notice"><?php echo esc_html( $agent_finder['message'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( 'name' === $agent_finder['mode'] ) : ?>

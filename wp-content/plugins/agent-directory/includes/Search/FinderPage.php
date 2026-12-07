@@ -94,22 +94,34 @@ final class FinderPage {
 	/**
 	 * A new page's content: the title tile, then the finder docked on it
 	 * with no prompt of its own (the introduction gives the instruction).
+	 * LinePages uses it too, with its own introduction and a line filter.
 	 *
 	 * The tile can't be moved or deleted, so the finder stays docked on it;
 	 * its words, its tile color and its background shapes stay editable.
 	 * The classes are the Lark Ridge theme's Deep tile and Fields shapes;
 	 * under another theme the tile is a plain group.
 	 */
-	public static function starting_content(): string {
+	public static function starting_content( string $intro = '', array $lines = array() ): string {
+		if ( '' === $intro ) {
+			$intro = __( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' );
+		}
+		$finder = array(
+			'prompt'    => '',
+			'align'     => 'wide',
+			'className' => 'is-style-docked',
+		);
+		if ( $lines ) {
+			$finder = array( 'lines' => array_values( $lines ) ) + $finder;
+		}
 		return '<!-- wp:group {"metadata":{"name":"Page header"},"align":"wide","className":"is-style-tile-deep has-shapes-fields","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"lock":{"move":true,"remove":true},"layout":{"type":"default"}} -->' . "\n"
 			. '<div class="wp-block-group alignwide is-style-tile-deep has-shapes-fields" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->' . "\n"
 			. '<div class="wp-block-group"><!-- wp:post-title {"level":1} /-->' . "\n\n"
 			. '<!-- wp:paragraph {"fontSize":"large"} -->' . "\n"
-			. '<p class="has-large-font-size">' . esc_html__( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' ) . '</p>' . "\n"
+			. '<p class="has-large-font-size">' . esc_html( $intro ) . '</p>' . "\n"
 			. '<!-- /wp:paragraph --></div>' . "\n"
 			. '<!-- /wp:group --></div>' . "\n"
 			. '<!-- /wp:group -->' . "\n\n"
-			. '<!-- wp:' . self::BLOCK . ' {"prompt":"","align":"wide","className":"is-style-docked"} /-->';
+			. '<!-- wp:' . self::BLOCK . ' ' . wp_json_encode( $finder, JSON_UNESCAPED_SLASHES ) . ' /-->';
 	}
 
 	/**
@@ -120,7 +132,7 @@ final class FinderPage {
 	 * @param array $post Post fields.
 	 * @return int|\WP_Error Post ID.
 	 */
-	private static function save( array $post ) {
+	public static function save( array $post ) {
 		$kses = false !== has_filter( 'content_save_pre', 'wp_filter_post_kses' );
 		if ( $kses ) {
 			kses_remove_filters();

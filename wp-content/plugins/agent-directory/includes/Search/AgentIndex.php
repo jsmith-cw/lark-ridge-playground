@@ -125,6 +125,8 @@ final class AgentIndex {
 			'phone'       => $values['agent_phone_display'],
 			'phone_link'  => $values['agent_phone_link'],
 			'lines'       => $values['agent_lines_label'],
+			// Line of business slugs (AgentMeta::LINES keys), for the finder's line filter.
+			'line_slugs'  => array_values( array_map( 'strval', (array) get_post_meta( $id, 'agent_lines', true ) ) ),
 			'offices'     => $offices,
 		);
 	}

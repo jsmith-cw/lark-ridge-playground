@@ -143,6 +143,18 @@ select.agent-finder__input {
 	color: var(--wp--preset--color--contrast-2);
 }
 
+.agent-finder__filter {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+
+	a {
+		margin-inline-start: 0.25em;
+		color: inherit;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+}
+
 .agent-finder__notice {
 	margin: 0;
 	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);

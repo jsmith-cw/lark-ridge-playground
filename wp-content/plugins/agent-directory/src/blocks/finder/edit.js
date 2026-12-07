@@ -12,6 +12,8 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
+	CheckboxControl,
+	BaseControl,
 	PanelBody,
 	SelectControl,
 	TextControl,
@@ -21,6 +23,37 @@ import {
 
 const RADIUS_OPTIONS = [ 10, 25, 50, 100 ];
 
+// Matches AgentMeta::LINES in PHP: the lines of business the agent system uses.
+const LINES = [
+	{ value: 'auto', label: __( 'Auto', 'agent-directory' ) },
+	{ value: 'home', label: __( 'Home', 'agent-directory' ) },
+	{ value: 'farm-ranch', label: __( 'Farm and ranch', 'agent-directory' ) },
+	{ value: 'crop', label: __( 'Crop', 'agent-directory' ) },
+	{ value: 'business', label: __( 'Business', 'agent-directory' ) },
+	{ value: 'life', label: __( 'Life', 'agent-directory' ) },
+];
+
+/**
+ * "farm and ranch", "home or auto": the same words the live page uses.
+ *
+ * @param {string[]} lines Line slugs, in LINES order.
+ */
+function linesLabel( lines ) {
+	const words = LINES.filter( ( line ) => lines.includes( line.value ) ).map(
+		( line ) => line.label.toLowerCase()
+	);
+	if ( words.length < 2 ) {
+		return words[ 0 ] ?? '';
+	}
+	const last = words.pop();
+	return sprintf(
+		/* translators: 1: comma-separated lines of business, 2: the last one. */
+		__( '%1$s or %2$s', 'agent-directory' ),
+		words.join( ', ' ),
+		last
+	);
+}
+
 export default function Edit( { attributes, setAttributes } ) {
 	const {
 		prompt,
@@ -29,8 +62,16 @@ export default function Edit( { attributes, setAttributes } ) {
 		defaultRadius,
 		showRadius,
 		searchAsYouType,
+		lines,
 		noResultsHelp,
 	} = attributes;
+
+	const toggleLine = ( value, checked ) =>
+		setAttributes( {
+			lines: LINES.map( ( line ) => line.value ).filter( ( slug ) =>
+				slug === value ? checked : lines.includes( slug )
+			),
+		} );
 
 	const blockProps = useBlockProps( { className: 'agent-finder' } );
 
@@ -118,6 +159,32 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
+				<PanelBody title={ __( 'Which agents', 'agent-directory' ) }>
+					<BaseControl
+						__nextHasNoMarginBottom
+						id="agent-finder-lines"
+						label={ __(
+							'Only agents who write',
+							'agent-directory'
+						) }
+						help={ __(
+							'Town and ZIP code searches show only agents who write one of the checked lines, and reach farther when few agents nearby do. Name searches still find every agent. Leave all unchecked to show everyone. A link can set its own: /find-an-agent/?line=farm-ranch',
+							'agent-directory'
+						) }
+					>
+						{ LINES.map( ( line ) => (
+							<CheckboxControl
+								__nextHasNoMarginBottom
+								key={ line.value }
+								label={ line.label }
+								checked={ lines.includes( line.value ) }
+								onChange={ ( checked ) =>
+									toggleLine( line.value, checked )
+								}
+							/>
+						) ) }
+					</BaseControl>
+				</PanelBody>
 				<PanelBody title={ __( 'When nothing is found', 'agent-directory' ) }>
 					<TextareaControl
 						__nextHasNoMarginBottom
@@ -177,6 +244,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						</span>
 					</div>
 				</div>
+				{ lines.length > 0 && (
+					<p className="agent-finder__filter">
+						{ sprintf(
+							/* translators: %s: lines of business, such as "farm and ranch". */
+							__(
+								'Showing agents who write %s insurance.',
+								'agent-directory'
+							),
+							linesLabel( lines )
+						) }
+					</p>
+				) }
 				<p className="agent-finder__editor-note">
 					{ __(
 						'Results appear here on the live page: every possible match with the reason it matched, "Did you mean" suggestions for typos, or a no-results message with your search tips.',
