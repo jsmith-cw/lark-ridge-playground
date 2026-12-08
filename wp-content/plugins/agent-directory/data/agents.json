@@ -5,7 +5,7 @@
 		"generated_at": "2026-12-01T06:00:00Z",
 		"count": 61,
 		"next_cursor": null,
-		"notes": "Fictional agents for a concept demo. Towns, streets and ZIP codes are real North Dakota places; street numbers, people, phone numbers (555-01xx) and email domains (.example) are not. Coordinates are approximate town centers."
+		"notes": "Fictional agents for a concept demo. Towns, streets and ZIP codes are real places; street numbers, people, phone numbers (555-01xx) and email domains (.example) are not. Coordinates are approximate town centers."
 	},
 	"data": [
 		{

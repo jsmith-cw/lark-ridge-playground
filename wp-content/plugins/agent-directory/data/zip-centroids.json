@@ -1,6 +1,6 @@
 {
 	"meta": {
-		"source": "Approximate town centers for North Dakota ZIP codes used by the demo",
+		"source": "Approximate town centers for the ZIP codes used by the demo",
 		"count": 113
 	},
 	"zips": {
