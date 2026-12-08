@@ -40,7 +40,7 @@ final class LinePages {
 			),
 			'business'      => array(
 				'title' => __( 'Business insurance', 'agent-directory' ),
-				'intro' => __( 'From Main Street shops to trucking outfits, Lark Ridge agents insure businesses across North Dakota. Fewer of them write business coverage, so a search reaches farther to find one near you.', 'agent-directory' ),
+				'intro' => __( 'From Main Street shops to trucking outfits, Lark Ridge agents insure businesses across the region. Fewer of them write business coverage, so a search reaches farther to find one near you.', 'agent-directory' ),
 				'lines' => array( 'business' ),
 				'list'  => true,
 			),

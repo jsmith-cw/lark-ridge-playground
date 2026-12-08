@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">Lark Ridge insures homes, farms and businesses through local agents in towns across North Dakota. Find the one near you and talk it through in person.</p>
+<p class="has-large-font-size">Lark Ridge insures homes, farms and businesses through local agents in towns across the region. Find the one near you and talk it through in person.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->

@@ -81,8 +81,8 @@ final class SyncPage {
 	/**
 	 * Reset button: deletes every agent profile and the sync history.
 	 *
-	 * A demo tool. Shown on every environment to anyone with CAPABILITY, by
-	 * choice for the concept demo (2026-12-04). Before real use, decide whether
+	 * A demo tool, shown on every environment to anyone with CAPABILITY so
+	 * the demo can start over anywhere. Before real use, decide whether
 	 * a production site should have this button at all and which roles get it.
 	 */
 	public static function handle_reset(): void {

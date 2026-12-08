@@ -18,13 +18,13 @@ final class Hooks {
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
 		add_filter( 'wp_robots', array( self::class, 'noindex_searches' ) );
 		add_action( 'template_redirect', array( self::class, 'no_cache_finder_pages' ) );
-		// Fired by `wp agents setup-pages` (WS4): put the finder block on the Find an agent page.
+		// Fired by `wp agents setup-pages`: put the finder block on the Find an agent page.
 		add_action( 'agent_directory_setup_pages', array( FinderPage::class, 'setup' ), 10, 0 );
 		// And the Home and auto and Business pages, each with a filtered finder.
 		add_action( 'agent_directory_setup_pages', array( LinePages::class, 'setup' ), 20, 0 );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			// Added under `wp agents` (WS1's command), which WP-CLI attaches once that exists.
+			// Added under the `wp agents` command, which WP-CLI attaches once that exists.
 			\WP_CLI::add_command( 'agents search', array( SearchCommand::class, 'search' ) );
 			\WP_CLI::add_command( 'agents search-check', array( SearchCommand::class, 'check' ) );
 		}
@@ -48,7 +48,7 @@ final class Hooks {
 				),
 				'args'                => array(
 					'q'      => array(
-						'description'       => __( 'An agent name, a North Dakota town, or a ZIP code.', 'agent-directory' ),
+						'description'       => __( 'An agent name, a town, or a ZIP code.', 'agent-directory' ),
 						'type'              => 'string',
 						'default'           => '',
 						// Its own sanitizer skips core's type check, so check the type
@@ -104,7 +104,7 @@ final class Hooks {
 	 * Pantheon's default (public, max-age of a week, sent at send_headers
 	 * before the page is known), the fetch could come from a cached copy
 	 * made before a deploy, whose old styles then replaced the current ones
-	 * and broke the layout (Dec 5). Core's no-cache headers replace
+	 * and broke the layout. Core's no-cache headers replace
 	 * Pantheon's here. Searches always run PHP; with one finder page and a
 	 * few dozen agents that costs nothing that matters.
 	 *

@@ -9,7 +9,7 @@
  * results coming in, an FAQ opening) doesn't shift sideways when a
  * scrollbar appears. Only browsers with space-taking scrollbars are
  * affected; on a short page they show an empty strip at the right edge.
- * Jeffrey chose site-wide over the finder page only (Dec 5).
+ * Site-wide rather than on the finder page only, so every page behaves the same.
  */
 html {
 	scrollbar-gutter: stable;
@@ -455,9 +455,9 @@ a:where(:not(.wp-element-button)):hover {
  * Muted text (--lr-muted): the quote attribution, the agent header's title
  * and lines, and the Muted paragraph style. On white and light sections it
  * is the look's contrast-2; a filled section uses its own text color at 85%,
- * which stays above 4.5:1 in every look and style (80% fell to 4.33:1 on
- * Kitchen Table's Warm tile in the Dec 7 contrast audit). A fixed gray was
- * unreadable once the section color button turned the section dark.
+ * which stays above 4.5:1 in every look and style (80% falls to 4.33:1 on
+ * Kitchen Table's Warm tile). A fixed gray would be unreadable once the
+ * section color button turns the section dark.
  */
 :is([class*="is-style-tile-"], .is-style-section-dark) {
 	--lr-muted: color-mix(in srgb, var(--lr-on) 85%, transparent);
@@ -604,7 +604,7 @@ a:where(:not(.wp-element-button)):hover {
 	 * at a 64rem block to 36rem.
 	 *
 	 * Filling a tall block crops the drawing's left side, which left a hard
-	 * vertical edge through the hill (the Find an agent tile, Dec 5). A
+	 * vertical edge through the hill (as on the Find an agent tile). A
 	 * second mask layer fades the left 8rem out, so a cropped drawing
 	 * dissolves into the block instead.
 	 */

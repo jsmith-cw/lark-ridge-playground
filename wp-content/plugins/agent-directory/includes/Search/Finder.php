@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *    to list its agents before a search ($list) lists every agent it shows,
  *    by last name, instead.
  * 2. A five-digit ZIP code (or ZIP+4): agents near that ZIP's center.
- * 3. A North Dakota town name, with or without ", ND": agents near the town's
+ * 3. A town name, with or without the state: agents near the town's
  *    center. A town name wins over a name search; no agent's first or last
  *    name is also a town in the demo data.
  * 4. Anything else is a name, matched by NameMatcher's rules. "Olson, John"
@@ -172,7 +172,7 @@ final class Finder {
 				$answer['status']  = 'none';
 				/* translators: %s: ZIP code. */
 				$answer['summary'] = sprintf( __( 'We don’t have the ZIP code %s on file.', 'agent-directory' ), $zip[1] );
-				$answer['message'] = __( 'Lark Ridge agents serve North Dakota. Try the name of the nearest town instead.', 'agent-directory' );
+				$answer['message'] = __( 'It may be outside the area Lark Ridge agents serve. Try the name of the nearest town instead.', 'agent-directory' );
 				return $answer;
 			}
 			return $this->near( $answer, $place, $radius );

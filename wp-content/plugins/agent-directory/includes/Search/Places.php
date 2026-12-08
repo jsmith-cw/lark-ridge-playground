@@ -1,6 +1,6 @@
 <?php
 /**
- * North Dakota towns and ZIP codes, and the distance between two points.
+ * Towns and ZIP codes, and the distance between two points.
  *
  * @package AgentDirectory
  */
@@ -94,7 +94,7 @@ final class Places {
 
 	/**
 	 * The town a search names exactly (ignoring case, spaces and a trailing
-	 * "ND" or "North Dakota"), or null.
+	 * state name or abbreviation), or null.
 	 *
 	 * @return array{label: string, kind: string, zip: string, lat: float, lng: float}|null
 	 */

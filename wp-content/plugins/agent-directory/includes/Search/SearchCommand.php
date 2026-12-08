@@ -19,7 +19,7 @@ final class SearchCommand {
 	 * ## OPTIONS
 	 *
 	 * <query>
-	 * : An agent name, a North Dakota town, or a ZIP code.
+	 * : An agent name, a town, or a ZIP code.
 	 *
 	 * [--radius=<miles>]
 	 * : Miles from a town or ZIP code: 10, 25, 50 or 100.
@@ -79,8 +79,7 @@ final class SearchCommand {
 	/**
 	 * Runs every scenario in the finder test plan and fails if any doesn't pass.
 	 *
-	 * The scenarios are the ones in docs/finder-test-plan.md (see
-	 * Scenarios.php). Also checks that every one-letter search, A to Z,
+	 * The scenarios are listed in Scenarios.php. Also checks that every one-letter search, A to Z,
 	 * returns every agent whose first, preferred or last name starts with
 	 * that letter, and that no departed or unpublished agent ever appears.
 	 *

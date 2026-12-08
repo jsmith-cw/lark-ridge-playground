@@ -55,8 +55,8 @@ $agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_
 /*
  * Searches stay on the page the finder is on, at the address that page
  * needs: ?page_id= for a draft or pending page, the review link for a review
- * copy. A search on the pending Farm and ranch page once went to /?q=Minot,
- * the home page, whose stylesheets the router then swapped in (Dec 7).
+ * copy. Without it, a search on a pending page would go to /?q=..., the
+ * home page, and the router would swap in that page's stylesheets.
  */
 $agent_finder_review = is_singular() ? (string) get_query_var( ShareView::QUERY_VAR ) : '';
 if ( '' !== $agent_finder_review ) {

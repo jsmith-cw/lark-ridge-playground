@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns `agent_offices` into what the office map shows: addresses, phone
  * formats (from AgentData, so they match the rest of the profile), map links
- * and a position on a drawing of North Dakota.
+ * and a position on a drawing of the state.
  *
  * The drawing is a simplified state outline projected from latitude and
  * longitude, painted with theme colors. It needs no map tiles, no API key and
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Offices {
 
-	// State bounds, degrees. Corners of North Dakota, rounded.
+	// State bounds, degrees. Corners of the state, rounded.
 	private const WEST  = -104.05;
 	private const EAST  = -96.55;
 	private const SOUTH = 45.93;

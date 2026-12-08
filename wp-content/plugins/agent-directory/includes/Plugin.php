@@ -43,10 +43,10 @@ final class Plugin {
 			\WP_CLI::add_command( 'agents', AgentsCommand::class );
 		}
 
-		// Profile enrichment blocks and quote requests (WS4). After `wp agents` so it can add `wp agents setup-pages`.
+		// Profile enrichment blocks and quote requests. After `wp agents` so it can add `wp agents setup-pages`.
 		Enrichment\Enrichment::register();
 		Leads\Leads::register();
-		// Review flow (WS5): Notes on agents, Ready for review, review links, `wp agents seed-review`.
+		// Review flow: Notes on agents, Ready for review, review links, `wp agents seed-review`.
 		Review\Review::register();
 	}
 
@@ -82,7 +82,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Registers every block built into build/blocks/ (WS3 and WS4 add them under src/blocks/).
+	 * Registers every block built into build/blocks/ (their sources are under src/blocks/).
 	 */
 	public static function register_blocks(): void {
 		$manifest = DIR . '/build/blocks-manifest.php';

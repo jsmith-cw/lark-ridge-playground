@@ -26,7 +26,7 @@ $item = static function ( string $text ): string {
 // phpcs:disable WordPress.Security.EscapeOutput
 echo $item( __( 'Certified Insurance Counselor (CIC)', 'agent-directory' ) );
 echo "\n\n";
-echo $item( __( 'Licensed in North Dakota for property, casualty and life', 'agent-directory' ) );
+echo $item( __( 'Licensed for property, casualty and life', 'agent-directory' ) );
 echo "\n\n";
 echo $item( __( 'Lark Ridge Agency of the Year, 2025', 'agent-directory' ) );
 // phpcs:enable

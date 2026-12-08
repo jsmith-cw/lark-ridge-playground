@@ -103,7 +103,7 @@ final class FinderPage {
 	 */
 	public static function starting_content( string $intro = '', array $lines = array(), bool $list = false ): string {
 		if ( '' === $intro ) {
-			$intro = __( 'Every Lark Ridge agent lives and works in North Dakota. Search by name, town or ZIP code to find yours.', 'agent-directory' );
+			$intro = __( 'Every Lark Ridge agent lives and works in the community they serve. Search by name, town or ZIP code to find yours.', 'agent-directory' );
 		}
 		$finder = array(
 			'prompt'    => '',

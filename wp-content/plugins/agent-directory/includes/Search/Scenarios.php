@@ -10,7 +10,7 @@ namespace AgentDirectory\Search;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every scenario in docs/finder-test-plan.md, run by `wp agents search-check`.
+ * Every finder scenario, run by `wp agents search-check`.
  *
  * Each expected row reads "Name, Home town: rule". Home town is the agent's
  * primary office, which tells the two John Olsons and the two Sarah Lunds
@@ -90,10 +90,10 @@ final class Scenarios {
 			self::make( 'G6', 'Towns and ZIP codes', 'A multi-office agent\'s second office', 'Towner', 'results', array( 'Karen Ostlie, Rugby: nearby, 0 mi to Towner' ), array(), 'Distance is measured to the agent\'s nearest office, and that office\'s town is shown.' ),
 			self::make( 'G7', 'Towns and ZIP codes', 'Far corner of the state', 'Crosby', 'results', array( 'Gary Rognlien, Crosby: nearby, 0 mi to Crosby' ), array(), '' ),
 			self::make( 'G8', 'Towns and ZIP codes', 'Far corner, 50 miles', 'Crosby', 'results', array( 'Gary Rognlien, Crosby: nearby, 0 mi to Crosby', 'Colby Ekre, Williston: nearby, 39 mi to Tioga' ), array(), '', array(), 50 ),
-			self::make( 'G9', 'Towns and ZIP codes', 'ZIP code outside North Dakota', '12345', 'none', array(), array(), 'The standard no-results message says the ZIP isn\'t on file.' ),
+			self::make( 'G9', 'Towns and ZIP codes', 'ZIP code outside the area', '12345', 'none', array(), array(), 'The standard no-results message says the ZIP isn\'t on file.' ),
 			self::make( 'G10', 'Towns and ZIP codes', 'Name and town together', 'John Olson Minot', 'results', array( 'John Olson, Minot: exact, 2 mi to Minot', 'John Olson, Fargo: exact, 230 mi to Fargo' ), array(), 'This is what /john-olson-minot becomes. The Minot John Olson comes first; the other is still listed.', array( 'place' => 'Minot, ND' ) ),
 			self::make( 'G11', 'Towns and ZIP codes', 'Town with no agent nearby, smallest distance chosen', 'Harvey', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'Nobody within 10 or 25 miles, so it widens to 50 and the note names the last distance that found nobody.', array( 'radius' => 50, 'message' => 'No agents within 25 miles, so we searched within 50 miles.' ), 10 ),
-			self::make( 'G12', 'Towns and ZIP codes', 'Town, state and ZIP code, as in a mailing address', 'Bismarck, ND 58501', 'results', array( 'Sarah Lund, Bismarck: nearby, 1 mi to Bismarck', 'Greg Bauer, Bismarck: nearby, 4 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 4 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 4 mi to Bismarck', 'Paige Wolden, Bismarck: nearby, 5 mi to Bismarck', 'Leah Schaff, Mandan: nearby, 6 mi to Mandan' ), array(), 'The state and ZIP after the comma are read as part of the address, not as a first name. Before Dec 7 this found no one.', array( 'place' => 'Bismarck, ND' ) ),
+			self::make( 'G12', 'Towns and ZIP codes', 'Town, state and ZIP code, as in a mailing address', 'Bismarck, ND 58501', 'results', array( 'Sarah Lund, Bismarck: nearby, 1 mi to Bismarck', 'Greg Bauer, Bismarck: nearby, 4 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 4 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 4 mi to Bismarck', 'Paige Wolden, Bismarck: nearby, 5 mi to Bismarck', 'Leah Schaff, Mandan: nearby, 6 mi to Mandan' ), array(), 'The state and ZIP after the comma are read as part of the address, not as a first name.', array( 'place' => 'Bismarck, ND' ) ),
 			self::make( 'G13', 'Towns and ZIP codes', 'Name, comma, town', 'John Olson, Minot', 'results', array( 'John Olson, Minot: exact, 2 mi to Minot', 'John Olson, Fargo: exact, 230 mi to Fargo' ), array(), 'A town after the comma is a town, so this reads like G10, not as "Last, First".', array( 'place' => 'Minot, ND' ) ),
 
 			// Lines of business (the finder's Which agents setting, or ?line= in a link).
@@ -384,8 +384,8 @@ final class Scenarios {
 
 		// 7. The rendered block: a ?line= link filters, "Show all agents" clears
 		// it, and searches stay at the page's own address (?page_id= on a
-		// draft, the review link on a review copy). Dec 7: a search on the
-		// pending Farm and ranch page went to /?q=Minot, the home page.
+		// draft, the review link on a review copy). Otherwise a search on a
+		// pending page goes to /?q=..., the home page.
 		$problems = array();
 		$finder_page = get_page_by_path( 'find-an-agent' );
 		$business    = get_page_by_path( 'business' );
@@ -483,7 +483,7 @@ final class Scenarios {
 	}
 
 	/**
-	 * The scenario tables for docs/finder-test-plan.md.
+	 * The scenario tables, as Markdown for a test plan.
 	 */
 	public static function markdown( array $report ): string {
 		$lines = array();

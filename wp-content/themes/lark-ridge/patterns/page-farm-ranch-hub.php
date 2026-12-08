@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">From the shop to the shelterbelt, Lark Ridge agents cover farms and ranches across North Dakota. Most of them grew up on one.</p>
+<p class="has-large-font-size">From the shop to the shelterbelt, Lark Ridge agents cover farms and ranches across the region. Most of them grew up on one.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->

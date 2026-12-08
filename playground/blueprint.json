@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Lark Ridge Insurance concept demo",
-		"description": "A fictional insurer with 61 fictional local agents in North Dakota: agent sync, an agent finder, agent profiles built from blocks, and a quote request flow. A concept demo by Clockwork.",
+		"description": "A fictional insurer with 61 fictional local agents: agent sync, an agent finder, agent profiles built from blocks, and a quote request flow. A concept demo by Clockwork.",
 		"author": "Clockwork",
 		"categories": [ "Demo" ]
 	},
@@ -51,7 +51,7 @@
 			"step": "setSiteOptions",
 			"options": {
 				"blogname": "Lark Ridge Insurance",
-				"blogdescription": "Local agents across North Dakota",
+				"blogdescription": "Local agents across the region",
 				"timezone_string": "America/Chicago",
 				"permalink_structure": "/%postname%/"
 			}

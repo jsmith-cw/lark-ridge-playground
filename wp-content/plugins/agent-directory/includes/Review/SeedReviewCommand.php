@@ -334,7 +334,7 @@ final class SeedReviewCommand {
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>From the shop to the shelterbelt, Lark Ridge agents cover farms and ranches across North Dakota. Most of them grew up on one.</p>
+<p>From the shop to the shelterbelt, Lark Ridge agents cover farms and ranches across the region. Most of them grew up on one.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

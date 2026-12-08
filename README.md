@@ -1,6 +1,6 @@
 # Lark Ridge Insurance: a WordPress concept demo
 
-Lark Ridge Insurance is a made-up insurer with 61 made-up local agents in real North Dakota towns. Clockwork built this site as a concept: one way an insurer's marketing team could run its website in WordPress. No real company, agent or customer appears in it.
+Lark Ridge Insurance is a made-up insurer with 61 made-up local agents in real towns. Clockwork built this site as a concept: one way an insurer's marketing team could run its website in WordPress. No real company, agent or customer appears in it.
 
 ## Try it
 

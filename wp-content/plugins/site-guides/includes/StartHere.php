@@ -99,7 +99,7 @@ final class StartHere {
 
 			<div class="site-guides-intro">
 				<p class="site-guides-lead">
-					<?php esc_html_e( 'Lark Ridge Insurance is a made-up insurer with 61 made-up local agents in real North Dakota towns. This site is a concept: one way Lark Ridge’s marketing team could run its website in WordPress.', 'site-guides' ); ?>
+					<?php esc_html_e( 'Lark Ridge Insurance is a made-up insurer with 61 made-up local agents in real towns. This site is a concept: one way Lark Ridge’s marketing team could run its website in WordPress.', 'site-guides' ); ?>
 				</p>
 				<p>
 					<?php esc_html_e( 'Agent details arrive from the company’s agent system and stay in step with it. Marketing adds everything else in the block editor: promotions, ratings, teams, maps, and landing pages built from ready-made layouts. Visitors find the right agent, and every quote request is credited to the agent and the campaign that earned it.', 'site-guides' ); ?>

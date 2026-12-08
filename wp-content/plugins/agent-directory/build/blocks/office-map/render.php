@@ -71,7 +71,7 @@ $agent_directory_wrap  = array( 'aria-labelledby' => $agent_directory_uid . '-he
 						echo esc_html(
 							sprintf(
 								/* translators: 1: agent name, 2: list of towns. */
-								_n( 'Map of North Dakota showing %1$s\'s office in %2$s', 'Map of North Dakota showing %1$s\'s offices in %2$s', count( $agent_directory_offices ), 'agent-directory' ),
+								_n( 'Map showing %1$s\'s office in %2$s', 'Map showing %1$s\'s offices in %2$s', count( $agent_directory_offices ), 'agent-directory' ),
 								$agent_directory_name,
 								$agent_directory_towns
 							)
