@@ -194,7 +194,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							'agent-directory'
 						) }
 						help={ __(
-							'Searches show agents who write one of the checked lines, and town and ZIP code searches reach farther when few agents nearby do. A name search also lists, in their own group, agents with that name who write other lines. Leave all unchecked to show everyone. A link can set its own: /find-an-agent/?line=farm-ranch',
+							'Searches show agents who write one of the checked lines, and town and ZIP code searches reach farther when few agents nearby do. A name search also lists, in their own group, agents with that name who write other lines. Leave all unchecked to show everyone.',
 							'agent-directory'
 						) }
 					>
