@@ -26,11 +26,13 @@ require_once DIR . '/includes/StartHere.php';
 require_once DIR . '/includes/Reader.php';
 require_once DIR . '/includes/WelcomePanel.php';
 require_once DIR . '/includes/ScreenLinks.php';
+require_once DIR . '/includes/AdminBar.php';
 
 PostType::register();
 StartHere::register();
 WelcomePanel::register();
 ScreenLinks::register();
+AdminBar::register();
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once DIR . '/includes/Command.php';

@@ -5,9 +5,11 @@
  * Categories: lark-ridge-pages
  * Keywords: starter, product, landing, coverage, auto
  * Block Types: core/post-content
- * Post Types: page
+ * Post Types: page, wp_template
  * Viewport width: 1400
  * Description: For a page about one kind of coverage, such as auto or home. It has a hero, what the coverage includes, why a local agent, common questions and a closing call to action. The sample text is about auto insurance: replace it with your product.
+ *
+ * wp_template keeps this offered when Show template is on: the page editor then asks for the template's patterns, not the page's.
  *
  * @package lark-ridge
  */

@@ -5,9 +5,11 @@
  * Categories: lark-ridge-pages
  * Keywords: starter, campaign, promotion, seasonal, offer
  * Block Types: core/post-content
- * Post Types: page
+ * Post Types: page, wp_template
  * Viewport width: 1400
  * Description: For a seasonal push or promotion with one clear ask, like booking a checkup. It has a photo hero, the steps, what is included, a customer story and a closing call to action. Replace [campaign dates] before you publish.
+ *
+ * wp_template keeps this offered when Show template is on: the page editor then asks for the template's patterns, not the page's.
  *
  * @package lark-ridge
  */

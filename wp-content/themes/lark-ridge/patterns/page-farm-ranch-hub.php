@@ -5,9 +5,11 @@
  * Categories: lark-ridge-pages
  * Keywords: starter, audience, hub, farm, ranch, agriculture
  * Block Types: core/post-content
- * Post Types: page
+ * Post Types: page, wp_template
  * Viewport width: 1400
  * Description: For a page that gathers everything one audience needs, like farmers and ranchers. It has a hero, a card for each kind of coverage, a customer story, common questions and a search that shows only farm and ranch agents.
+ *
+ * wp_template keeps this offered when Show template is on: the page editor then asks for the template's patterns, not the page's.
  *
  * @package lark-ridge
  */

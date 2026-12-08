@@ -2,8 +2,9 @@
 
 In-site help for people trying the Lark Ridge concept site on their own.
 
-- **Start here** (`/wp-admin/admin.php?page=start-here`): what the site is, a seven-step tour that opens the right screen for each step, and the list of guides. The Playground link should land here. The Dashboard's Welcome panel points to it.
+- **Start here** (`/wp-admin/admin.php?page=start-here`): what the site is, an eight-step tour that opens the right screen for each step, and the list of guides. The Playground link should land here. The Dashboard's Welcome panel points to it.
 - **Guides**: a non-public `guide` post type, written in the block editor and read in wp-admin at `admin.php?page=start-here&guide=<slug>`. Listed under Start here > Guides.
+- **Admin bar**: a Start here link right after the site name on every screen that has the bar (public site, wp-admin, block editor), shown as an icon on phones. It opens in the same tab.
 - **Screen links**: a one-line "Guide:" notice on Agents > Sync, the Agents list and the Pages list (`site_guides_screen_links` filter).
 
 ## Built-in guides

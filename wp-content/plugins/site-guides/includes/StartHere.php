@@ -116,7 +116,7 @@ final class StartHere {
 			</div>
 
 			<h2 id="tour"><?php esc_html_e( 'Take the tour', 'site-guides' ); ?></h2>
-			<p class="site-guides-section-intro"><?php esc_html_e( 'Seven things to try, about 20 minutes in all. Each button opens the right screen. The guide beside it walks you through what you’ll see.', 'site-guides' ); ?></p>
+			<p class="site-guides-section-intro"><?php esc_html_e( 'Eight things to try, about 25 minutes in all. Each button opens the right screen. The guide beside it walks you through what you’ll see.', 'site-guides' ); ?></p>
 
 			<ol class="site-guides-tour">
 				<?php foreach ( self::tour() as $step ) : ?>
@@ -166,7 +166,7 @@ final class StartHere {
 			<ul class="site-guides-help">
 				<li><?php esc_html_e( 'Every block and layout explains itself. Open the block inserter (the + button) and hover over one to read what it’s for.', 'site-guides' ); ?></li>
 				<li><?php esc_html_e( 'Screens with a guide show a link to it at the top, like the one on Agents > Sync.', 'site-guides' ); ?></li>
-				<li><?php esc_html_e( 'Lost? Start here is always the second item in the admin menu.', 'site-guides' ); ?></li>
+				<li><?php esc_html_e( 'Lost? Start here is in the bar at the top of every screen, and second in the admin menu.', 'site-guides' ); ?></li>
 			</ul>
 		</div>
 		<?php
@@ -234,6 +234,14 @@ final class StartHere {
 				'action' => __( 'Open the page waiting for review', 'site-guides' ),
 				'url'    => Links::open( 'page:farm-and-ranch' ),
 				'guide'  => 'send-a-page-for-review',
+			),
+			array(
+				'title'  => __( 'Add your own pictures', 'site-guides' ),
+				'text'   => __( 'Upload a picture and describe it for people who can’t see it. Then put it in a new page’s hero, in place of the dashed placeholder.', 'site-guides' ),
+				'where'  => __( 'In the menu: Media > Add Media File', 'site-guides' ),
+				'action' => __( 'Upload a picture', 'site-guides' ),
+				'url'    => admin_url( 'media-new.php' ),
+				'guide'  => 'add-images',
 			),
 		);
 

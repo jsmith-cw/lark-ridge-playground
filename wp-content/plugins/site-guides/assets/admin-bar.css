@@ -1,0 +1,30 @@
+/*
+ * Start here in the admin bar (see includes/AdminBar.php). Values follow
+ * core's Comments item in wp-includes/css/admin-bar.css.
+ */
+
+/* dashicons-welcome-learn-more, the same icon as the admin menu item. */
+#wpadminbar #wp-admin-bar-start-here .ab-icon:before {
+	content: "\f118";
+	content: "\f118" / "";
+	top: 2px;
+}
+
+@media screen and (max-width: 782px) {
+	/* Core hides every top-level item below 782px except its own list. */
+	#wpadminbar li#wp-admin-bar-start-here {
+		display: block;
+	}
+
+	#wpadminbar #wp-admin-bar-start-here .ab-icon {
+		margin: 0;
+	}
+
+	#wpadminbar #wp-admin-bar-start-here .ab-icon:before {
+		display: block;
+		font-size: 34px;
+		height: 46px;
+		line-height: 1.38235294;
+		top: 0;
+	}
+}
