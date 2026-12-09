@@ -214,7 +214,7 @@ final class StartHere {
 			array(
 				'title'  => __( 'Build a landing page', 'site-guides' ),
 				'text'   => __( 'Open the + inserter, choose Patterns > Lark Ridge pages and pick a starter layout. Write your own headline, then switch the hero between its four styles.', 'site-guides' ),
-				'where'  => __( 'In the menu: Pages > Add', 'site-guides' ),
+				'where'  => __( 'In the menu: Pages > Add Page', 'site-guides' ),
 				'action' => __( 'Start a new page', 'site-guides' ),
 				'url'    => admin_url( 'post-new.php?post_type=page' ),
 				'guide'  => 'build-a-landing-page',
@@ -230,17 +230,17 @@ final class StartHere {
 			array(
 				'title'  => __( 'Send a page for review', 'site-guides' ),
 				'text'   => __( 'A draft is already waiting for review, with notes from Compliance and the business. Reply to a note, copy the review link, and open it logged out to see what reviewers see.', 'site-guides' ),
-				'where'  => __( 'In the editor: Notes in the top bar, and the Review panel in the sidebar', 'site-guides' ),
+				'where'  => __( 'In the editor: All notes (the speech bubble) in the top bar, and the Review panel in the sidebar', 'site-guides' ),
 				'action' => __( 'Open the page waiting for review', 'site-guides' ),
 				'url'    => Links::open( 'page:farm-and-ranch' ),
 				'guide'  => 'send-a-page-for-review',
 			),
 			array(
 				'title'  => __( 'Add your own pictures', 'site-guides' ),
-				'text'   => __( 'Upload a picture and describe it for people who can’t see it. Then put it in a new page’s hero, in place of the dashed placeholder.', 'site-guides' ),
-				'where'  => __( 'In the menu: Media > Add Media File', 'site-guides' ),
-				'action' => __( 'Upload a picture', 'site-guides' ),
-				'url'    => admin_url( 'media-new.php' ),
+				'text'   => __( 'Put a picture of your own on a new page, crop it in the editor, and describe it for people who can’t see it.', 'site-guides' ),
+				'where'  => __( 'In the menu: Pages > Add Page', 'site-guides' ),
+				'action' => __( 'Add a page', 'site-guides' ),
+				'url'    => admin_url( 'post-new.php?post_type=page' ),
 				'guide'  => 'add-images',
 			),
 		);
