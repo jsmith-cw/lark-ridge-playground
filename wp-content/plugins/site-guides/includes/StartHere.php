@@ -213,7 +213,7 @@ final class StartHere {
 			),
 			array(
 				'title'  => __( 'Build a landing page', 'site-guides' ),
-				'text'   => __( 'Pick a starter layout, write your own headline, then switch the hero between its four styles.', 'site-guides' ),
+				'text'   => __( 'Open the + inserter, choose Patterns > Lark Ridge pages and pick a starter layout. Write your own headline, then switch the hero between its four styles.', 'site-guides' ),
 				'where'  => __( 'In the menu: Pages > Add', 'site-guides' ),
 				'action' => __( 'Start a new page', 'site-guides' ),
 				'url'    => admin_url( 'post-new.php?post_type=page' ),

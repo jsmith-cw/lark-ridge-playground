@@ -17,29 +17,53 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading">Common questions</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:details -->
-<details class="wp-block-details"><summary>Do I have to meet my agent in person?</summary><!-- wp:paragraph -->
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Do I have to meet my agent in person?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>No. Plenty of customers handle everything by phone or email. Your agent is close by for the times you would rather sit down and talk.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Can one agent cover my house, vehicles and farm?</summary><!-- wp:paragraph -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Can one agent cover my house, vehicles and farm?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>Yes. Most Lark Ridge agents write home, auto and farm and ranch policies, so one person knows the whole picture.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>What happens when I file a claim?</summary><!-- wp:paragraph -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">What happens when I file a claim?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>Call your agent first. They help you start the claim, tell you what to expect and stay with you until it is settled.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>I moved. How do I find a new agent?</summary><!-- wp:paragraph -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">I moved. How do I find a new agent?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>Search by town or ZIP code with Find an agent. Your policy moves with you, and an agent near your new place can pick it up.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
-<!-- /wp:group --></section>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item --></div>
+<!-- /wp:accordion --></section>
 <!-- /wp:group -->

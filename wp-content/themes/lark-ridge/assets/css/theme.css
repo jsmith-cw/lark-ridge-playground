@@ -192,6 +192,22 @@ a:where(:not(.wp-element-button)):hover {
 	margin-bottom: var(--wp--preset--spacing--20);
 }
 
+/* Questions and answers: core Accordion. theme.json sets the type and the
+   divider. The padding goes on the button, not the heading around it (core
+   gives the button its own), so the row matches the old Details spacing; the
+   plus (a cross when open) is sized to read as the open/close indicator. */
+.wp-block-accordion-heading .wp-block-accordion-heading__toggle {
+	min-height: 44px;
+	padding-block: var(--wp--preset--spacing--30);
+	gap: var(--wp--preset--spacing--30);
+}
+
+.wp-block-accordion-heading__toggle-icon {
+	font-size: 1.5em;
+	font-weight: 400;
+	line-height: 1;
+}
+
 /* Marked slot for a block that another workstream provides. */
 .lark-ridge-slot {
 	display: flex;

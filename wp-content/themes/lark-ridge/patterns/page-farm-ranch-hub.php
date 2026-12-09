@@ -127,25 +127,43 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading">Farm and ranch questions</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:details -->
-<details class="wp-block-details"><summary>Is my house covered under my farm policy?</summary><!-- wp:paragraph -->
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Is my house covered under my farm policy?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>It can be. Most farm policies include the farmhouse along with the outbuildings, so you deal with one agent and one renewal.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Do you cover rented ground and equipment?</summary><!-- wp:paragraph -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Do you cover rented ground and equipment?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>Yes. Tell your agent what you own, rent and borrow, and they will make sure nothing falls through the gaps.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>When should I review my crop coverage?</summary><!-- wp:paragraph -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">When should I review my crop coverage?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
 <p>Before the sales closing date for your crops, which is usually early spring. Your agent will remind you when it’s coming up.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
-<!-- /wp:group --></section>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item --></div>
+<!-- /wp:accordion --></section>
 <!-- /wp:group -->
 
 <?php

@@ -13,7 +13,7 @@ namespace LarkRidge;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.2';
+const VERSION = '0.2.3';
 
 /**
  * Theme supports and the shared stylesheet for front end and editor.

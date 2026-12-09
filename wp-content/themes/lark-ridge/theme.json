@@ -408,6 +408,39 @@
 					}
 				}
 			},
+			"core/accordion": {
+				"spacing": {
+					"blockGap": "0"
+				}
+			},
+			"core/accordion-item": {
+				"border": {
+					"bottom": {
+						"color": "var:preset|color|border",
+						"width": "1px",
+						"style": "solid"
+					}
+				},
+				"spacing": {
+					"blockGap": "0"
+				}
+			},
+			"core/accordion-heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|body",
+					"fontSize": "var:preset|font-size|medium",
+					"fontWeight": "600",
+					"lineHeight": "1.4",
+					"letterSpacing": "normal"
+				}
+			},
+			"core/accordion-panel": {
+				"spacing": {
+					"padding": {
+						"bottom": "var:preset|spacing|30"
+					}
+				}
+			},
 			"core/image": {
 				"border": {
 					"radius": "var(--wp--custom--radius--medium)"

@@ -5,9 +5,11 @@
  * layouts (patterns/page-*.php) bring a hero whose heading is the H1, so a
  * page built from one would show two. When a marketer picks a starter in the
  * new-page modal, this switches that page to the Landing page template (no
- * title) and says so in a snackbar. They can change it back in the Template
- * panel; this only runs once, on a new page whose template is still the
- * default.
+ * title) and says so in a snackbar. Picking a starter from the inserter's
+ * Patterns tab on an empty new page does the same; that's the only way in on
+ * the public Playground, which switches the new-page modal off. They can
+ * change it back in the Template panel; this only runs once, on a new page
+ * whose template is still the default.
  *
  * Core's modal replaces the page's blocks with the chosen pattern's blocks in
  * one edit and adds no marker, so a starter is recognised by its content:
