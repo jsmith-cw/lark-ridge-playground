@@ -10,15 +10,17 @@ namespace SiteGuides;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Manages the built-in guides shown on Start here.
+ * Manages the built-in guides shown on Start here, and the sample photos.
  */
 final class Command {
 
 	/**
-	 * Creates the built-in guides from the plugin's guides/ folder.
+	 * Creates the built-in guides from the plugin's guides/ folder, and adds
+	 * the sample photos in sample-photos/ to the Media Library.
 	 *
 	 * Safe to run again: guides that already exist are updated only if nobody
-	 * has edited them on this site, and guides in the trash stay there.
+	 * has edited them on this site, and guides in the trash stay there. A
+	 * photo already in the library is left as it is; a deleted one comes back.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -47,6 +49,19 @@ final class Command {
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'guide', 'result' ) );
 		if ( $failed ) {
 			\WP_CLI::error( sprintf( '%d guide(s) could not be saved.', $failed ) );
+		}
+
+		$photos = Photos::seed();
+		$counts = array_count_values( $photos );
+		\WP_CLI::log(
+			sprintf(
+				'Sample photos: %d added, %d already in the Media Library.',
+				$counts[ Photos::CREATED ] ?? 0,
+				$counts[ Photos::UNCHANGED ] ?? 0
+			)
+		);
+		if ( ! empty( $counts[ Photos::FAILED ] ) ) {
+			\WP_CLI::error( sprintf( 'Could not add: %s.', implode( ', ', array_keys( $photos, Photos::FAILED, true ) ) ) );
 		}
 		\WP_CLI::success( sprintf( '%d guides checked.', count( $rows ) ) );
 	}

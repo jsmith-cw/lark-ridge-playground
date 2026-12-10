@@ -23,6 +23,10 @@ The file name sets the order and slug (`01-sync-agents.html` is first, slug `syn
 
 Link with site-relative paths (`/wp-admin/edit.php?post_type=agent`, `/find-an-agent/?q=minot`) so guides work at any address. To open one post's editor, link through Start here by slug: `/wp-admin/admin.php?page=start-here&open=agent:karen-ostlie` or `open=page:find-an-agent`.
 
+## Sample photos
+
+`sample-photos/` holds photos for the Media Library, so people have pictures to place before they upload their own. `photos.json` lists each file with its title, alt text, credit and source; CC BY photos put their credit in `caption`, which shows under the picture when it's placed with its caption, and others in `credit`, which goes to the description. `wp guides seed` adds each photo once (not on activation, since making the smaller copies is slow in Playground). A photo already in the library is left alone; a deleted one comes back on the next seed.
+
 ## Hooks
 
 - `site_guides_tour` (array): the Start here steps.

@@ -1,0 +1,82 @@
+[
+	{
+		"file": "fargo-broadway.jpg",
+		"title": "Downtown Fargo storefronts",
+		"alt": "Historic brick and stone storefronts on Broadway in downtown Fargo under a clear blue sky.",
+		"caption": "Photo: P. Hughes, CC BY 4.0, via Wikimedia Commons, cropped",
+		"source": "https://commons.wikimedia.org/?curid=199012114",
+		"license": "https://creativecommons.org/licenses/by/4.0/"
+	},
+	{
+		"file": "bismarck-aerial.jpg",
+		"title": "Downtown Bismarck from the air",
+		"alt": "Downtown Bismarck from the air, with the Capitol tower rising beyond the rooftops.",
+		"caption": "Photo: Quintin Soloviev, CC BY 4.0, via Wikimedia Commons, resized",
+		"source": "https://commons.wikimedia.org/?curid=199109874",
+		"license": "https://creativecommons.org/licenses/by/4.0/"
+	},
+	{
+		"file": "minot-downtown.jpg",
+		"title": "Downtown Minot from the hill",
+		"alt": "Downtown Minot in spring, seen from the hill above town, with a highway leading into the center.",
+		"caption": "Photo: Bobak Ha'Eri, CC BY 3.0, via Wikimedia Commons, resized",
+		"source": "https://commons.wikimedia.org/?curid=6912943",
+		"license": "https://creativecommons.org/licenses/by/3.0/"
+	},
+	{
+		"file": "badlands-overlook.jpg",
+		"title": "Badlands overlook",
+		"alt": "A trail leads to a stone shelter on a grassy bluff above a winding river in the badlands of Theodore Roosevelt National Park.",
+		"credit": "Photo by Intricate Explorer on Unsplash",
+		"source": "https://unsplash.com/photos/2MIPToQmVY4"
+	},
+	{
+		"file": "sunflower-field.jpg",
+		"title": "Sunflower field",
+		"alt": "A field of sunflowers in bloom stretching to the horizon.",
+		"credit": "Photo by István Gerényi on Unsplash",
+		"source": "https://unsplash.com/photos/KfT7qJR-Us8"
+	},
+	{
+		"file": "cattle-pasture.jpg",
+		"title": "Cattle on pasture",
+		"alt": "Red cattle and a white-faced calf grazing a dry golden pasture under a wide blue sky.",
+		"credit": "Photo by Andrew Sandeen on Unsplash",
+		"source": "https://unsplash.com/photos/BkJgwvWZirA"
+	},
+	{
+		"file": "storm-highway.jpg",
+		"title": "Storm over open country",
+		"alt": "A towering storm cloud with a bolt of lightning over open fields and a country road sign.",
+		"credit": "Photo by Kara Reeves on Unsplash",
+		"source": "https://unsplash.com/photos/TIVZZQcmMLI"
+	},
+	{
+		"file": "house-lawn.jpg",
+		"title": "Family home",
+		"alt": "A grey two-story family home with a front porch, a wide green lawn and a flag.",
+		"credit": "Photo by Roger Starnes Sr on Unsplash",
+		"source": "https://unsplash.com/photos/kWb0yGFp08M"
+	},
+	{
+		"file": "sedan-rural-road.jpg",
+		"title": "Car on a country road",
+		"alt": "A silver sedan parked on the shoulder of a long, empty country road lined with power poles.",
+		"credit": "Photo by Kirill Fokin on Unsplash",
+		"source": "https://unsplash.com/photos/zOq8pnhw7-8"
+	},
+	{
+		"file": "hands-form.jpg",
+		"title": "Going over a form",
+		"alt": "Two people at a table going over a printed form, one pointing to a line, with a pen, a phone and a tablet nearby.",
+		"credit": "Photo by Olena Kholina on Unsplash",
+		"source": "https://unsplash.com/photos/MhqUBTxQ3Hw"
+	},
+	{
+		"file": "small-town-office.jpg",
+		"title": "Small-town office",
+		"alt": "A small white false-front building with a wooden door, an awning and two lanterns on a sunny day.",
+		"credit": "Photo by Roger Starnes Sr on Unsplash",
+		"source": "https://unsplash.com/photos/n34k-bG-3nc"
+	}
+]

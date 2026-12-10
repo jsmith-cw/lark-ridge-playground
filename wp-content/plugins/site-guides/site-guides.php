@@ -36,6 +36,7 @@ AdminBar::register();
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once DIR . '/includes/Command.php';
+	require_once DIR . '/includes/Photos.php';
 	\WP_CLI::add_command( 'guides', Command::class );
 }
 
