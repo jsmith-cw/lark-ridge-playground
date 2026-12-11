@@ -17,10 +17,11 @@ defined( 'ABSPATH' ) || exit;
  * page written by Marketing, two open notes from the reviewers and one reply,
  * then marked Ready for review with a working review link.
  *
- * The people are ordinary Editor accounts with long random passwords that
- * nobody is told; the demo signs in as the site admin. No password is stored
- * or printed. Editor is the smallest core role that can leave notes on someone
- * else's page (notes need edit access to the page).
+ * The people have long random passwords that nobody is told; the demo signs
+ * in as the site admin. No password is stored or printed. Tessa, who writes
+ * the page, is an Editor. Ray and Helen are Reviewers (ReviewerRole): they can
+ * leave notes on someone else's draft but can't publish, which is the point
+ * the demo makes about approvals.
  */
 final class SeedReviewCommand {
 
@@ -34,18 +35,21 @@ final class SeedReviewCommand {
 			'first' => 'Tessa',
 			'last'  => 'Lindqvist',
 			'title' => 'Marketing Director',
+			'role'  => 'editor',
 		),
 		'business'   => array(
 			'login' => 'ray.okafor',
 			'first' => 'Ray',
 			'last'  => 'Okafor',
 			'title' => 'Farm and Ranch Business Lead',
+			'role'  => ReviewerRole::ROLE,
 		),
 		'compliance' => array(
 			'login' => 'helen.brekke',
 			'first' => 'Helen',
 			'last'  => 'Brekke',
 			'title' => 'Compliance Officer',
+			'role'  => ReviewerRole::ROLE,
 		),
 	);
 
@@ -59,6 +63,8 @@ final class SeedReviewCommand {
 	 * the page's editor link and review link.
 	 *
 	 * If the demo page already exists it is left alone, unless --reset is given.
+	 * People who already exist are given their role here if they have another
+	 * one, so sites seeded when everyone was an Editor catch up.
 	 *
 	 * ## OPTIONS
 	 *
@@ -75,6 +81,9 @@ final class SeedReviewCommand {
 	 * @param array $assoc_args Flags.
 	 */
 	public function __invoke( array $args, array $assoc_args ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- WP-CLI signature.
+		// The role is normally added on init; make sure it's there before anyone gets it.
+		ReviewerRole::maybe_add();
+
 		$people = array();
 		foreach ( self::PEOPLE as $role => $person ) {
 			$people[ $role ] = $this->ensure_person( $person );
@@ -117,7 +126,12 @@ final class SeedReviewCommand {
 	private function ensure_person( array $person ): int {
 		$user = get_user_by( 'login', $person['login'] );
 		if ( $user ) {
-			WP_CLI::log( sprintf( '%s %s already exists (user %d).', $person['first'], $person['last'], $user->ID ) );
+			if ( array( $person['role'] ) !== array_values( $user->roles ) ) {
+				$user->set_role( $person['role'] );
+				WP_CLI::log( sprintf( '%s %s already exists (user %d); role set to %s.', $person['first'], $person['last'], $user->ID, $person['role'] ) );
+			} else {
+				WP_CLI::log( sprintf( '%s %s already exists (user %d).', $person['first'], $person['last'], $user->ID ) );
+			}
 			return $user->ID;
 		}
 		$id = wp_insert_user(
@@ -131,7 +145,7 @@ final class SeedReviewCommand {
 				'display_name' => $person['first'] . ' ' . $person['last'],
 				'nickname'     => $person['first'],
 				'description'  => $person['title'] . ', Lark Ridge Insurance. A fictional person for the concept demo.',
-				'role'         => 'editor',
+				'role'         => $person['role'],
 			)
 		);
 		if ( is_wp_error( $id ) ) {
