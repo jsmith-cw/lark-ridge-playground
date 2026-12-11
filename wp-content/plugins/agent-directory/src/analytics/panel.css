@@ -1,0 +1,152 @@
+/**
+ * The analytics events panel (?analytics=show). Demo view only: it loads
+ * when the panel opens, so visitors never download it.
+ */
+
+.agent-directory-analytics {
+	position: fixed;
+	inset-block-end: var(--wp--preset--spacing--30, 1rem);
+	inset-inline-end: var(--wp--preset--spacing--30, 1rem);
+	z-index: 1000;
+	max-inline-size: calc(100vw - 2 * var(--wp--preset--spacing--30, 1rem));
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	line-height: 1.4;
+}
+
+.agent-directory-analytics [hidden] {
+	display: none !important;
+}
+
+.agent-directory-analytics__panel {
+	display: flex;
+	flex-direction: column;
+	inline-size: 24rem;
+	max-inline-size: 100%;
+	max-block-size: min(70vh, 34rem);
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #111);
+	border: 1px solid var(--wp--preset--color--border, currentColor);
+	border-radius: var(--wp--custom--radius--small, 8px);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+	overflow: hidden;
+}
+
+.agent-directory-analytics__head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.625rem 0.75rem;
+	background: var(--wp--preset--color--contrast, #111);
+	color: var(--wp--preset--color--base, #fff);
+}
+
+.agent-directory-analytics__title {
+	flex: 1;
+	margin: 0;
+	font-family: inherit;
+	font-size: inherit;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: normal;
+	line-height: inherit;
+	color: inherit;
+}
+
+.agent-directory-analytics__button,
+.agent-directory-analytics__tab {
+	font: inherit;
+	cursor: pointer;
+	border-radius: var(--wp--custom--radius--small, 8px);
+}
+
+.agent-directory-analytics__button {
+	min-block-size: 2.25rem;
+	padding: 0.25rem 0.625rem;
+	background: transparent;
+	color: inherit;
+	border: 1px solid currentColor;
+}
+
+.agent-directory-analytics__button:focus-visible,
+.agent-directory-analytics__tab:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent, currentColor);
+	outline-offset: 2px;
+}
+
+.agent-directory-analytics__intro,
+.agent-directory-analytics__empty {
+	margin: 0;
+	padding: 0.625rem 0.75rem 0;
+	color: var(--wp--preset--color--contrast-2, inherit);
+}
+
+.agent-directory-analytics__list {
+	margin: 0;
+	padding: 0.5rem 0.75rem 0.75rem;
+	list-style: none;
+	overflow-y: auto;
+}
+
+.agent-directory-analytics__event {
+	padding-block: 0.5rem;
+	border-block-end: 1px solid var(--wp--preset--color--border, currentColor);
+}
+
+.agent-directory-analytics__event:last-child {
+	border-block-end: 0;
+}
+
+.agent-directory-analytics__name {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-weight: 700;
+}
+
+.agent-directory-analytics__time {
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-weight: 400;
+	color: var(--wp--preset--color--contrast-2, inherit);
+	text-align: end;
+}
+
+.agent-directory-analytics__fields {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.125rem 0.75rem;
+	margin: 0.25rem 0 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.agent-directory-analytics__fields dt {
+	color: var(--wp--preset--color--contrast-2, inherit);
+}
+
+.agent-directory-analytics__fields dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.agent-directory-analytics__tab {
+	min-block-size: 2.75rem;
+	padding: 0.5rem 0.875rem;
+	background: var(--wp--preset--color--contrast, #111);
+	color: var(--wp--preset--color--base, #fff);
+	border: 1px solid var(--wp--preset--color--base, #fff);
+	box-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
+}
+
+.agent-directory-analytics__sr-only {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

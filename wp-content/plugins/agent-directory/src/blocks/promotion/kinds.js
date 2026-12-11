@@ -82,39 +82,63 @@ export const TEMPLATES = {
 			},
 		],
 	],
-	hiring: [
-		heading( __( 'Join our office', 'agent-directory' ) ),
-		paragraph(
-			__(
-				'We are hiring a customer service representative. Full time, in the office, with training provided.',
-				'agent-directory'
-			)
-		),
-		[
-			'core/buttons',
-			{},
+	// A getter, so the Careers page address (added to the editor by
+	// includes/Careers/Careers.php) is read when the block is inserted.
+	get hiring() {
+		const careers = window.agentDirectoryCareers?.pageUrl;
+		return [
+			heading( __( 'Join our office', 'agent-directory' ) ),
+			paragraph(
+				__(
+					'We are hiring a customer service representative. Full time, in the office, with training provided.',
+					'agent-directory'
+				)
+			),
 			[
+				'core/buttons',
+				{},
 				[
-					'core/button',
-					{
-						text: __( 'Email us about the job', 'agent-directory' ),
-						metadata: {
-							name: __(
-								'Email the agent (from agent system)',
+					[
+						'core/button',
+						{
+							text: __(
+								'Email us about the job',
 								'agent-directory'
 							),
-							bindings: {
-								url: {
-									source: 'agent-directory/agent-data',
-									args: { key: 'agent_email_link' },
+							metadata: {
+								name: __(
+									'Email the agent (from agent system)',
+									'agent-directory'
+								),
+								bindings: {
+									url: {
+										source: 'agent-directory/agent-data',
+										args: { key: 'agent_email_link' },
+									},
 								},
 							},
 						},
-					},
+					],
+					// Every open job at Lark Ridge, when the site has a Careers page.
+					...( careers
+						? [
+								[
+									'core/button',
+									{
+										text: __(
+											'See all Lark Ridge jobs',
+											'agent-directory'
+										),
+										url: careers,
+										className: 'is-style-text',
+									},
+								],
+							]
+						: [] ),
 				],
 			],
-		],
-	],
+		];
+	},
 	event: [
 		heading( __( 'Customer appreciation lunch', 'agent-directory' ) ),
 		paragraph(

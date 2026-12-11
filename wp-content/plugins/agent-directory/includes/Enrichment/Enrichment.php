@@ -23,6 +23,8 @@ final class Enrichment {
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_data' ) );
 		add_filter( 'block_categories_all', array( self::class, 'block_category' ) );
 		add_action( 'init', array( ProfileSections::class, 'register' ) );
+		// Demo content: a filled-in Find us online section on Karen Ostlie's profile, on `wp agents setup-pages`.
+		add_action( 'agent_directory_setup_pages', array( DemoSections::class, 'setup' ), 30, 0 );
 	}
 
 	/**

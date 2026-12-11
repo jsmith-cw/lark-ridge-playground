@@ -24,6 +24,8 @@ Summary: Which parts of a profile come from the agent system, and how to add a p
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Add <strong>Our team</strong> and fill in a card for each person in the office: name, role, phone and a portrait.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
+<li>At the end of <strong>About the agent</strong>, the <strong>Add to this profile</strong> box offers ready-made sections, one click each. Karen’s profile already has one of them, <strong>Find us online</strong>, just above the box: links to the office’s social media pages. Click an icon to paste the office’s own link. <a href="/wp-admin/admin.php?page=start-here&amp;guide=add-a-section">Add a section with one click</a> shows the box in full.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
 <li>Scroll down to the <strong>Office map</strong>, which every profile starts with, along with a <strong>Get a quote</strong> button. Select it to choose which offices it shows and whether to list their hours.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Press <strong>Save</strong>, then open the page from the top bar to see it as visitors will. On a phone, go to <a href="/wp-admin/edit.php?post_type=agent">Agents &gt; All Agents</a> instead and tap <strong>View</strong> under Karen’s name: the editor’s own View button opens a new tab that shows the page zoomed out.</li>
@@ -41,6 +43,8 @@ Summary: Which parts of a profile come from the agent system, and how to add a p
 <li>Your blocks sit around it, styled to match the site. Move them up or down, or remove them, like any block.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>A promotion with an end date takes itself off the page the day after it ends.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>In <strong>Find us online</strong>, each icon shows the site’s name beside it. A link with no address doesn’t show on the page, so remove the address for any site the office doesn’t use.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Agents without a Google rating simply show nothing for that block, so it’s safe to add to every profile. The ratings on this site are sample data.</li>
 <!-- /wp:list-item --></ul>
@@ -75,6 +79,10 @@ Summary: Which parts of a profile come from the agent system, and how to add a p
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
+<p>Find us online is core’s Social Icons block inside a profile section pattern, like the other sections in the Add to this profile box. Each link’s name for screen readers is the site’s name, with the icon hidden from them. On Karen Ostlie’s profile, <code>wp agents setup-pages</code> places the section once, with sample links on the reserved <code>.example</code> domain, and records that in the profile’s meta: if Marketing removes or changes it, a later run leaves the profile alone, the same promise the sync makes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>The ratings are a stand-in read from a bundled sample file; a real build would fetch them from the ratings provider’s API on a schedule and cache them, and pages would still read only the cache.</p>
 <!-- /wp:paragraph -->
 
@@ -93,5 +101,9 @@ Summary: Which parts of a profile come from the agent system, and how to add a p
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/AgentMeta.php">The synced fields and their read-only REST schemas</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Seo/AgentGraph.php">The structured data for search engines</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/patterns/07-find-us-online.php">The Find us online section</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Enrichment/DemoSections.php">How Karen’s Find us online section is placed for the demo</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

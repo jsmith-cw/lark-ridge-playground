@@ -288,8 +288,144 @@ function register_pattern_categories(): void {
 			'description' => __( 'Sections to add to any page.', 'lark-ridge' ),
 		)
 	);
+	// Holds the Affiliation disclosure synced pattern (see below). Core lists
+	// a synced pattern under a registered category when its
+	// wp_pattern_category term has the same slug.
+	register_block_pattern_category(
+		DISCLOSURES_CATEGORY,
+		array(
+			'label'       => __( 'Disclosures', 'lark-ridge' ),
+			'description' => __( 'Required wording that appears across the site, such as the affiliation disclosure in the footer.', 'lark-ridge' ),
+		)
+	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_pattern_categories', 9 );
+
+/*
+ * Affiliation disclosure: one synced pattern (a wp_block post), shown in the
+ * footer on every page. Editing it once under Appearance > Editor > Patterns
+ * changes it everywhere, and it can also be placed on any page from the
+ * inserter, under Disclosures.
+ *
+ * A synced pattern's post ID differs per site, so the footer can't name it.
+ * Instead parts/footer.html places the theme pattern
+ * lark-ridge/affiliation-disclosure, whose file looks the post up by its
+ * fixed slug and prints a reference to it. Core includes a pattern file when
+ * its content is first needed in a request, so the lookup runs on the front
+ * end and when the Site Editor loads the footer (which shows the synced
+ * pattern itself, ready to edit).
+ *
+ * The post is created by `wp agents setup-pages` (agent-directory plugin), on
+ * its agent_directory_setup_pages hook. Until then the footer shows no
+ * disclosure: the wording lives only in the post, so there is never a
+ * second copy in code to fall out of step with what was approved.
+ */
+
+/** The synced pattern's post slug, which never changes when it's renamed or edited. */
+const AFFILIATION_DISCLOSURE_SLUG = 'affiliation-disclosure';
+
+/** Pattern category for site-wide required wording. */
+const DISCLOSURES_CATEGORY = 'lark-ridge-disclosures';
+
+/**
+ * The published Affiliation disclosure synced pattern's ID, or 0 if there isn't one.
+ */
+function affiliation_disclosure_id(): int {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'wp_block',
+			'name'           => AFFILIATION_DISCLOSURE_SLUG,
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	return $ids ? (int) $ids[0] : 0;
+}
+
+/**
+ * Creates the Affiliation disclosure synced pattern if the site has none, filed
+ * under Disclosures. Never changes or restores an existing one, including one
+ * in the trash, so edits made on the site always stand.
+ *
+ * Runs on agent_directory_setup_pages, fired by `wp agents setup-pages`.
+ */
+function ensure_affiliation_disclosure(): void {
+	$existing = get_posts(
+		array(
+			'post_type'      => 'wp_block',
+			'name'           => AFFILIATION_DISCLOSURE_SLUG,
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+			'posts_per_page' => 1,
+			'no_found_rows'  => true,
+		)
+	);
+	if ( $existing ) {
+		$message = 'trash' === $existing[0]->post_status
+			/* translators: %d: post ID. */
+			? sprintf( __( 'The Affiliation disclosure pattern (ID %d) is in the trash, so the footer shows none. Restore it under Appearance > Editor > Patterns.', 'lark-ridge' ), $existing[0]->ID )
+			/* translators: %d: post ID. */
+			: sprintf( __( 'The Affiliation disclosure pattern already exists (ID %d). Left unchanged.', 'lark-ridge' ), $existing[0]->ID );
+		setup_log( $message, 'trash' === $existing[0]->post_status );
+		return;
+	}
+
+	// Fictional wording for the concept demo, standing in for an insurer's required disclosure.
+	$text    = __( 'Lark Ridge Insurance is owned by its members through the Lark Ridge Growers Association. Some coverage requires association membership.', 'lark-ridge' );
+	$content = '<!-- wp:paragraph {"metadata":{"name":"' . esc_attr__( 'Affiliation disclosure', 'lark-ridge' ) . '"},"className":"is-style-muted","fontSize":"small"} -->' . "\n"
+		. '<p class="is-style-muted has-small-font-size">' . esc_html( $text ) . '</p>' . "\n"
+		. '<!-- /wp:paragraph -->';
+
+	// WP-CLI runs without unfiltered_html, and kses would alter the block comment.
+	$kses = false !== has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	if ( $kses ) {
+		kses_remove_filters();
+	}
+	try {
+		$id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'wp_block',
+					'post_status'  => 'publish',
+					'post_title'   => __( 'Affiliation disclosure', 'lark-ridge' ),
+					'post_name'    => AFFILIATION_DISCLOSURE_SLUG,
+					'post_content' => $content,
+					// No wp_pattern_sync_status meta: core treats a pattern without it as synced.
+				)
+			),
+			true
+		);
+	} finally {
+		if ( $kses ) {
+			kses_init_filters();
+		}
+	}
+	if ( is_wp_error( $id ) ) {
+		setup_log( $id->get_error_message(), true );
+		return;
+	}
+
+	// The term's slug matches the registered category, so the inserter and
+	// Site Editor list the pattern under Disclosures.
+	if ( ! term_exists( DISCLOSURES_CATEGORY, 'wp_pattern_category' ) ) {
+		wp_insert_term( __( 'Disclosures', 'lark-ridge' ), 'wp_pattern_category', array( 'slug' => DISCLOSURES_CATEGORY ) );
+	}
+	wp_set_object_terms( $id, DISCLOSURES_CATEGORY, 'wp_pattern_category' );
+
+	/* translators: %d: post ID. */
+	setup_log( sprintf( __( 'Created the Affiliation disclosure synced pattern (ID %d). The footer shows it on every page.', 'lark-ridge' ), $id ) );
+}
+add_action( 'agent_directory_setup_pages', __NAMESPACE__ . '\ensure_affiliation_disclosure', 10, 0 );
+
+/**
+ * A line in the setup command's output; nothing outside WP-CLI.
+ */
+function setup_log( string $message, bool $warn = false ): void {
+	if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		$warn ? \WP_CLI::warning( $message ) : \WP_CLI::log( $message );
+	}
+}
 
 /**
  * Lark Ridge sections as a section set (the Section Sets plugin), so an "Add a

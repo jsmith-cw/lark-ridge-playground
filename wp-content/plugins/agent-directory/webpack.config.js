@@ -4,8 +4,8 @@
  * Blocks are found automatically from src/blocks/<name>/block.json and built to
  * build/blocks/<name>/, with build/blocks-manifest.php for
  * wp_register_block_types_from_metadata_collection(). The editor script isn't a
- * block, and neither are the Sync page's preview or the editor's Review panel,
- * so they're added as entries here.
+ * block, and neither are the Sync page's preview, the editor's Review panel or
+ * the front end's analytics events script, so they're added as entries here.
  */
 const path = require( 'path' );
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
@@ -23,6 +23,7 @@ module.exports = configs.map( ( config ) => {
 			'editor/index': path.resolve( __dirname, 'src/editor/index.js' ),
 			'sync-preview/index': path.resolve( __dirname, 'src/sync-preview/index.js' ),
 			'review/index': path.resolve( __dirname, 'src/review/index.js' ),
+			'analytics/index': path.resolve( __dirname, 'src/analytics/index.js' ),
 		} ),
 	};
 } );

@@ -1,0 +1,137 @@
+<!--
+Title: Show job openings from the HR system
+Summary: How open jobs reach the Careers page straight from the HR system's job feed, and how to place and filter the list on any page.
+-->
+<!-- wp:paragraph -->
+<p>Open jobs already live in your HR system. The site shows them straight from that system’s job feed, so a job posted there appears on the site, and a job filled or closed there leaves it. Marketing decides where the list appears and what it shows. Nobody copies jobs into WordPress by hand.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Try it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open the <a href="/careers/">Careers page</a>. It lists the jobs open today, newest first, each with its department, town, schedule, pay and a short description.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Choose <strong>Claims</strong> under <strong>Department</strong> and press <strong>Show jobs</strong>. The list narrows to claims jobs, and the address becomes <a href="/careers/?department=claims">/careers/?department=claims</a>, so a filtered list can be shared or used in a campaign.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Press <strong>View and apply</strong> on any job. On a live site it opens that job’s page in the HR system, where people apply. Here it goes to a placeholder address that doesn’t load.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open <a href="/wp-admin/edit.php?post_type=page">Pages</a>, edit <strong>Careers</strong> and select the <strong>Job openings</strong> block. The editor shows the same jobs visitors see, and the block’s settings are in the sidebar.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The sample feed also holds a claims job that has been filled. It doesn’t show anywhere, because only open jobs do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Place the list on any page</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Add the <strong>Job openings</strong> block from the block inserter (search for “jobs”). Its settings shape the list:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Department:</strong> show one department’s jobs, such as Claims on a page about claims. The menu offers only departments that have open jobs today.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Show up to this many jobs:</strong> the newest come first. When there are more, a link under the list goes to the Careers page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Let visitors choose a department:</strong> the Department menu above the list. Turn it off for a short list. It doesn’t appear when the block already shows one department.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Heading:</strong> change it, or leave it empty when the page already says what the list is.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The jobs themselves aren’t edited on the site. To add, change or close a job, update it in the HR system, and every list follows. A <strong>Now hiring</strong> callout added to an agent’s profile (from the <strong>Agent profile</strong> category in the inserter) starts with a <strong>See all Lark Ridge jobs</strong> link to the Careers page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What IT owns</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The connection to the job feed:</strong> where the HR system publishes it, how the site is allowed to read it, and how often the site checks for changes. Marketing never needs to touch it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>The site only reads the feed.</strong> Applications, resumes and anything else about applicants stay in the HR system. Nothing about applicants is stored in WordPress.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>If the feed can’t be reached,</strong> the list says open jobs can’t be shown right now, and the rest of the page works as usual.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a real build would add</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A connector to your HR system’s real feed, with a short cache so pages stay fast even when the feed is slow.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A page on your own site for each job, if you’d like people to read the full description here before they apply, with the details search engines use to list jobs in their own job search.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More ways to narrow the list, such as by town, and jobs near an agent shown on that agent’s profile.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open jobs in the site’s own search results.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Job openings block is a custom server-rendered block built with <code>@wordpress/scripts</code>. It reads jobs through a small <code>JobSource</code> interface, the same pattern the agent sync uses for the agent system. On this site, <code>MockJobSource</code> reads <code>data/jobs.json</code>, a fixture shaped like a typical HR job feed: requisitions with a status, department, location, employment type, pay range, posted date and apply link. Each open requisition becomes a <code>JobRecord</code>; filled and closed ones are left out. A real adapter implements the same interface over HTTPS and is registered with the <code>agent_directory_job_source</code> filter. The block and the Careers page don’t change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The visitor’s department menu is a plain GET form that adds <code>?department=</code> to the address, so it works without JavaScript. In the editor the block previews through core’s server-side render, and its Department setting lists the departments the feed has open jobs in. <code>wp agents setup-pages</code> creates the Careers page at /careers/ if nothing is there, and never changes an existing page. The Promotion block’s Now hiring starting content adds the Careers link only when that page exists.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Careers/JobSource.php">The contract a real job feed connector implements</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Careers/MockJobSource.php">The sample feed reader</a> and <a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/data/jobs.json">the sample job feed</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/job-openings/render.php">The Job openings block</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Careers/Careers.php">The feed connection and the Careers page</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

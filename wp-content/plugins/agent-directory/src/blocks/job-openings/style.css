@@ -1,0 +1,129 @@
+/**
+ * Job openings block: a department filter, a count, then one row per job,
+ * divided by rules so a long list stays easy to scan.
+ */
+
+.wp-block-agent-directory-job-openings {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.wp-block-agent-directory-job-openings__heading,
+.wp-block-agent-directory-job-openings__count,
+.wp-block-agent-directory-job-openings__more {
+	margin: 0;
+}
+
+.wp-block-agent-directory-job-openings__count {
+	color: var(--lr-muted, var(--wp--preset--color--contrast-2));
+}
+
+/* Filter */
+
+.wp-block-agent-directory-job-openings__filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+}
+
+.wp-block-agent-directory-job-openings__label {
+	flex-basis: 100%;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+}
+
+.wp-block-agent-directory-job-openings__select {
+	box-sizing: border-box;
+	flex: 0 1 18rem;
+	min-width: 0;
+	min-height: 3rem;
+	margin: 0;
+	padding: 0 var(--wp--preset--spacing--50) 0 var(--wp--preset--spacing--30);
+	font-family: var(--wp--preset--font-family--body);
+	/* At least 16px, so phones don't zoom in on focus. */
+	font-size: var(--wp--preset--font-size--medium);
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+	/* contrast-2 gives the 3:1 a form control's outline needs; border doesn't. */
+	border: 1px solid var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+}
+
+.wp-block-agent-directory-job-openings__select:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 2px;
+}
+
+.wp-block-agent-directory-job-openings__filter .wp-element-button {
+	min-height: 3rem;
+	white-space: nowrap;
+}
+
+/* Jobs */
+
+.wp-block-agent-directory-job-openings__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.wp-block-agent-directory-job-openings__job {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+	padding-block: var(--wp--preset--spacing--50);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.wp-block-agent-directory-job-openings__job > * {
+	margin: 0;
+}
+
+.wp-block-agent-directory-job-openings__department {
+	justify-self: start;
+	padding: 0.125rem var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--accent-2);
+	border-radius: var(--wp--custom--radius--small, 0);
+}
+
+.wp-block-agent-directory-job-openings__title {
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.wp-block-agent-directory-job-openings__facts,
+.wp-block-agent-directory-job-openings__pay {
+	font-weight: 600;
+}
+
+.wp-block-agent-directory-job-openings__summary {
+	max-width: 42rem;
+}
+
+.wp-block-agent-directory-job-openings__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	margin-top: var(--wp--preset--spacing--20);
+}
+
+.wp-block-agent-directory-job-openings__posted {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--lr-muted, var(--wp--preset--color--contrast-2));
+}
+
+.wp-block-agent-directory-job-openings .agent-directory-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

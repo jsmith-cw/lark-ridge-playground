@@ -56,7 +56,7 @@ registerBlockType( metadata.name, {
 			name: 'now-hiring',
 			title: __( 'Now hiring', 'agent-directory' ),
 			description: __(
-				'A job opening at this agency, with a button that emails the agent.',
+				'A job opening at this agency, with a button that emails the agent and, when the site has a Careers page, a link to it.',
 				'agent-directory'
 			),
 			icon: ICONS.hiring,

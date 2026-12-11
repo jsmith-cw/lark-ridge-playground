@@ -50,6 +50,10 @@ final class Plugin {
 		Review\Review::register();
 		// Meta descriptions, and structured data on agent profiles.
 		Seo\Head::register();
+		// Events for a tag manager (window.dataLayer), and the ?analytics=show panel.
+		Analytics\Analytics::register();
+		// Job openings from the HR system's job feed, and the Careers page.
+		Careers\Careers::register();
 	}
 
 	/**

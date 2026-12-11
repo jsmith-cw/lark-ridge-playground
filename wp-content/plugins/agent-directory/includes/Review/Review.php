@@ -29,6 +29,8 @@ defined( 'ABSPATH' ) || exit;
  * - Added here: a record of who marked a draft ready and when (a status change
  *   alone makes no revision), and a review link people without a login can
  *   open (ShareView), managed from the Review panel in the editor.
+ * - Also added: a Reviewer role that can open drafts and leave notes but not
+ *   publish (ReviewerRole).
  */
 final class Review {
 
@@ -43,6 +45,7 @@ final class Review {
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor' ) );
 
 		ShareView::register();
+		ReviewerRole::register();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'agents seed-review', SeedReviewCommand::class );

@@ -26,7 +26,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Nothing on a departed agent's profile or a finder search (?q=, which is
  * noindex). An active agent's profile also gets its structured data (see
- * AgentGraph). Nothing else on the site prints a description: if an SEO
+ * AgentGraph), and any page with a question list gets FAQ structured data
+ * (see FaqGraph). Nothing else on the site prints a description: if an SEO
  * plugin is added later, remove this so pages don't get two.
  */
 final class Head {
@@ -36,6 +37,8 @@ final class Head {
 
 	public static function register(): void {
 		add_action( 'wp_head', array( self::class, 'output' ), 2 );
+		// Question lists on any page, as FAQ structured data.
+		FaqGraph::register();
 	}
 
 	public static function output(): void {

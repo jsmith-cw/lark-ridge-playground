@@ -60,6 +60,10 @@ Summary: What happens when a visitor searches the site, and what the site alread
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li><strong>Questions and answers describe themselves.</strong> A page with a Questions section, including an agent’s Questions for this agent, tells search engines each question and its answer. Search engines show these as answers under a search result only for some kinds of sites today, but the markup still tells search engines, and the AI tools built on them, what the page answers.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><strong>Clean, lasting addresses.</strong> Every agent lives at /agents/ and their name. If an agent’s name changes, the old address takes visitors to the new one. An address under /agents/ that matches no agent opens the finder instead of an error.</li>
 <!-- /wp:list-item -->
 
@@ -115,6 +119,10 @@ Summary: What happens when a visitor searches the site, and what the site alread
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
+<p>Question lists add a schema.org FAQPage in JSON-LD at the end of the page. Every Accordion item the page renders becomes a Question, with its heading as the question and its panel as the answer, in plain text, so a list placed through a synced pattern counts too. All the lists on a page are merged into one FAQPage, printed once, and only on published pages search engines may index: not drafts, review links, password-protected pages, finder searches or an agent with no current listing. Search engines have shown FAQ rich results mainly for government and health sites since 2023, so expect the markup to describe the page rather than change how its result looks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>Where it lives:</p>
 <!-- /wp:paragraph -->
 
@@ -133,5 +141,9 @@ Summary: What happens when a visitor searches the site, and what the site alread
 
 <!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Seo/AgentGraph.php">The structured data for each agent</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Seo/FaqGraph.php">The structured data for question lists</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

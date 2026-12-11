@@ -166,6 +166,12 @@ async function search( href, { replace, focusSummary = false } ) {
 		return; // A newer search is on its way; let it speak.
 	}
 	state.busy = false;
+	// For the analytics script (includes/Analytics): this search's results have landed.
+	document.dispatchEvent(
+		new CustomEvent( 'agent-directory:finder-results', {
+			detail: { href },
+		} )
+	);
 
 	const region = document.querySelector( REGION );
 	const summary = region?.querySelector( '[data-finder-summary]' );

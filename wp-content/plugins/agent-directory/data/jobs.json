@@ -1,0 +1,144 @@
+{
+	"meta": {
+		"source": "Lark Ridge HR system job feed (mock)",
+		"feed_version": "2026-11",
+		"generated_at": "2026-12-10T06:00:00Z",
+		"count": 11,
+		"next_page": null,
+		"notes": "Fictional openings for a concept demo. Towns are real places; the jobs, pay and links are not. Apply links point at a placeholder careers site."
+	},
+	"requisitions": [
+		{
+			"requisition_id": "REQ-3101",
+			"status": "open",
+			"title": "Claims adjuster, property",
+			"department": { "code": "CLM", "name": "Claims" },
+			"location": { "city": "Fargo", "workplace": "hybrid" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 58000, "max": 68000 },
+			"posted_date": "2026-12-08",
+			"summary": "Inspect damage to homes and farm buildings, estimate repairs and help policyholders through a claim from first call to final payment.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3101"
+		},
+		{
+			"requisition_id": "REQ-3102",
+			"status": "open",
+			"title": "Crop insurance adjuster",
+			"department": { "code": "CLM", "name": "Claims" },
+			"location": { "city": "Devils Lake", "workplace": "on_site" },
+			"employment_type": "SEASONAL",
+			"compensation": { "currency": "USD", "interval": "HOUR", "min": 26, "max": 32 },
+			"posted_date": "2026-12-01",
+			"summary": "Walk fields with growers after hail, drought or flood, measure losses and settle claims during the growing and harvest seasons. Training and a vehicle are provided.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3102"
+		},
+		{
+			"requisition_id": "REQ-3103",
+			"status": "open",
+			"title": "Customer service representative",
+			"department": { "code": "SVC", "name": "Customer service" },
+			"location": { "city": "Bismarck", "workplace": "on_site" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "HOUR", "min": 19, "max": 23 },
+			"posted_date": "2026-12-09",
+			"summary": "Answer calls and messages from policyholders, make policy changes and explain coverage in plain words. Full training, no insurance license needed to start.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3103"
+		},
+		{
+			"requisition_id": "REQ-3104",
+			"status": "open",
+			"title": "Customer service representative, agency office",
+			"department": { "code": "SVC", "name": "Customer service" },
+			"location": { "city": "Minot", "workplace": "on_site" },
+			"employment_type": "PART_TIME",
+			"compensation": { "currency": "USD", "interval": "HOUR", "min": 18, "max": 21 },
+			"posted_date": "2026-11-24",
+			"summary": "Greet clients, process payments and help a local agent's office run smoothly, about 25 hours a week. Ideal for someone who knows the community.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3104"
+		},
+		{
+			"requisition_id": "REQ-3105",
+			"status": "open",
+			"title": "Personal lines underwriter",
+			"department": { "code": "UW", "name": "Underwriting" },
+			"location": { "city": "Fargo", "workplace": "hybrid" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 62000, "max": 74000 },
+			"posted_date": "2026-11-30",
+			"summary": "Review home and auto applications, decide what to insure and on what terms, and work with agents to find a way to say yes.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3105"
+		},
+		{
+			"requisition_id": "REQ-3106",
+			"status": "open",
+			"title": "Farm and ranch underwriter",
+			"department": { "code": "UW", "name": "Underwriting" },
+			"location": { "city": "Jamestown", "workplace": "hybrid" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 66000, "max": 80000 },
+			"posted_date": "2026-11-18",
+			"summary": "Underwrite farm and ranch policies, from equipment and livestock to outbuildings, and visit operations with agents across the region.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3106"
+		},
+		{
+			"requisition_id": "REQ-3107",
+			"status": "open",
+			"title": "Agent in training",
+			"department": { "code": "AGY", "name": "Agency sales" },
+			"location": { "city": "Williston", "workplace": "on_site" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 45000, "max": 55000 },
+			"posted_date": "2026-12-04",
+			"summary": "Learn the business alongside an experienced agent for a year, earn your licenses with our support, then take on clients of your own.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3107"
+		},
+		{
+			"requisition_id": "REQ-3108",
+			"status": "open",
+			"title": "Licensed sales associate",
+			"department": { "code": "AGY", "name": "Agency sales" },
+			"location": { "city": "Grand Forks", "workplace": "on_site" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 48000, "max": 60000 },
+			"posted_date": "2026-11-20",
+			"summary": "Quote and write home, auto and renters policies in a busy agency office. A property and casualty license is required, or within 90 days of starting.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3108"
+		},
+		{
+			"requisition_id": "REQ-3109",
+			"status": "open",
+			"title": "Web content specialist",
+			"department": { "code": "MKT", "name": "Marketing" },
+			"location": { "city": "Bismarck", "workplace": "hybrid" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 55000, "max": 65000 },
+			"posted_date": "2026-12-03",
+			"summary": "Write and update pages on the company website, keep agent profiles accurate and build campaign landing pages with the marketing team.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3109"
+		},
+		{
+			"requisition_id": "REQ-3110",
+			"status": "open",
+			"title": "Systems analyst",
+			"department": { "code": "IT", "name": "Information technology" },
+			"location": { "city": "Fargo", "workplace": "remote" },
+			"employment_type": "FULL_TIME",
+			"compensation": { "currency": "USD", "interval": "YEAR", "min": 78000, "max": 94000 },
+			"posted_date": "2026-11-26",
+			"summary": "Keep the systems that connect agents, policies and the website talking to each other, and help plan what comes next.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3110"
+		},
+		{
+			"requisition_id": "REQ-3111",
+			"status": "filled",
+			"title": "Claims assistant",
+			"department": { "code": "CLM", "name": "Claims" },
+			"location": { "city": "Dickinson", "workplace": "on_site" },
+			"employment_type": "TEMPORARY",
+			"compensation": { "currency": "USD", "interval": "HOUR", "min": 18, "max": 20 },
+			"posted_date": "2026-10-15",
+			"summary": "Help the claims team with paperwork and calls during the busy season.",
+			"apply_url": "https://careers.larkridge.example/jobs/REQ-3111"
+		}
+	]
+}

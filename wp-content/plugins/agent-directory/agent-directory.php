@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Agent Directory
  * Description:       Syncs agents from the agent system of record into an Agent post type, with profiles built from core blocks bound to that data. Lark Ridge Insurance concept demo.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Clockwork
@@ -16,7 +16,7 @@ namespace AgentDirectory;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const FILE    = __FILE__;
 const DIR     = __DIR__;
 

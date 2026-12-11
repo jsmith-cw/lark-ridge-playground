@@ -274,6 +274,16 @@ store( 'agent-directory/quote-form', {
 				context.result = confirmation( context, json, body );
 				context.payloadJson = JSON.stringify( json.lead, null, 2 );
 				show( context, 'done' );
+				// For the analytics script (includes/Analytics): what was asked for, never who asked.
+				document.dispatchEvent(
+					new CustomEvent( 'agent-directory:quote-sent', {
+						detail: {
+							lines: body.lines,
+							utm: body.utm,
+							agentUrl: json.routing?.agent?.profile_url ?? '',
+						},
+					} )
+				);
 			} catch ( error ) {
 				context.error = error.message || context.messages.failed;
 			} finally {

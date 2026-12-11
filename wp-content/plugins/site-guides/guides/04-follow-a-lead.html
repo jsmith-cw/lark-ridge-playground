@@ -94,6 +94,50 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Watch the analytics events</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The site tells your tag manager about the moments that matter on the way to a lead: a search, an agent chosen, a call or email, a quote started and a quote sent. Your tag manager passes them on to your analytics tools, so marketing can see which campaigns and pages lead to quote requests. No event carries a visitor’s name, email, phone number or address.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open <a href="/find-an-agent/?analytics=show">Find an agent with the events panel</a>. A small panel opens in the bottom corner and lists each event as it happens, newest first. It stays on in this browser tab as you move around the site.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search for <strong>Minot</strong>, then choose an agent. The agent’s page still lists the choice, marked with the page it happened on.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>On the agent’s page, press their phone number, their email or <strong>Get directions</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Press <strong>Get a quote</strong>, choose a coverage and send a made-up request.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Minimize</strong> shrinks the panel to a small tab, which helps on a phone. <strong>Close</strong> turns it off for the tab, and so does adding <a href="/?analytics=hide">?analytics=hide</a> to any address.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>What each event means:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>search:</strong> someone searched the agent finder. It holds the words searched, what kind of search it turned out to be (a name, a place, a line of business, an agent who has left, or nothing found) and how many agents were found. It’s sent once the results appear, not for every letter typed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>select_item:</strong> someone chose an agent from the finder or from the site’s search results. It holds the agent (the end of their page address, such as karen-ostlie) and where they were in the list.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>contact_click:</strong> someone pressed an agent’s phone number, email or Get directions. It holds which one, and the agent.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>quote_start:</strong> someone began filling in the quote form. It holds the agent, when the form came from an agent’s page.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>generate_lead:</strong> a quote request was sent and accepted. It holds the agent it went to, the coverage chosen and the campaign tags (source, medium and campaign).</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Visitors never see the panel: it opens only for someone who adds ?analytics=show to an address. This site has no tag manager installed, so the events go nowhere. On a live site, connecting your tag manager is a setting, and the events are already there for it.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading {"anchor":"for-developers"} -->
 <h2 class="wp-block-heading" id="for-developers">For developers</h2>
 <!-- /wp:heading -->
@@ -111,6 +155,28 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
+<p>Analytics events are pushed to <code>window.dataLayer</code>, the array Google Tag Manager and other tag managers read. They use the recommended event names analytics tools already know where one fits (<code>search</code>, <code>select_item</code>, <code>generate_lead</code>), and custom names where none does. One small script with no dependencies, loaded on every front-end page, sends them all. It listens for clicks and for the quote form’s first change itself, and for two browser events: <code>agent-directory:finder-results</code>, which the finder dispatches when a search’s results land through the Interactivity API router, and <code>agent-directory:quote-sent</code>, which the quote form dispatches after the endpoint accepts a request. That one carries the coverage, the UTM tags and the routed agent’s page address, never the contact fields.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>search</code>: <code>search_term</code>, <code>result_mode</code> (name, place, line, departed or none), <code>result_count</code>. Sent when a finder page loads with <code>?q=</code>, and for each in-place search whose results land.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><code>select_item</code>: <code>item_list_name</code> (Agent finder or Site search) and <code>items</code>, one item with <code>item_id</code> (the agent’s slug) and <code>index</code> (its position, from 1). Sent on a click on an agent card’s name.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><code>contact_click</code>: <code>method</code> (phone, email or directions) and <code>agent_slug</code>. Sent for <code>tel:</code> and <code>mailto:</code> links and Get directions on an agent’s page, and for the phone link on agent cards.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><code>quote_start</code>: <code>agent_slug</code> when the quote page has <code>?agent_id=</code>. Sent once per page, on the first input or change in the quote form.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><code>generate_lead</code>: <code>agent_slug</code> (the agent the request was routed to), <code>coverage</code> (line slugs, comma-separated), and <code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code> when the visit had them. Sent after a successful send.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The panel is part of the same script. <code>?analytics=show</code> sets a sessionStorage flag for the tab, and the last 20 events are kept there too so they survive moving between pages; <code>?analytics=hide</code> or Close clears both. The panel’s stylesheet loads only when it opens.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>Where it lives:</p>
 <!-- /wp:paragraph -->
 
@@ -123,5 +189,11 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/LeadService.php">The contract a real lead connector implements</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/Leads.php">How a request travels, and the campaign script</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/analytics/index.js">The analytics events and the events panel</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Analytics/Analytics.php">How the analytics script loads, and the agent it’s told about</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/finder/view.js">Where the finder says a search’s results have landed</a> and <a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/quote-form/view.js">where the quote form says a request was sent</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

@@ -53,6 +53,28 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
+<h2 class="wp-block-heading">Change wording that’s on every page</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some wording has to appear on every page, such as the affiliation disclosure at the bottom of the footer. It’s a synced pattern, kept in one place: change it once and every page changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Go to <a href="/wp-admin/site-editor.php?p=%2Fpattern">Appearance &gt; Editor &gt; Patterns</a> and choose <strong>Disclosures</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open <strong>Affiliation disclosure</strong>, change the words, and press <strong>Save</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open any page on the site. The footer shows the new wording.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>To show the disclosure on a page as well, for example next to a quote form, press the <strong>+</strong> button, open <strong>Patterns</strong>, choose <strong>Disclosures</strong> and pick <strong>Affiliation disclosure</strong>. It stays the same as the footer’s, because both are the one pattern.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
 <h2 class="wp-block-heading">What you’ll see</h2>
 <!-- /wp:heading -->
 
@@ -89,6 +111,10 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
+<p>The affiliation disclosure is a synced pattern (a <code>wp_block</code> post) with a fixed slug, filed under the Disclosures pattern category. Its post ID differs on every site, so the footer template part can’t name it. Instead the footer places a theme pattern whose PHP file looks the post up by its slug and prints a reference to it, on the live site and when the Site Editor opens the footer. <code>wp agents setup-pages</code> creates the post once and never changes it, so edits made on the site always stand. Until it has run, the footer shows no disclosure, because the wording lives only in that post.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>The sections offered here are samples written for Lark Ridge; a real build would file its own sections in the same categories, with no change to the plugin.</p>
 <!-- /wp:paragraph -->
 
@@ -103,5 +129,9 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/includes/Sets.php">How a set is declared</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/src/picker/shuffle.js">The Previous and Next buttons</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/patterns/affiliation-disclosure.php">How the footer finds the affiliation disclosure</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/functions.php">How the disclosure is created, and the Disclosures category</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

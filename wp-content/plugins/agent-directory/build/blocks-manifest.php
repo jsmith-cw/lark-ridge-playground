@@ -199,6 +199,59 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'job-openings' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'agent-directory/job-openings',
+		'version' => '0.1.0',
+		'title' => 'Job openings',
+		'category' => 'agent-directory',
+		'icon' => 'businessperson',
+		'description' => 'Lists the jobs open today, straight from the HR system\'s job feed, each linking to its page there to apply. Choose a department and how many to show; jobs are added and closed in the HR system.',
+		'keywords' => array(
+			'careers',
+			'jobs',
+			'hiring',
+			'openings',
+			'employment'
+		),
+		'textdomain' => 'agent-directory',
+		'attributes' => array(
+			'heading' => array(
+				'type' => 'string',
+				'default' => 'Open jobs'
+			),
+			'department' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'maxJobs' => array(
+				'type' => 'number',
+				'default' => 10
+			),
+			'showFilter' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'office-map' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

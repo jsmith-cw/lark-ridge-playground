@@ -48,6 +48,36 @@ Summary: Leave notes for a reviewer, mark a page ready, share a review link, and
 <p>Approvals and an audit trail come from WordPress itself: notes keep the conversation on the page, the review status shows where each page stands, and revisions record every change. Nothing needs a separate tool.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Reviewers and levels of approval</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>People who approve changes without making them, such as compliance or a business lead, can have the <strong>Reviewer</strong> role. A Reviewer signs in, opens drafts and pages that are ready for review, previews them, and leaves, answers and resolves notes. A Reviewer can’t publish, can’t open or change a live page, can’t delete anything, and can’t change the site’s settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Notes are part of the page, so a Reviewer can also change the words on a draft. Every save is in the page’s Revisions with their name on it, so nothing changes without a record.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To make someone a Reviewer, an administrator does this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Go to <a href="/wp-admin/users.php">Users</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open the person’s profile, or choose <strong>Add User</strong> for someone new.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Under <strong>Role</strong>, choose <strong>Reviewer</strong>, then save.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Today, the levels of approval follow the roles: whoever writes a page marks it ready for review, Reviewers leave notes, and someone who can publish (an Editor or Administrator) publishes it. A real build would add an approval workflow with named steps, such as Business, then Compliance, then Publish: each step records who approved and when, and the page can’t go live until every step is done. It would also let a change to a live page wait for approval as a draft copy, since today reviews happen on pages that aren’t live yet.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading {"anchor":"for-developers"} -->
 <h2 class="wp-block-heading" id="for-developers">For developers</h2>
 <!-- /wp:heading -->
@@ -61,7 +91,11 @@ Summary: Leave notes for a reviewer, mark a page ready, share a review link, and
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>In the demo, reviewers are ordinary Editor accounts, because Editor is the smallest core role that can leave notes on someone else’s page; a real build would give reviewers a role that can comment but not publish.</p>
+<p>The Reviewer role is a custom role with five capabilities: <code>read</code>, <code>edit_pages</code>, <code>edit_others_pages</code>, <code>edit_posts</code> and <code>edit_others_posts</code> (agent profiles use the post capabilities). Notes need edit access to the page: in WordPress 7.2 the comments REST API checks <code>edit_post</code> on the page before it accepts or changes a note, and a new note’s ID is saved in its block’s markup, so the page is saved too. Core has no capability for notes without editing, which is why a Reviewer can change a draft’s words. Leaving out <code>publish_pages</code>, <code>publish_posts</code>, <code>edit_published_pages</code> and <code>edit_published_posts</code> keeps a Reviewer’s saves off the live site and live pages out of their reach; leaving out the delete, upload, <code>unfiltered_html</code> and settings capabilities does the rest. A Reviewer’s saves go through WordPress’s HTML filter, as an Author’s do. The role is written to the database once, and again only when its list of capabilities changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The demo’s sample reviewers, Ray Okafor and Helen Brekke, are still Editor accounts.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -77,5 +111,7 @@ Summary: Leave notes for a reviewer, mark a page ready, share a review link, and
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Review/ShareView.php">The review link</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/review/index.js">The Review panel</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Review/ReviewerRole.php">The Reviewer role and its capabilities</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
