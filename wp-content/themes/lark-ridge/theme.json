@@ -552,6 +552,11 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
+		},
+		{
+			"name": "site-search",
+			"title": "Site search",
+			"area": "uncategorized"
 		}
 	]
 }
