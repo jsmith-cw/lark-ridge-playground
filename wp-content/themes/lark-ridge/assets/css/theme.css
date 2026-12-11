@@ -45,6 +45,11 @@ a:where(:not(.wp-element-button)):hover {
 	text-decoration-thickness: 2px;
 }
 
+/* The Search block's box gets the same rounded corners as the quote form and finder inputs. */
+.wp-block-search .wp-block-search__input {
+	border-radius: var(--wp--custom--radius--small);
+}
+
 /* Buttons are comfortable touch targets. */
 .wp-element-button,
 .wp-block-button__link {

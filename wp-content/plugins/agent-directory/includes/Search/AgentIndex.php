@@ -39,8 +39,8 @@ final class AgentIndex {
 
 	/**
 	 * Published agents the agent system marks as departed. Never search
-	 * results: the finder only uses them to say an agent has left and to
-	 * search near their former office, as the departed profile page does.
+	 * results: the finder only uses them to say there is no current listing
+	 * for an agent and to search near their former office.
 	 *
 	 * @return array<int, array> Agents keyed by post ID.
 	 */

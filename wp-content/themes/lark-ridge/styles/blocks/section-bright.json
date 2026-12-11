@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "section-bright",
+	"title": "Bright band",
+	"description": "A band in the look's bright color, with dark text. Sits apart from a dark band and from the soft footer without a border, like the site search above the footer.",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--tile--bright--background)",
+			"text": "var(--wp--custom--tile--bright--text)"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "currentColor"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--custom--tile--bright--text)",
+					"text": "var(--wp--custom--tile--bright--background)"
+				},
+				":hover": {
+					"color": {
+						"background": "transparent",
+						"text": "var(--wp--custom--tile--bright--text)"
+					}
+				}
+			}
+		}
+	}
+}

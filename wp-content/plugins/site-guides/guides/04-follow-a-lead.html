@@ -66,7 +66,7 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>On this site,</strong> the lead system is a stand-in. It accepts every request and sends it nowhere, so the confirmation can show exactly what a real one would receive.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>On a live site,</strong> a small connector would send the same record, securely, to the company’s own CRM or lead platform. Nothing else about the form or the routing changes. A live site would also add a spam check to the form.</li>
+<li><strong>On a live site,</strong> a small connector would send the same record, securely, to the company’s own CRM or lead platform. The routing stays the same. The form already sets a simple spam trap: a hidden field that people never see but simple bots fill in. A request with that field filled in is turned away before it reaches the lead system. A live site would add more on top, such as a spam filtering service and a limit on how many requests one visitor can send in a short time.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>Campaign credit uses no cookies.</strong> The page where a visit started, the site that sent it and any campaign tags are held in the browser tab until the visitor asks for a quote, and go along with the request. Nothing is sent anywhere before then.</li>
 <!-- /wp:list-item --></ul>
@@ -91,5 +91,37 @@ Summary: What happens when a visitor asks for a quote: which agent gets it, and 
 <li>Add a <strong>Get a quote button</strong> block anywhere. On an agent’s profile it carries that agent’s ID; on any other page, requests are shared out by turns.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>On a page about one kind of coverage, set the button’s <strong>Start the quote with</strong> setting, so that coverage is already ticked on the form. Visitors can still change it. A link does the same: <a href="/get-a-quote/?line=farm-ranch">/get-a-quote/?line=farm-ranch</a>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The quote form and the Get a quote button are custom blocks built with <code>@wordpress/scripts</code>, and the form’s steps run on the Interactivity API, a core WordPress feature. The form posts to a custom REST API route, <code>agent-directory/v1/quote-requests</code>, which checks and cleans every field, picks the agent, builds the lead and hands it to a lead service. Its answer shows what was sent and says nothing was stored. The only thing it writes to the database is the turn order: one WordPress option that maps agent IDs to turn numbers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Campaign credit comes from a small script on every page. It notes the landing page, the outside site that sent the visit and any UTM tags in the browser’s sessionStorage, once per tab, and the form copies them into hidden fields. Distances use the same bundled town centers and the same distance math as the agent finder.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The lead service on this site is a stand-in that checks the lead and returns a receipt; a real build would swap in a connector that posts the same record to the company’s CRM or lead platform over HTTPS.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/Router.php">How the agent is chosen</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/QuoteEndpoint.php">The quote request endpoint</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/LeadService.php">The contract a real lead connector implements</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Leads/Leads.php">How a request travels, and the campaign script</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

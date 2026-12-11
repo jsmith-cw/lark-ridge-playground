@@ -1,0 +1,31 @@
+/**
+ * Agent matches block. The cards, list, notes and "Did you mean" are the
+ * finder block's own styles; this only lays out the section around them.
+ */
+.agent-matches {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--contrast);
+}
+
+.agent-matches__head {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.agent-matches__heading,
+.agent-matches__summary,
+.agent-matches__more {
+	margin: 0;
+}
+
+.agent-matches__summary {
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.agent-matches__more a {
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}

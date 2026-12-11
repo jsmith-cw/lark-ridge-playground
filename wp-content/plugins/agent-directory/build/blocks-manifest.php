@@ -1,6 +1,53 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'agent-matches' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'agent-directory/agent-matches',
+		'version' => '0.1.0',
+		'title' => 'Agent matches',
+		'category' => 'agent-directory',
+		'icon' => 'groups',
+		'description' => 'For the search results page. Shows the agents who match the search words, found the same way as the agent finder, with a link to see them all there. Shows nothing when no agent matches, and nothing on other pages.',
+		'keywords' => array(
+			'agent',
+			'search',
+			'results',
+			'finder'
+		),
+		'textdomain' => 'agent-directory',
+		'attributes' => array(
+			'heading' => array(
+				'type' => 'string',
+				'default' => 'Agents'
+			),
+			'maxAgents' => array(
+				'type' => 'number',
+				'default' => 6
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'multiple' => false,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => array(
+			'agent-directory-finder-style',
+			'file:./style-index.css'
+		),
+		'render' => 'file:./render.php'
+	),
 	'finder' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Site Guides
  * Description:       A Start here page in wp-admin and short task guides, written in the block editor, for people trying the Lark Ridge concept site on their own.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Clockwork
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 
 const FILE    = __FILE__;
 const DIR     = __DIR__;
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 require_once DIR . '/includes/PostType.php';
 require_once DIR . '/includes/Links.php';

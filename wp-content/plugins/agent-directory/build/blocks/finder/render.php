@@ -19,6 +19,7 @@
 use AgentDirectory\Plugin;
 use AgentDirectory\Review\ReviewState;
 use AgentDirectory\Review\ShareView;
+use AgentDirectory\Search\AgentCard;
 use AgentDirectory\Search\Finder;
 
 defined( 'ABSPATH' ) || exit;
@@ -95,59 +96,21 @@ $agent_finder_url = static function ( string $query, ?int $radius = null, ?strin
  * everyone (the same search, with ?line=all when the block has a filter of
  * its own, or without ?line= when only the link set one). Not shown before
  * a search unless the finder lists its agents, so it never sits over nothing.
+ * Not shown for a search that names a line either ("farm and ranch"): the
+ * heading already says which agents these are, and the link would only
+ * repeat the same search.
  */
 $agent_finder_filter = '';
-if ( $agent_finder['lines'] && 'empty' !== $agent_finder['status'] ) {
+if ( $agent_finder['lines'] && 'empty' !== $agent_finder['status'] && 'line' !== $agent_finder['mode'] ) {
 	/* translators: %s: lines of business, such as "farm and ranch". */
 	$agent_finder_filter = sprintf( __( 'Showing agents who write %s insurance.', 'agent-directory' ), $agent_finder['lines_label'] );
 }
 $agent_finder_clear_url = $agent_finder_url( $agent_finder_query, $agent_finder_radius, $agent_finder_page_lines ? 'all' : '' );
 
 /**
- * One agent card.
- */
-$agent_finder_card = static function ( array $item ): string {
-	// Near a place, the distance is the reason; for a name, the matching rule is.
-	$by_place = 'nearby' === $item['match'];
-	$badge    = $by_place ? $item['distance_label'] : $item['why'];
-	$place    = $item['town'];
-	if ( ! $by_place && '' !== $item['distance_label'] ) {
-		$place .= ' · ' . $item['distance_label'];
-	}
-
-	ob_start();
-	?>
-	<li class="agent-card agent-card--<?php echo esc_attr( $item['match'] ); ?>">
-		<h3 class="agent-card__name">
-			<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['name'] ); ?><span class="agent-finder__sr-only">, <?php echo esc_html( $item['town'] ); ?></span></a>
-		</h3>
-		<?php if ( '' !== $badge ) : ?>
-			<p class="agent-card__why"><span class="agent-card__badge"><?php echo esc_html( $badge ); ?></span></p>
-		<?php endif; ?>
-		<p class="agent-card__place"><?php echo esc_html( $place ); ?></p>
-		<?php if ( $item['other_towns'] ) : ?>
-			<p class="agent-card__also">
-				<?php
-				/* translators: %s: comma-separated list of towns. */
-				echo esc_html( sprintf( __( 'Also in %s', 'agent-directory' ), implode( ', ', $item['other_towns'] ) ) );
-				?>
-			</p>
-		<?php endif; ?>
-		<?php if ( '' !== $item['lines'] ) : ?>
-			<p class="agent-card__lines"><span class="agent-finder__sr-only"><?php esc_html_e( 'Lines of business:', 'agent-directory' ); ?> </span><?php echo esc_html( $item['lines'] ); ?></p>
-		<?php endif; ?>
-		<?php if ( '' !== $item['phone_link'] ) : ?>
-			<p class="agent-card__phone"><a href="<?php echo esc_url( $item['phone_link'], array( 'tel' ) ); ?>"><?php echo esc_html( $item['phone'] ); ?></a></p>
-		<?php endif; ?>
-	</li>
-	<?php
-	return (string) ob_get_clean();
-};
-
-/**
  * Agents a filtered name search matched who don't write the line, after the matches.
  */
-$agent_finder_others = static function () use ( $agent_finder, $agent_finder_id, $agent_finder_card ): string {
+$agent_finder_others = static function () use ( $agent_finder, $agent_finder_id ): string {
 	if ( ! $agent_finder['others'] ) {
 		return '';
 	}
@@ -169,7 +132,7 @@ $agent_finder_others = static function () use ( $agent_finder, $agent_finder_id,
 		<ul class="agent-finder__list" role="list">
 			<?php
 			foreach ( $agent_finder['others'] as $agent_finder_item ) {
-				echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+				echo AgentCard::render( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
 			}
 			?>
 		</ul>
@@ -295,7 +258,9 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 			<?php if ( 'departed' === $agent_finder['mode'] || $agent_finder['widened'] || $agent_finder['beyond'] ) : ?>
 				<p class="agent-finder__notice"><?php echo esc_html( $agent_finder['message'] ); ?></p>
 			<?php endif; ?>
-			<?php if ( 'list' === $agent_finder['mode'] ) : ?>
+			<?php if ( 'line' === $agent_finder['mode'] ) : ?>
+				<p class="agent-finder__note"><?php echo esc_html( $agent_finder['message'] ); ?></p>
+			<?php elseif ( 'list' === $agent_finder['mode'] ) : ?>
 				<p class="agent-finder__note"><?php esc_html_e( 'By last name. Search a name, or a town or ZIP code to see who’s nearest.', 'agent-directory' ); ?></p>
 			<?php elseif ( 'name' === $agent_finder['mode'] ) : ?>
 				<p class="agent-finder__note">
@@ -308,13 +273,20 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					);
 					?>
 				</p>
+			<?php elseif ( 'departed' === $agent_finder['mode'] && '' !== $agent_finder['results'][0]['note'] ) : ?>
+				<p class="agent-finder__note">
+					<?php
+					/* translators: %s: agent name. */
+					echo esc_html( sprintf( __( 'Agents who write the same lines as %s come first. Each group is nearest first, measured in a straight line to each agent’s closest office.', 'agent-directory' ), $agent_finder['departed']['name'] ) );
+					?>
+				</p>
 			<?php else : ?>
 				<p class="agent-finder__note"><?php esc_html_e( 'Nearest first, measured in a straight line to each agent’s closest office.', 'agent-directory' ); ?></p>
 			<?php endif; ?>
 			<ol class="agent-finder__list" role="list">
 				<?php
 				foreach ( $agent_finder['results'] as $agent_finder_item ) {
-					echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+					echo AgentCard::render( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
 				}
 				?>
 			</ol>
@@ -326,7 +298,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					<ul class="agent-finder__list agent-finder__list--suggestions" role="list">
 						<?php
 						foreach ( $agent_finder['suggestions'] as $agent_finder_item ) {
-							echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+							echo AgentCard::render( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
 						}
 						?>
 					</ul>
@@ -352,7 +324,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					<ul class="agent-finder__list agent-finder__list--suggestions" role="list">
 						<?php
 						foreach ( $agent_finder['suggestions'] as $agent_finder_item ) {
-							echo $agent_finder_card( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
+							echo AgentCard::render( $agent_finder_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the card template.
 						}
 						?>
 					</ul>

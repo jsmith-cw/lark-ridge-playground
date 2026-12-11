@@ -19,7 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * to Towner". Rows are listed in the order the finder shows them.
  *
  * Some scenarios also check the distance actually searched, the note shown
- * when the search widened, and the departed agent named.
+ * when the search widened, the departed agent named, and which agents are
+ * marked as writing the same lines as that agent.
  *
  * When a scenario changes here, regenerate the tables in the test plan with
  * `wp agents search-check --format=markdown`.
@@ -30,6 +31,9 @@ final class Scenarios {
 	 * @return array<int, array{id: string, area: string, title: string, query: string, radius?: int, lines?: string[], status: string, matches: string[], did_you_mean: string[], also?: array, why: string}>
 	 */
 	public static function all(): array {
+		// Every agent who writes farm and ranch, by last name: what a search for that line lists.
+		$farm_ranch = array( 'Heidi Aaland, Stanley: listed', 'Greg Bauer, Bismarck: listed', 'Justin Berg, Valley City: listed', 'Arlo Bitz, Linton: listed', 'Neil Brandvold, Cando: listed', 'Cassie Dukart, Killdeer: listed', 'Colby Ekre, Williston: listed', 'Joel Fugleberg, Hillsboro: listed', 'Bill Hagen, Jamestown: listed', 'Renee Heinrich, Ellendale: listed', 'Paul Hovde, Langdon: listed', 'Rachel Kessel, Dickinson: listed', 'Dana Krause, Lisbon: listed', 'Brady Lindgren, West Fargo: listed', 'Wade Lorenz, Beach: listed', 'Travis Nelson, Garrison: listed', 'Jill Ness, Cooperstown: listed', 'John Olson, Minot: listed', 'Darla Olstad, Kenmare: listed', 'Karen Ostlie, Rugby: listed', 'Shelby Pfeifer, Bowman: listed', 'Anna Ressler, Casselton: listed', 'Gary Rognlien, Crosby: listed', 'Leah Schaff, Mandan: listed', 'Roger Schlenker, McClusky: listed', 'Peter Sorum, Walhalla: listed', 'Cody Tveit, Watford City: listed', 'Carl Vigen, Grand Forks: listed', 'Marcus Wiese, Oakes: listed', 'Owen Zachmeier, Hettinger: listed' );
+
 		return array(
 			// Exact names.
 			self::make( 'A1', 'Exact names', 'Two agents with the same name', 'John Olson', 'results', array( 'John Olson, Fargo: exact', 'John Olson, Minot: exact' ), array(), 'Both John Olsons are listed with their towns. Nobody lands on the wrong John.' ),
@@ -76,10 +80,12 @@ final class Scenarios {
 			self::make( 'E7', 'Typos ("Did you mean")', 'The start of a town, while it is still being typed', 'Far', 'none', array(), array(), 'Offers a search near Fargo before the visitor finishes typing it.', array( 'alternatives' => array( 'Fargo' ) ) ),
 
 			// Departed agents.
-			self::make( 'F1', 'Departed agents', 'Full name of an agent who has left', 'Dale Kvamme', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'Says Dale Kvamme is no longer with Lark Ridge and lists agents near that agent\'s former office in Harvey. Nobody is within 25 miles, so it widens to 50 and says so. The departed agent never appears in the list.', array( 'mode' => 'departed', 'departed' => 'Dale Kvamme', 'radius' => 50, 'message' => 'Here are agents near Harvey, ND, where their office was. No agents within 25 miles, so we searched within 50 miles.', 'absent' => array( 'Dale Kvamme' ) ) ),
-			self::make( 'F2', 'Departed agents', 'Last name alone', 'Kvamme', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'An exact last name is enough.', array( 'mode' => 'departed', 'departed' => 'Dale Kvamme', 'absent' => array( 'Dale Kvamme' ) ) ),
-			self::make( 'F3', 'Departed agents', 'The start of the name only', 'Kvam', 'none', array(), array(), 'A partial name doesn\'t announce a departure; it takes an exact name or a nickname.', array( 'mode' => 'name' ) ),
-			self::make( 'F4', 'Departed agents', 'The former office\'s ZIP code (where the old profile URL sends visitors)', '58341', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'No active agent within 25 miles of Harvey, so the search widens to 50 miles on its own and says so.', array( 'absent' => array( 'Dale Kvamme' ), 'radius' => 50, 'message' => 'No agents within 25 miles, so we searched within 50 miles.', 'place' => 'Harvey, ND 58341' ) ),
+			self::make( 'F1', 'Departed agents', 'Full name of an agent with no current listing', 'Dale Kvamme', 'results', array( 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby', 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford' ), array(), 'Says there is no current listing for Dale Kvamme and lists agents near that agent\'s former office in Harvey. Nobody is within 25 miles, so it widens to 50 and says so. Karen Ostlie writes all of Dale Kvamme\'s lines (auto, home, farm and ranch), so Karen Ostlie comes first, though farthest away. The departed agent never appears in the list.', array( 'mode' => 'departed', 'departed' => 'Dale Kvamme', 'radius' => 50, 'message' => 'Here are agents near Harvey. No agents within 25 miles, so we searched within 50 miles.', 'absent' => array( 'Dale Kvamme' ) ) ),
+			self::make( 'F2', 'Departed agents', 'Last name alone', 'Kvamme', 'results', array( 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby', 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford' ), array(), 'An exact last name is enough.', array( 'mode' => 'departed', 'departed' => 'Dale Kvamme', 'absent' => array( 'Dale Kvamme' ) ) ),
+			self::make( 'F3', 'Departed agents', 'The start of the name only', 'Kvam', 'none', array(), array(), 'A partial name doesn\'t say there is no current listing; it takes an exact name or a nickname.', array( 'mode' => 'name' ) ),
+			self::make( 'F4', 'Departed agents', 'The former office\'s ZIP code', '58341', 'results', array( 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby' ), array(), 'A plain place search: no active agent within 25 miles of Harvey, so it widens to 50 miles on its own and says so. Nearest first, with no same-lines ranking.', array( 'absent' => array( 'Dale Kvamme' ), 'radius' => 50, 'message' => 'No agents within 25 miles, so we searched within 50 miles.', 'place' => 'Harvey, ND 58341' ) ),
+			self::make( 'F5', 'Departed agents', 'Same lines first, then nearest, within 100 miles', 'Dale Kvamme', 'results', array( 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby', 'Travis Nelson, Garrison: nearby, 69 mi to Garrison', 'Leah Schaff, Mandan: nearby, 79 mi to Mandan', 'Greg Bauer, Bismarck: nearby, 79 mi to Mandan', 'Bill Hagen, Jamestown: nearby, 83 mi to Jamestown', 'Jill Ness, Cooperstown: nearby, 87 mi to Cooperstown', 'Arlo Bitz, Linton: nearby, 88 mi to Napoleon', 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford', 'Kevin Hoff, Velva: nearby, 50 mi to Velva', 'Sarah Lund, Devils Lake: nearby, 55 mi to Devils Lake', 'Neil Brandvold, Cando: nearby, 60 mi to Cando', 'Molly Herr, Washburn: nearby, 61 mi to Washburn', 'John Olson, Minot: nearby, 70 mi to Minot', 'Ingrid Moen, Minot: nearby, 70 mi to Minot', 'Hannah Fjeld, Minot: nearby, 71 mi to Minot', 'Paige Wolden, Bismarck: nearby, 73 mi to Bismarck', 'Ava Kraft, Bismarck: nearby, 73 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 73 mi to Bismarck', 'Derek Stenberg, Minot: nearby, 73 mi to Minot', 'Ruth Langer, Rolla: nearby, 77 mi to Rolla', 'Sarah Lund, Bismarck: nearby, 77 mi to Bismarck', 'Amanda Stroh, Jamestown: nearby, 82 mi to Jamestown', 'Kayla Bachmeier, Beulah: nearby, 85 mi to Hazen', 'Paul Hovde, Langdon: nearby, 99 mi to Langdon' ), array(), 'Every agent within 100 miles of Harvey is listed. The seven who write all of Dale Kvamme\'s lines come first, nearest first; then everyone else, nearest first.', array( 'mode' => 'departed', 'radius' => 100, 'noted' => array( 'Karen Ostlie', 'Travis Nelson', 'Leah Schaff', 'Greg Bauer', 'Bill Hagen', 'Jill Ness', 'Arlo Bitz' ) ), 100 ),
+			self::make( 'F6', 'Departed agents', 'The same-lines note on the result card', 'Dale Kvamme', 'results', array( 'Karen Ostlie, Rugby: nearby, 42 mi to Rugby', 'Roger Schlenker, McClusky: nearby, 31 mi to McClusky', 'Lisa Grenz, Carrington: nearby, 38 mi to New Rockford' ), array(), 'Only Karen Ostlie\'s card says they write the same lines as Dale Kvamme. The answer carries Dale Kvamme\'s lines, so the page and the in-place search show the same thing.', array( 'noted' => array( 'Karen Ostlie' ), 'note' => 'Writes the same lines as Dale Kvamme', 'departed_lines' => array( 'auto', 'home', 'farm-ranch' ) ) ),
 
 			// Places.
 			self::make( 'G1', 'Towns and ZIP codes', 'ZIP code in a city', '58103', 'results', array( 'Kristin Dahl, Fargo: nearby, 0 mi to Fargo', 'John Olson, Fargo: nearby, 0 mi to Fargo', 'Tyler Brekke, Fargo: nearby, 1 mi to Fargo', 'Ben Tollefson, Fargo: nearby, 2 mi to Fargo', 'Erik Solberg, Fargo: nearby, 3 mi to Fargo', 'Brady Lindgren, West Fargo: nearby, 4 mi to West Fargo', 'Maren Haugen, Fargo: nearby, 5 mi to Fargo', 'Anna Ressler, Casselton: nearby, 19 mi to Casselton' ), array(), 'Everyone within 25 miles, nearest first.', array( 'place' => 'Fargo, ND 58103' ) ),
@@ -104,7 +110,17 @@ final class Scenarios {
 			self::make( 'H5', 'Lines of business', 'Two lines: agents who write either', 'Williston', 'results', array( 'Justus Moe, Williston: nearby, 0 mi to Williston' ), array(), 'Crop alone would widen to 100 miles; Justus Moe writes business in Williston, so crop or business stays at 25.', array( 'radius' => 25 ), 0, array( 'crop', 'business' ) ),
 			self::make( 'H6', 'Lines of business', 'A finder set to list its agents, before a search', '', 'results', array( 'Kayla Bachmeier, Beulah: listed', 'Shane Dvorak, Dickinson: listed', 'Nathan Fisk, Bismarck: listed', 'Ava Kraft, Bismarck: listed', 'Jared Lunde, New Town: listed', 'Justus Moe, Williston: listed', 'Aaron Nygaard, Grand Forks: listed', 'John Olson, Fargo: listed', 'Erik Solberg, Fargo: listed', 'Derek Stenberg, Minot: listed', 'Cody Tveit, Watford City: listed' ), array(), 'The Business page: every agent who writes business, by last name, until someone searches.', array( 'list' => true, 'mode' => 'list' ), 0, array( 'business' ) ),
 			self::make( 'H7', 'Lines of business', 'A name only an agent outside the line has', 'Ben', 'none', array(), array(), 'No business agent is named Ben, so it says so and lists Ben Tollefson under "Also matching".', array( 'others' => array( 'Ben Tollefson, Fargo: exact' ) ), 0, array( 'business' ) ),
-			self::make( 'H8', 'Lines of business', 'A departed agent on a line page', 'Dale Kvamme', 'results', array( 'Ava Kraft, Bismarck: nearby, 73 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 73 mi to Bismarck', 'Derek Stenberg, Minot: nearby, 73 mi to Minot', 'Kayla Bachmeier, Beulah: nearby, 85 mi to Hazen' ), array(), 'Says he has left, then lists business agents near his old office, widening to 100 miles.', array( 'departed' => 'Dale Kvamme', 'radius' => 100 ), 0, array( 'business' ) ),
+			self::make( 'H8', 'Lines of business', 'A departed agent on a line page', 'Dale Kvamme', 'results', array( 'Ava Kraft, Bismarck: nearby, 73 mi to Bismarck', 'Nathan Fisk, Bismarck: nearby, 73 mi to Bismarck', 'Derek Stenberg, Minot: nearby, 73 mi to Minot', 'Kayla Bachmeier, Beulah: nearby, 85 mi to Hazen' ), array(), 'Says there is no current listing, then lists business agents near that agent\'s old office, widening to 100 miles. None of them writes farm and ranch, so nobody is marked and the order is by distance.', array( 'departed' => 'Dale Kvamme', 'radius' => 100, 'noted' => array() ), 0, array( 'business' ) ),
+
+			// A search that names a line of business (its label or slug), as on the site search or /farm-and-ranch/ for a visitor who can't see that page.
+			self::make( 'I1', 'Line names', 'A line\'s label', 'Farm and ranch', 'results', $farm_ranch, array(), 'Every agent who writes farm and ranch, by last name, as a finder set to list them would show, with a note that this is a line of business. What /farm-and-ranch/ becomes for a visitor while that page is pending.', array( 'mode' => 'line', 'message' => 'That’s a line of business, so here is every agent who writes it, by last name.' ) ),
+			self::make( 'I2', 'Line names', 'A line\'s slug, as in a ?line= link', 'farm-ranch', 'results', $farm_ranch, array(), 'Read the same as the label.', array( 'mode' => 'line' ) ),
+			self::make( 'I3', 'Line names', 'A one-word line', 'Business', 'results', array( 'Kayla Bachmeier, Beulah: listed', 'Shane Dvorak, Dickinson: listed', 'Nathan Fisk, Bismarck: listed', 'Ava Kraft, Bismarck: listed', 'Jared Lunde, New Town: listed', 'Justus Moe, Williston: listed', 'Aaron Nygaard, Grand Forks: listed', 'John Olson, Fargo: listed', 'Erik Solberg, Fargo: listed', 'Derek Stenberg, Minot: listed', 'Cody Tveit, Watford City: listed' ), array(), 'The same list the Business page shows before a search (H6).', array( 'mode' => 'line' ) ),
+			self::make( 'I4', 'Line names', 'A line named on a page filtered to another line', 'Farm and ranch', 'results', $farm_ranch, array(), 'The line the visitor typed replaces the page\'s own filter (here, business).', array( 'mode' => 'line' ), 0, array( 'business' ) ),
+			self::make( 'I5', 'Line names', 'One word of a line\'s label', 'Farm', 'none', array(), array(), 'Only a whole label or slug is a line. "Farm" is searched as a name, and no agent has it.', array( 'mode' => 'name' ) ),
+			self::make( 'I6', 'Line names', 'A line with more words after it', 'Auto insurance', 'none', array(), array(), 'Not a line name, so it is searched as a name, as before.', array( 'mode' => 'name' ) ),
+			self::make( 'I7', 'Line names', 'A first name that isn\'t a line', 'Bill', 'results', array( 'Bill Hagen, Jamestown: exact' ), array( 'Jill Ness, Cooperstown: close_spelling' ), 'Names are unaffected.', array( 'mode' => 'name' ) ),
+			self::make( 'I8', 'Line names', 'A town that isn\'t a line', 'Center', 'results', array( 'Molly Herr, Washburn: nearby, 18 mi to Washburn', 'Kayla Bachmeier, Beulah: nearby, 20 mi to Hazen' ), array(), 'Towns are unaffected.', array( 'mode' => 'place' ) ),
 		);
 	}
 
@@ -163,6 +179,22 @@ final class Scenarios {
 			}
 			if ( isset( $also['departed'] ) && ( $answer['departed']['name'] ?? '' ) !== $also['departed'] ) {
 				$problems[] = sprintf( 'departed agent "%s", expected "%s"', $answer['departed']['name'] ?? '', $also['departed'] );
+			}
+			if ( isset( $also['noted'] ) ) {
+				$noted = array_column( array_filter( $answer['results'], static fn( $item ) => '' !== $item['note'] ), 'name' );
+				if ( $noted !== $also['noted'] ) {
+					$problems[] = 'same-lines notes on [' . implode( ', ', $noted ) . ']';
+				}
+			}
+			if ( isset( $also['note'] ) ) {
+				foreach ( $answer['results'] as $item ) {
+					if ( '' !== $item['note'] && $also['note'] !== $item['note'] ) {
+						$problems[] = sprintf( '%s note "%s"', $item['name'], $item['note'] );
+					}
+				}
+			}
+			if ( isset( $also['departed_lines'] ) && ( $answer['departed']['lines'] ?? null ) !== $also['departed_lines'] ) {
+				$problems[] = 'departed agent\'s lines were [' . implode( ', ', (array) ( $answer['departed']['lines'] ?? array() ) ) . ']';
 			}
 			if ( isset( $also['message'] ) && $also['message'] !== $answer['message'] ) {
 				$problems[] = sprintf( 'note "%s"', $answer['message'] );
@@ -263,6 +295,26 @@ final class Scenarios {
 			}
 		}
 		$out[] = self::invariant( 'No departed or unpublished agent appears in any result or suggestion', array_unique( $problems ) );
+
+		// 2a. Only a departed agent's name marks agents as writing the same lines; those agents write every one of them and come first.
+		$problems = array();
+		foreach ( $seen as $answer ) {
+			$after_unmarked = false;
+			foreach ( array_merge( $answer['results'], $answer['others'], $answer['suggestions'] ) as $item ) {
+				if ( '' === $item['note'] ) {
+					$after_unmarked = true;
+					continue;
+				}
+				if ( 'departed' !== $answer['mode'] ) {
+					$problems[] = sprintf( '%s is marked for "%s", not a departed agent\'s name', $item['name'], $answer['query'] );
+				} elseif ( $after_unmarked ) {
+					$problems[] = sprintf( '%s is marked but listed after an unmarked agent for "%s"', $item['name'], $answer['query'] );
+				} elseif ( array_diff( $answer['departed']['lines'], $index[ $item['id'] ]['line_slugs'] ?? array() ) ) {
+					$problems[] = sprintf( '%s is marked but doesn\'t write all of %s\'s lines', $item['name'], $answer['departed']['name'] );
+				}
+			}
+		}
+		$out[] = self::invariant( 'Only a search for a departed agent\'s name marks agents who write the same lines, and lists them first', array_unique( $problems ) );
 
 		// 3. Place searches: within the radius searched, nearest first, each agent once,
 		// widened only when the smaller radius found nobody.
@@ -400,6 +452,10 @@ final class Scenarios {
 			if ( ! preg_match( '/agent-finder__filter">.*?href="([^"]+)"/s', $html, $link ) || str_contains( html_entity_decode( $link[1] ), 'line=' ) ) {
 				$problems[] = 'Show all agents on a ?line= link does not drop the filter';
 			}
+			$html = self::render( array(), array( 'q' => 'dale kvamme' ), $finder_page );
+			if ( ! str_contains( $html, 'We couldn’t find a current listing for Dale Kvamme.' ) || ! preg_match( '/class="agent-card__note">Writes the same lines as Dale Kvamme</', $html ) ) {
+				$problems[] = 'a departed agent\'s name does not show the headline and the same-lines note on the page';
+			}
 		}
 		if ( $business ) {
 			$html = self::render( array( 'lines' => array( 'business' ) ), array( 'q' => 'Minot' ), $business );
@@ -432,9 +488,108 @@ final class Scenarios {
 			}
 			wp_delete_post( $draft, true );
 		}
-		$out[] = self::invariant( 'The finder keeps its line filter and the page\'s own address (a draft\'s ?page_id=, a review link) in every search', $problems );
+		$out[] = self::invariant( 'The finder keeps its line filter and the page\'s own address (a draft\'s ?page_id=, a review link) in every search, and shows a departed agent\'s same-lines note', $problems );
+
+		// 8. A line's label or slug, or several joined by "and", lists exactly the agents who write any of them; no other search is read as a line.
+		$problems = array();
+		$named    = array( 'home and auto' => array( 'auto', 'home' ) );
+		foreach ( \AgentDirectory\AgentMeta::LINES as $slug => $label ) {
+			$named[ $label ]              = array( $slug );
+			$named[ strtoupper( $slug ) ] = array( $slug );
+		}
+		foreach ( $named as $query => $lines ) {
+			$answer   = $finder->search( $query );
+			$expected = array_keys( array_filter( $index, static fn( $agent ) => (bool) array_intersect( $lines, $agent['line_slugs'] ) ) );
+			$got      = array_column( $answer['results'], 'id' );
+			sort( $expected );
+			sort( $got );
+			if ( 'line' !== $answer['mode'] || $got !== $expected ) {
+				$problems[] = sprintf( '"%s" was %s with %d of %d agents', $query, $answer['mode'], count( $got ), count( $expected ) );
+			}
+		}
+		foreach ( $seen as $answer ) {
+			if ( 'line' === $answer['mode'] && ! Finder::line_names( $answer['query'] ) ) {
+				$problems[] = sprintf( '"%s" was read as a line', $answer['query'] );
+			}
+		}
+		if ( $finder_page ) {
+			$html = self::render( array(), array( 'q' => 'farm and ranch' ), $finder_page );
+			if ( ! str_contains( $html, '30 agents who write farm and ranch insurance' ) || ! str_contains( $html, 'That’s a line of business' ) || str_contains( $html, 'agent-finder__filter' ) ) {
+				$problems[] = 'the finder page does not show a line name\'s agents with its note (or shows the filter note too)';
+			}
+		}
+		$out[] = self::invariant( 'A search for a line\'s label or slug lists exactly the agents who write it, and nothing else is read as a line', array_unique( $problems ) );
+
+		// 9. Site search (/?s=): the Agent matches block shows the finder's answer, at most its limit, with a link to the finder, and nothing when no agent matches; the main results leave agents out.
+		$problems = array();
+		$html     = self::render_matches( 'minot' );
+		if ( 5 !== substr_count( $html, 'class="agent-card ' ) || ! str_contains( $html, '5 agents within 25 miles of Minot, ND' ) || ! str_contains( $html, 'href="' . esc_url( \AgentDirectory\Plugin::finder_url( 'minot' ) ) . '"' ) ) {
+			$problems[] = '"minot" does not show its 5 agents and the finder link';
+		}
+		$html = self::render_matches( 'farm and ranch' );
+		if ( 6 !== substr_count( $html, 'class="agent-card ' ) || ! str_contains( $html, 'Showing the first 6.' ) ) {
+			$problems[] = '"farm and ranch" does not stop at 6 agents and say so';
+		}
+		if ( 2 !== substr_count( self::render_matches( 'farm and ranch', array( 'maxAgents' => 2 ) ), 'class="agent-card ' ) ) {
+			$problems[] = 'the Show up to setting is not followed';
+		}
+		$html = self::render_matches( 'kvamme' );
+		if ( ! str_contains( $html, 'We couldn’t find a current listing for Dale Kvamme.' ) || str_contains( $html, '>Dale Kvamme<' ) ) {
+			$problems[] = '"kvamme" does not give the no-current-listing answer, or lists that agent';
+		}
+		if ( ! str_contains( self::render_matches( 'jstin' ), 'agent-finder__list--suggestions' ) ) {
+			$problems[] = '"jstin" does not offer Justin Berg';
+		}
+		foreach ( array( 'zzzz', 'quote' ) as $query ) {
+			if ( '' !== trim( self::render_matches( $query ) ) ) {
+				$problems[] = sprintf( '"%s" shows the block with no agent', $query );
+			}
+		}
+		if ( '' !== trim( self::render_matches( 'minot', array(), false ) ) ) {
+			$problems[] = 'the block shows something outside the search results page';
+		}
+		global $wp_the_query;
+		$saved_main   = $wp_the_query;
+		$main         = new \WP_Query();
+		$wp_the_query = $main; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+		$main->query( array( 's' => 'quote' ) );
+		$wp_the_query = $saved_main; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$types        = array_unique( wp_list_pluck( $main->posts, 'post_type' ) );
+		if ( in_array( \AgentDirectory\PostType::NAME, $types, true ) || ! in_array( 'page', $types, true ) ) {
+			$problems[] = sprintf( 'the main search for "quote" returned [%s]', implode( ', ', $types ) );
+		}
+		$out[] = self::invariant( 'Site search shows the finder\'s agents (up to the block\'s limit, linked to the finder) only when it finds one, and the main results leave agents out', $problems );
 
 		return $out;
+	}
+
+	/**
+	 * Renders the Agent matches block as if on the search results page for that search.
+	 *
+	 * @param string $search    The search words.
+	 * @param array  $attrs     Block attributes.
+	 * @param bool   $is_search False to render it as if on another page.
+	 */
+	private static function render_matches( string $search, array $attrs = array(), bool $is_search = true ): string {
+		global $wp_query;
+		$saved = $wp_query;
+
+		$wp_query            = new \WP_Query(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+		$wp_query->is_search = $is_search;
+		$wp_query->set( 's', $search );
+
+		$html = render_block(
+			array(
+				'blockName'    => 'agent-directory/agent-matches',
+				'attrs'        => $attrs,
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+
+		$wp_query = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		return $html;
 	}
 
 	/**

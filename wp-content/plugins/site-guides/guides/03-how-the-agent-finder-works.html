@@ -22,7 +22,7 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Search <strong>Minot</strong>, or a ZIP code such as <strong>58103</strong>. Agents are listed nearest first, with the distance to their office.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Search <strong>Dale Kvamme</strong>. He has left Lark Ridge, so the finder says so and lists the agents nearest his old office.</li>
+<li>Search <strong>Dale Kvamme</strong>. There’s no current listing for them, so the finder says so and lists the agents near their old office in Harvey. Karen Ostlie writes the same lines Dale Kvamme did, so they come first, with a note saying so. Then open <a href="/agents/dale-kvamme/">Dale Kvamme’s old page</a>: it says the same thing, links to that list, and shows no phone number, email, office or quote button.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Open the <a href="/business/">Business insurance page</a>. Its finder starts by listing all the agents who write business insurance. Search <strong>Hettinger</strong>: few business agents are nearby, so the search reaches 100 miles and says so. Then search <strong>John Olson</strong>: the Fargo John Olson writes business and is the match, and the Minot John Olson, who doesn’t, is listed after him under <strong>Also matching</strong>.</li>
 <!-- /wp:list-item --></ol>
@@ -48,7 +48,21 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Typing the start of a town, such as “Far”, offers a search near Fargo before you finish.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
+<li>Typing the name of a line of business, such as “farm and ranch” or “business”, lists every agent who writes it, by last name, and says why. Only the whole name counts: “farm” alone is still searched as a name.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The site’s own search, in the band above the footer, asks the finder too. Matching agents come first, as the same cards, with a link to see them all in the finder. Pages follow. Agent pages are never listed with the pages.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
 <li>Only active agents with a published page are shown.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Two agents with the same name are both listed, each with their town. The second one’s page has the town in its address: <a href="/agents/john-olson-minot/">/agents/john-olson-minot</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>When an agent’s name changes in the agent system, their page gets a new address. WordPress keeps the old one, and it takes visitors to the new page.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>An address that matches no agent, such as <a href="/justin">/justin</a>, opens the finder searching for those words.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search the name of an agent with no current listing, and the finder says it couldn’t find one and shows agents near their old office. Agents who write all of the same lines come first, each with a note saying so. The agent’s old page says the same and links to that list.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>An agent removed from the agent system is treated the same way after the next sync. If more than a fifth of all agents go missing at once, the sync marks nobody and says so, since that more likely means a problem with the agent system.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -72,6 +86,10 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <p>To show only some agents, add the Agent finder block to any page and tick lines under <strong>Which agents</strong>, as the <a href="/home-and-auto/">Home and auto</a> and <a href="/business/">Business</a> pages do. Turn on <strong>List agents before a search</strong> to show them all before anyone types; the setting says how many that is today. Business has it on; Home and auto, where it would list nearly everyone, starts with the search. Or link to the finder with the line in the address: <code>/find-an-agent/?line=farm-ranch</code> (or <code>?line=home,auto</code> for either). The lines are auto, home, farm-ranch, crop, business and life.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:paragraph -->
+<p>On the search results page, the agents come from the <strong>Agent matches</strong> block, in the Search results template (Appearance, Editor, Templates). Select it to change its heading or how many agents it shows before the link to the finder. It shows nothing when no agent matches.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Why it matters</h2>
 <!-- /wp:heading -->
@@ -79,3 +97,39 @@ Summary: The rules the finder follows when someone searches by name, town or ZIP
 <!-- wp:paragraph -->
 <p>Two agents with the same name, an agent everyone calls by a nickname, a name typed from memory: these are the searches that most often send visitors to the wrong agent. Each rule here is written down and tested. A test plan lists dozens of real searches, including every case above, with the exact results expected, and the finder passes all of them.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The finder is custom code: one PHP search service called by the Agent finder block, a public, read-only REST API route (<code>agent-directory/v1/search</code>) and a WP-CLI command (<code>wp agents search</code>), so all three give the same answer. The block is rendered on the server, so a search link shows its results with no JavaScript. With JavaScript, it uses the Interactivity API, a core WordPress feature, to fetch the results for each new search and swap them in, keeping the address up to date.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It searches published agent posts that aren’t marked as departed, using the same values the profile pages show. An agent is departed when the agent system says so, or when a full sync no longer receives their record. Departed agents are kept in a separate list, used only to answer a search for their name. Their page stays up with a normal status, marked noindex and left out of the sitemap, and drops its contact blocks as it renders. Towns and ZIP codes are placed from a bundled file of town centers, which covers the ZIP codes this demo uses. Distances are straight-line miles worked out in PHP, with no map service or API key. Nicknames come from a short built-in list that a filter can extend. The test plan is code too: each scenario is written down with its expected results, and <code>wp agents search-check</code> runs them all.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The agents here come from a stand-in agent system, but the finder reads only what the sync stores, so connecting a real one wouldn’t change it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/Finder.php">The search service and how it reads a search</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/NameMatcher.php">The name matching rules</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/Scenarios.php">The test plan, as data</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/finder/view.js">The in-place search in the browser</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Routing/Departed.php">What a departed agent’s page shows</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Sync/SlugResolver.php">How same-name agents get their page addresses</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

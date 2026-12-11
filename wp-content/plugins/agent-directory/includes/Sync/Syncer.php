@@ -23,25 +23,47 @@ defined( 'ABSPATH' ) || exit;
  *   passed to WordPress on update, so editors' work can't be overwritten.
  * - A rename in the source gives the agent a new slug from the new name; core
  *   keeps the old one in _wp_old_slug, so old links redirect.
- * - Agents missing from the source are left alone and counted.
+ * - An agent missing from the source (the agent system removed their record)
+ *   is counted and marked departed, as if the source had said so. Their
+ *   post is never unpublished or deleted. If their record comes back, the
+ *   next sync makes them active again.
+ * - That step stops itself (see MAX_REMOVED_SHARE) when the source sends no
+ *   agents or would remove too many at once, and the result says why.
  */
 final class Syncer {
 
 	public const LAST_SYNC_OPTION = 'agent_directory_last_sync';
+
+	/**
+	 * The largest share of existing agents one sync may mark departed for
+	 * being missing from the source. A real agent system loses a handful of
+	 * agents at a time; losing more than a fifth at once is far more likely a
+	 * partial or broken response than a real change, and marking them would
+	 * hide their profiles from the finder. Above this, nobody is marked and
+	 * the result says so.
+	 */
+	public const MAX_REMOVED_SHARE = 0.2;
 
 	public function __construct( private readonly AgentSource $source ) {}
 
 	/**
 	 * @param bool $dry_run Work out what would happen without writing anything.
 	 * @param bool $publish Publish new agents instead of creating drafts.
-	 * @return array{time: string, source: string, dry_run: bool, counts: array<string, int>, agents: array[]}
+	 * @return array{time: string, source: string, dry_run: bool, publish: bool, counts: array<string, int>, removal_stopped: string, total: int, agents: array[]}
 	 * @throws \AgentDirectory\Source\SourceException When the source can't be read.
 	 */
 	public function run( bool $dry_run = false, bool $publish = false ): array {
-		$records = $this->source->fetch();
+		/**
+		 * Filters the records a sync receives from the source. For tests: drop
+		 * a record to see what a sync does when the agent system removes one.
+		 *
+		 * @param AgentRecord[] $records Records from the source.
+		 */
+		$records = (array) apply_filters( 'agent_directory_source_records', $this->source->fetch() );
 		usort( $records, static fn( AgentRecord $a, AgentRecord $b ) => strnatcmp( $a->source_id, $b->source_id ) );
 
 		$existing = self::existing_posts();
+		$had      = count( $existing );
 		$taken    = array();
 		foreach ( $existing as $source_id => $post ) {
 			if ( '' !== $post->post_name ) {
@@ -57,6 +79,7 @@ final class Syncer {
 			'unchanged' => 0,
 			'trashed'   => 0,
 			'missing'   => 0,
+			'removed'   => 0,
 		);
 		$rows   = array();
 		// UTC in core's *_gmt format. Not ISO 8601 with a Z: Playground's SQLite layer
@@ -116,14 +139,47 @@ final class Syncer {
 
 		$counts['missing'] = count( $existing );
 
+		// Agents the source no longer sends are marked departed, unless the
+		// response looks wrong. Trashed and already departed agents are left as they are.
+		$removed = array_filter(
+			$existing,
+			static fn( \WP_Post $post ) => 'trash' !== $post->post_status && 'departed' !== get_post_meta( $post->ID, 'agent_status', true )
+		);
+		$stopped = '';
+		if ( $removed && ! $records ) {
+			$stopped = 'empty';
+		} elseif ( $removed && count( $removed ) > $had * self::MAX_REMOVED_SHARE ) {
+			$stopped = 'too_many';
+		}
+		if ( $removed && '' === $stopped ) {
+			foreach ( $removed as $source_id => $post ) {
+				if ( ! $dry_run ) {
+					update_post_meta( $post->ID, 'agent_status', 'departed' );
+					// Forget the record's hash, so if it comes back the next sync rewrites its meta (status included).
+					delete_post_meta( $post->ID, AgentMeta::HASH_KEY );
+				}
+				++$counts['removed'];
+				$rows[] = array(
+					'source_id' => (string) $source_id,
+					'name'      => $post->post_title,
+					'status'    => 'departed',
+					'action'    => 'removed',
+					'slug'      => $post->post_name,
+					'post_id'   => $post->ID,
+				);
+			}
+		}
+
 		$result = array(
-			'time'    => $now,
-			'source'  => $this->source->label(),
-			'dry_run' => $dry_run,
-			'publish' => $publish,
-			'counts'  => $counts,
-			'total'   => count( $records ),
-			'agents'  => $rows,
+			'time'            => $now,
+			'source'          => $this->source->label(),
+			'dry_run'         => $dry_run,
+			'publish'         => $publish,
+			'counts'          => $counts,
+			// Why agents missing from the source were not marked departed: '' (they were, or none were missing), 'empty' or 'too_many'.
+			'removal_stopped' => $stopped,
+			'total'           => count( $records ),
+			'agents'          => $rows,
 		);
 
 		if ( ! $dry_run ) {
@@ -132,6 +188,27 @@ final class Syncer {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Why a sync didn't mark agents missing from the source departed, in
+	 * words for the Sync page and `wp agents sync`, or '' when it did.
+	 *
+	 * @param array $result A run() result, or the last sync option.
+	 */
+	public static function removal_note( array $result ): string {
+		switch ( $result['removal_stopped'] ?? '' ) {
+			case 'empty':
+				return __( 'The agent system sent no agents, so nobody was marked departed. Check the agent system, then sync again.', 'agent-directory' );
+			case 'too_many':
+				return sprintf(
+					/* translators: 1: number of agents, 2: percentage. */
+					__( '%1$d agents are in WordPress but not in the agent system, more than %2$d%% of all agents, so nobody was marked departed. Check the agent system, then sync again.', 'agent-directory' ),
+					$result['counts']['missing'],
+					(int) round( self::MAX_REMOVED_SHARE * 100 )
+				);
+		}
+		return '';
 	}
 
 	/**

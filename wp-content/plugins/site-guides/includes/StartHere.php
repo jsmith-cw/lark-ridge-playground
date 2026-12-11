@@ -131,6 +131,12 @@ final class StartHere {
 								<a class="button" href="<?php echo esc_url( Reader::url( $guide ) ); ?>">
 									<?php esc_html_e( 'Read the guide', 'site-guides' ); ?><span class="screen-reader-text">: <?php echo esc_html( get_the_title( $guide ) ); ?></span>
 								</a>
+								<?php // Only for guides that have the section, so an edited guide never gets a dead link. ?>
+								<?php if ( str_contains( $guide->post_content, 'id="for-developers"' ) ) : ?>
+									<a class="button" href="<?php echo esc_url( Reader::url( $guide ) . '#for-developers' ); ?>">
+										<?php esc_html_e( 'For developers', 'site-guides' ); ?><span class="screen-reader-text">: <?php echo esc_html( get_the_title( $guide ) ); ?></span>
+									</a>
+								<?php endif; ?>
 							<?php endif; ?>
 						</p>
 					</li>

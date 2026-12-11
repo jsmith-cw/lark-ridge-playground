@@ -47,3 +47,35 @@ Summary: Leave notes for a reviewer, mark a page ready, share a review link, and
 <!-- wp:paragraph -->
 <p>Approvals and an audit trail come from WordPress itself: notes keep the conversation on the page, the review status shows where each page stands, and revisions record every change. Nothing needs a separate tool.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Review is built on core WordPress. Notes are core’s block comments, added in WordPress 6.9: each note is stored as a comment of type “note” on the page, and the block it belongs to keeps the note’s ID in its own markup. Revisions are core too, with who saved each one and when. Ready for review is core’s Pending status under a plainer name, so the page stays off the live site and shows in the Pages list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A small layer of custom code adds the Review panel, a record of who marked the page ready and when (a status change alone makes no revision), and the review link. Both are stored as protected post meta on the page. The link is the home address with a random key. It shows that one draft through the normal theme, tells search engines not to index it, isn’t cached, and stops working after 14 days or when the page is published.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the demo, reviewers are ordinary Editor accounts, because Editor is the smallest core role that can leave notes on someone else’s page; a real build would give reviewers a role that can comment but not publish.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Review/Review.php">How review builds on core</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Review/ReviewState.php">Where review details are stored</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Review/ShareView.php">The review link</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/review/index.js">The Review panel</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

@@ -77,3 +77,35 @@ Summary: What a sync changes, what it never touches, and how to start over befor
 <!-- wp:paragraph -->
 <p>The Sync page explains each part as you use it. Developers can run the same sync from the command line with <code>wp agents sync</code>.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The sync is custom PHP in the site’s Agent Directory plugin, built on core WordPress features. Each agent is a post in a custom post type, <code>agent</code>. The details the agent system owns are stored as registered post meta, which the REST API shows with typed schemas but won’t let anyone write. The preview table on the Sync page uses the DataViews component from the WordPress packages, and <code>wp agents sync</code> is a WP-CLI command that runs the same code as the button.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Agents are matched by their agent system ID, never by name. A new agent becomes a draft post with starter blocks. For an agent already on the site, only the synced meta, title and address are updated: post content is never sent on update, so your team’s work can’t be overwritten. After a rename, core WordPress keeps the old address so old links redirect.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>On this site the agent system is a stand-in, a bundled JSON file shaped like a service response, so nothing leaves the site; a real build would plug in a connector that calls the agent system’s API through the same small interface, and nothing else would change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Sync/Syncer.php">The sync and its rules</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Source/AgentSource.php">The contract a real agent system connector implements</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Source/MockAgentSource.php">The stand-in agent system</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/CLI/AgentsCommand.php">The wp agents command</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

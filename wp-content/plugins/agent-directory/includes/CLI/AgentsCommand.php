@@ -68,7 +68,7 @@ final class AgentsCommand {
 		$c = $result['counts'];
 		WP_CLI::success(
 			sprintf(
-				'%s%d agents from "%s": %d created (%s), %d updated, %d renamed, %d unchanged, %d skipped in trash, %d in WordPress but not in the source.',
+				'%s%d agents from "%s": %d created (%s), %d updated, %d renamed, %d unchanged, %d skipped in trash, %d in WordPress but not in the source (%d marked departed).',
 				$dry_run ? '[dry run] ' : '',
 				$result['total'],
 				$result['source'],
@@ -78,9 +78,13 @@ final class AgentsCommand {
 				$c['renamed'],
 				$c['unchanged'],
 				$c['trashed'],
-				$c['missing']
+				$c['missing'],
+				$c['removed']
 			)
 		);
+		if ( '' !== Syncer::removal_note( $result ) ) {
+			WP_CLI::warning( Syncer::removal_note( $result ) );
+		}
 	}
 
 	/**

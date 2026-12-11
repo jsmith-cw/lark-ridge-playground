@@ -1,6 +1,6 @@
 <?php
 /**
- * Wires the finder's search to WordPress: REST, WP-CLI, robots and caching.
+ * Wires the finder's search to WordPress: REST, WP-CLI, robots, caching, and the site search.
  *
  * @package AgentDirectory
  */
@@ -18,6 +18,7 @@ final class Hooks {
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
 		add_filter( 'wp_robots', array( self::class, 'noindex_searches' ) );
 		add_action( 'template_redirect', array( self::class, 'no_cache_finder_pages' ) );
+		add_action( 'pre_get_posts', array( self::class, 'site_search_without_agents' ) );
 		// Fired by `wp agents setup-pages`: put the finder block on the Find an agent page.
 		add_action( 'agent_directory_setup_pages', array( FinderPage::class, 'setup' ), 10, 0 );
 		// And the Home and auto and Business pages, each with a filtered finder.
@@ -116,5 +117,33 @@ final class Hooks {
 		if ( is_singular() && has_block( 'agent-directory/finder', get_queried_object_id() ) ) {
 			nocache_headers();
 		}
+		// Site search results too: their Agent matches section changes after a
+		// sync, which purges nothing, and Pantheon's default would keep a
+		// search for a week, with an agent who has since left.
+		if ( is_search() ) {
+			nocache_headers();
+		}
+	}
+
+	/**
+	 * The site's search results (/?s=) leave agents out of the main list.
+	 * The search template's Agent matches block lists them instead, found
+	 * by the finder's rules: core search matches words in a profile's stored
+	 * content (so "quote" finds every agent) and not its towns or ZIP codes.
+	 * Front end only; a search that asks for a post type keeps it.
+	 *
+	 * @param \WP_Query $query The query about to run.
+	 */
+	public static function site_search_without_agents( \WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+			return;
+		}
+		$type = $query->get( 'post_type' );
+		if ( '' !== $type && 'any' !== $type ) {
+			return;
+		}
+		$types = get_post_types( array( 'exclude_from_search' => false ) );
+		unset( $types[ \AgentDirectory\PostType::NAME ] );
+		$query->set( 'post_type', array_values( $types ) );
 	}
 }

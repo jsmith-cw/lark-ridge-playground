@@ -249,6 +249,9 @@ final class SyncPage {
 					?>
 				</p></div>
 			<?php endif; ?>
+			<?php if ( isset( $_GET['synced'] ) && is_array( $last ) && '' !== Syncer::removal_note( $last ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
+				<div class="notice notice-warning"><p><?php echo esc_html( Syncer::removal_note( $last ) ); ?></p></div>
+			<?php endif; ?>
 			<?php if ( isset( $_GET['reset'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
 				<div class="notice notice-success is-dismissible"><p>
 					<?php
@@ -301,9 +304,13 @@ final class SyncPage {
 								__( 'Updated', 'agent-directory' )         => (string) ( $last['counts']['updated'] + $last['counts']['renamed'] ),
 								__( 'Up to date', 'agent-directory' )      => (string) $last['counts']['unchanged'],
 								__( 'In WordPress, not in the agent system', 'agent-directory' ) => (string) $last['counts']['missing'],
+								__( 'Marked departed (not in the agent system)', 'agent-directory' ) => (string) ( $last['counts']['removed'] ?? 0 ),
 							)
 						);
 						?>
+						<?php if ( '' !== Syncer::removal_note( $last ) ) : ?>
+							<p><?php echo esc_html( Syncer::removal_note( $last ) ); ?></p>
+						<?php endif; ?>
 					<?php else : ?>
 						<p><?php esc_html_e( 'No sync has run yet.', 'agent-directory' ); ?></p>
 					<?php endif; ?>

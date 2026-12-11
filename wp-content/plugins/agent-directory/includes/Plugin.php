@@ -48,6 +48,8 @@ final class Plugin {
 		Leads\Leads::register();
 		// Review flow: Notes on agents, Ready for review, review links, `wp agents seed-review`.
 		Review\Review::register();
+		// Meta descriptions, and structured data on agent profiles.
+		Seo\Head::register();
 	}
 
 	/**

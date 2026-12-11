@@ -45,3 +45,31 @@ Summary: Put a picture of your own on a page, crop it in the editor, and describ
 <!-- wp:paragraph -->
 <p>Marketers can place, frame and describe a picture in one place, without a photo editor or a developer. Every upload also lands in the shared Media Library, so the team reuses the same approved pictures instead of hunting through folders and inboxes.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Image block, the Media Library and the crop tool are all core WordPress, with no custom code. Each picture is stored as an attachment in the database, with its file in the uploads folder and its alternative text saved alongside, and the Image block on the page points at it by ID. Cropping saves a new attachment and leaves the original alone. On upload, core makes smaller copies; when a page is shown, it lists those sizes on each image so the browser can pick the one it needs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The only custom part is the sample photos. A setup command in the site guides plugin reads a list of photos, with a title, alt text and credit for each, and adds each one to the Media Library once through core’s own upload code, so it gets the same smaller copies as an upload. After that it leaves them alone, so edits to their alt text or captions are kept. Where a photo’s license asks for credit, the credit is its caption.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The sample photos are openly licensed pictures added so people trying the demo have something to place; a real build would use the team’s own approved photos instead.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/site-guides/includes/Photos.php">How the sample photos are added</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/site-guides/sample-photos/photos.json">The list of sample photos and their credits</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

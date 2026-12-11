@@ -67,3 +67,39 @@ Summary: Start from a ready-made layout, pick a hero style, add sections, and sw
 <!-- wp:paragraph -->
 <p>Every section explains itself: hover over one in the inserter to read what it’s for and where it works best.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Almost all of this is core WordPress. The starter layouts and sections are block patterns in the theme, filed under two pattern categories, Lark Ridge pages and Lark Ridge sections. Each section is locked to content-only editing, so the words change but the layout holds. The four hero looks are block styles on core’s Cover block, and their CSS loads only on pages that use one. Colors, type and spacing are theme.json presets. Kitchen Table is the theme’s own theme.json; Section Line and County Road are theme.json style variations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The custom code is small: a short editor script switches a new page to the Landing page template when you pick a starter, so the hero’s heading is the page’s only main heading.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A page you build is saved as ordinary block markup in the page’s content, and its hero style is a class name on the Cover block. The look you pick under Styles is saved in the database as the site’s global styles, so the theme’s files never change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The Lark Ridge design is a placeholder for this concept; a real build would put the brand’s own colors, type and layouts into the same files.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/patterns/page-product-landing.php">A starter layout</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/functions.php">The hero styles and pattern categories</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/theme.json">The design settings</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/styles/county-road.json">One of the alternate looks</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

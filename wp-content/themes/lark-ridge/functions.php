@@ -13,7 +13,7 @@ namespace LarkRidge;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.3';
+const VERSION = '0.2.4';
 
 /**
  * Theme supports and the shared stylesheet for front end and editor.
@@ -28,6 +28,17 @@ function setup(): void {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
+
+/**
+ * No users sitemap: author archives aren't part of this site, and the list
+ * would publish login names.
+ */
+add_filter(
+	'wp_sitemaps_add_provider',
+	static fn( $provider, $name ) => 'users' === $name ? false : $provider,
+	10,
+	2
+);
 
 /**
  * Front-end stylesheet (the editor gets the same file through add_editor_style).

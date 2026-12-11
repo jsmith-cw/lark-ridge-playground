@@ -25,7 +25,13 @@ defined( 'ABSPATH' ) || exit;
  * 3. A town name, with or without the state: agents near the town's
  *    center. A town name wins over a name search; no agent's first or last
  *    name is also a town in the demo data.
- * 4. Anything else is a name, matched by NameMatcher's rules. "Olson, John"
+ * 4. The name of a line of business the finder knows, as its label or its
+ *    slug ("farm and ranch", "farm-ranch", "business"), or several joined
+ *    by "and" or "or" ("home and auto"): every agent who writes any of
+ *    them, by last name, like a finder set to list its agents with that
+ *    line, and a note saying why. It replaces the finder's own line filter.
+ *    No other words are read as lines: "farm" alone is still a name.
+ * 5. Anything else is a name, matched by NameMatcher's rules. "Olson, John"
  *    is read as "John Olson". If the name alone has no possible match and it
  *    ends in a town ("john olson minot"), the town is used to sort by distance.
  *
@@ -46,8 +52,10 @@ defined( 'ABSPATH' ) || exit;
  * so someone looking for their own agent still finds them.
  *
  * A name with no active match that names a departed agent (exactly or by
- * nickname) says the agent is no longer with Lark Ridge and lists agents
- * near that agent's former primary office, as the departed profile URL does.
+ * nickname) says there is no current listing for them and lists agents near
+ * that agent's former primary office, agents who write all of the departed
+ * agent's lines first (each marked with a note), then by distance. The
+ * departed profile's finder link lands on this same answer.
  *
  * Results are complete: nothing is cut off or paged.
  */
@@ -65,7 +73,7 @@ final class Finder {
 	/**
 	 * @param array<int, array> $agents   Searchable agents, from AgentIndex::all().
 	 * @param Places            $places   Towns and ZIP codes.
-	 * @param array<int, array> $departed Departed agents, from AgentIndex::departed(), only to explain that they have left.
+	 * @param array<int, array> $departed Departed agents, from AgentIndex::departed(), only to say there is no current listing for them.
 	 */
 	public function __construct( private array $agents, private Places $places, private array $departed = array() ) {}
 
@@ -184,7 +192,70 @@ final class Finder {
 			return $this->near( $answer, $town, $radius );
 		}
 
+		$named = self::line_names( $query );
+		if ( $named ) {
+			return $this->by_line( $answer, $named );
+		}
+
 		return $this->by_name( $answer, $name_query );
+	}
+
+	/**
+	 * The lines of business a search names, or none. Each line counts by its
+	 * label or its slug, read like any search (so "Farm and ranch" and
+	 * "farm-ranch" both work), and several may be joined by "and" or "or".
+	 * Any other word means it isn't a line name.
+	 *
+	 * @return string[] Slugs, in AgentMeta::LINES order.
+	 */
+	public static function line_names( string $query ): array {
+		$forms = array();
+		foreach ( AgentMeta::LINES as $slug => $label ) {
+			$forms[ Text::normalize( $label ) ] = $slug;
+			$forms[ Text::normalize( $slug ) ]  = $slug;
+		}
+		// Longest first, so "farm and ranch" is one line, not "farm", "and", "ranch".
+		uksort( $forms, static fn( $a, $b ) => strlen( $b ) <=> strlen( $a ) );
+
+		$rest  = Text::normalize( $query );
+		$named = array();
+		while ( '' !== $rest ) {
+			$found = null;
+			foreach ( $forms as $form => $slug ) {
+				if ( $rest === $form || str_starts_with( $rest, $form . ' ' ) ) {
+					$found = $form;
+					break;
+				}
+			}
+			if ( null === $found ) {
+				return array();
+			}
+			$named[] = $forms[ $found ];
+			$rest    = ltrim( substr( $rest, strlen( $found ) ) );
+			if ( '' !== $rest ) {
+				$rest = (string) preg_replace( '/^(?:and|or) /', '', $rest );
+			}
+		}
+		return self::lines( $named );
+	}
+
+	/**
+	 * Every agent who writes the lines a search named, by last name, with a note saying why.
+	 *
+	 * @param string[] $lines Slugs from line_names().
+	 */
+	private function by_line( array $answer, array $lines ): array {
+		$answer['lines']       = $lines;
+		$answer['lines_label'] = self::lines_label( $lines );
+		$answer                = $this->listing( $answer );
+		$answer['mode']        = 'line';
+		$answer['message']     = _n(
+			'That’s a line of business, so here is every agent who writes it, by last name.',
+			'Those are lines of business, so here is every agent who writes one of them, by last name.',
+			count( $lines ),
+			'agent-directory'
+		);
+		return $answer;
 	}
 
 	/**
@@ -368,7 +439,8 @@ final class Finder {
 	}
 
 	/**
-	 * "Dale Kvamme is no longer with Lark Ridge Insurance", then agents near that agent's former office.
+	 * "We couldn’t find a current listing for Dale Kvamme", then agents near
+	 * that agent's former office, those who write all of the same lines first.
 	 */
 	private function departed( array $answer, array $agent ): ?array {
 		$office = $agent['offices'][0] ?? null;
@@ -387,23 +459,39 @@ final class Finder {
 
 		$answer['mode']     = 'departed';
 		$answer['departed'] = array(
-			'name'      => $agent['name'],
-			'source_id' => $agent['source_id'],
-			'town'      => $place['label'],
-			'zip'       => $place['zip'],
+			'name'        => $agent['name'],
+			'source_id'   => $agent['source_id'],
+			'town'        => $place['label'],
+			'zip'         => $place['zip'],
+			'lines'       => $agent['line_slugs'],
+			'lines_label' => $agent['lines'],
 		);
 		/* translators: %s: agent name. */
-		$answer['summary'] = sprintf( __( '%s is no longer with Lark Ridge Insurance.', 'agent-directory' ), $agent['name'] );
+		$answer['summary'] = sprintf( __( 'We couldn’t find a current listing for %s.', 'agent-directory' ), $agent['name'] );
 
+		// Agents who write every line the departed agent wrote first, then by distance as before (usort is stable).
+		if ( $agent['line_slugs'] && $answer['results'] ) {
+			$writes = array_column( $this->agents, 'line_slugs', 'id' );
+			foreach ( $answer['results'] as &$item ) {
+				if ( ! array_diff( $agent['line_slugs'], $writes[ $item['id'] ] ?? array() ) ) {
+					/* translators: %s: agent name. */
+					$item['note'] = sprintf( __( 'Writes the same lines as %s', 'agent-directory' ), $agent['name'] );
+				}
+			}
+			unset( $item );
+			usort( $answer['results'], static fn( $a, $b ) => ( '' === $a['note'] ) <=> ( '' === $b['note'] ) );
+		}
+
+		$town = '' !== $office['city'] ? $office['city'] : $place['label'];
 		if ( $answer['results'] ) {
 			/* translators: %s: town. */
-			$lines = array( sprintf( __( 'Here are agents near %s, where their office was.', 'agent-directory' ), $place['label'] ) );
+			$lines = array( sprintf( __( 'Here are agents near %s.', 'agent-directory' ), $town ) );
 			if ( $answer['widened'] ) {
 				$lines[] = $answer['message']; // The widened note from near().
 			}
 		} else {
 			/* translators: 1: miles, 2: town. */
-			$lines = array( sprintf( __( 'We found no agents within %1$d miles of %2$s, where their office was.', 'agent-directory' ), $answer['radius'], $place['label'] ) );
+			$lines = array( sprintf( __( 'We found no agents within %1$d miles of %2$s.', 'agent-directory' ), $answer['radius'], $town ) );
 		}
 		$answer['message'] = implode( ' ', $lines );
 		return $answer;
@@ -427,7 +515,7 @@ final class Finder {
 		}
 
 		if ( ! self::has_possible( $items ) ) {
-			// No active agent by that name, but a departed one: say so and show who is near their office.
+			// No active agent by that name, but a departed one: say there's no current listing and show who is near their office.
 			$gone = $this->departed_match( $words );
 			if ( null !== $gone ) {
 				$departed = $this->departed( $answer, $gone );
@@ -603,6 +691,7 @@ final class Finder {
 			'group'          => '',
 			'match'          => '',
 			'why'            => '',
+			'note'           => '', // "Writes the same lines as ...", only after a departed agent's name.
 			'town'           => $nearest ? trim( $nearest['city'] . ', ' . $nearest['state'], ', ' ) : '',
 			'primary_town'   => $offices ? $offices[0]['city'] : '',
 			'office'         => $nearest['label'] ?? '',

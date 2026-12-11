@@ -57,3 +57,41 @@ Summary: Which parts of a profile come from the agent system, and how to add a p
 <!-- wp:paragraph -->
 <p>Every block on a profile explains itself. Open the inserter, look in the <strong>Agent profile</strong> category, and select a block to read what it’s for.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The locked section uses block bindings, a core WordPress feature that fills a block from a data source instead of from what was typed. The name, towns, phone and email are core heading, paragraph and button blocks bound to a custom source, labeled “From agent system”, that reads the agent’s synced post meta. One PHP function turns that meta into the text visitors see. The front end calls it while rendering, and the editor gets the same text from a read-only field in the REST API, so the two always agree. The source can’t save values, so core shows the bound blocks as read-only, and the groups around them are locked so nothing can be added or removed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Everything you add is saved in post content, which the sync never writes after it creates the profile. The promotion, rating, team and office map blocks are custom blocks built with <code>@wordpress/scripts</code>. The office map draws a simple outline from latitude and longitude, with no map tiles, API key or outside request.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For search engines, each profile also describes itself as structured data (schema.org JSON-LD in the page’s head): one insurance agency for each office, with its address, phone and map position, and the agent as a person who works there. A short description for search results is written from the agent’s towns and lines of business. Both are built from the same synced data the page shows, so they can’t disagree with it, and neither is printed for an agent with no current listing. The rating is left out of the structured data, because search engines don’t show stars that a business publishes about itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The ratings are a stand-in read from a bundled sample file; a real build would fetch them from the ratings provider’s API on a schedule and cache them, and pages would still read only the cache.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Sync/ProfileContent.php">The blocks a new profile starts with</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Bindings/AgentData.php">The block bindings source</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/editor/index.js">The editor side of the bindings</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/AgentMeta.php">The synced fields and their read-only REST schemas</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Seo/AgentGraph.php">The structured data for search engines</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

@@ -75,3 +75,33 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- wp:paragraph -->
 <p>Everyone on the team gets the same safe, one-click choices, whatever their comfort with the editor. Someone more experienced can still open a section and change it deeply, or save a new one for everyone else to use. The sets are ordinary WordPress pattern categories, so nothing here is a separate system to learn or maintain.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The box is a custom block from a small plugin, Section Sets, built with @wordpress/scripts. What it offers is core. A set is an ordinary pattern category, declared as a set with one filter, and a section is an ordinary block pattern. The theme’s sections join a set through the Categories line in their pattern file. Yours join when you pick the category in Create pattern: core saves the pattern in the database and the pick as a pattern category term, so the plugin keeps no list of its own. A synced section is placed as a reference to the shared pattern, as core’s inserter does.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Each set becomes a variation of the block, so the inserter offers it by name. The Previous and Next buttons recognize a placed section the way core’s Change design does, by the pattern name and categories core saves on it. In the page’s content, the box is a single block comment that saves no markup, so the live page prints nothing for it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The sections offered here are samples written for Lark Ridge; a real build would file its own sections in the same categories, with no change to the plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/README.md">How section sets work</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/includes/Sets.php">How a set is declared</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/src/picker/shuffle.js">The Previous and Next buttons</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
