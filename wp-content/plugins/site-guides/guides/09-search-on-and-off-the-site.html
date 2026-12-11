@@ -1,0 +1,137 @@
+<!--
+Title: How search works, on and off the site
+Summary: What happens when a visitor searches the site, and what the site already does so search engines, and the AI answers built on them, find the right agent.
+-->
+<!-- wp:paragraph -->
+<p>People find an agent two ways: by searching this site, or by searching the web. This guide covers what the site does for both today. It’s a concept, so the last section says what a real build would add.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Try it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Scroll to the bottom of any page and search <a href="/?s=minot">Minot</a> in the <strong>Looking for something?</strong> band. The agents near Minot come first, as the same cards the agent finder shows, then any pages that match.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Search <a href="/?s=john+olson">John Olson</a>, then <a href="/?s=farm+and+ranch">farm and ranch</a>. Both John Olsons are listed, each with their town. A line of business lists every agent who writes it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open <a href="/agents/karen-ostlie/">Karen Ostlie’s page</a> and view its source (in most browsers, right-click and choose <strong>View Page Source</strong>). Near the top is a short description for search results, and a block of structured data that describes each of Karen’s three offices.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">On the site</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Site search asks the agent finder.</strong> A town, a ZIP code, an agent’s name or nickname, or a line of business finds agents the same way the finder does, nearest first, with a link to see them all in the finder. Pages that mention the words follow.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>It never guesses.</strong> A search stays a search: it isn’t sent straight to an agent, because everyday words can look like names or towns.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Agent pages are listed only as agents,</strong> so an agent with no current listing never shows up as a page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Your team controls the layout.</strong> The results page is the Search results template (Appearance, Editor, Templates), and the search band is part of the footer.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Off the site</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Each agent describes their offices to search engines.</strong> Every current agent’s page carries structured data: each office as an insurance agency, with its address, phone and map position, and the agent as a person who works there. It’s built from the same data as the page, so the two always agree.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Each agent page has its own description</strong> for search results, written from the agent’s towns and lines of business.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Clean, lasting addresses.</strong> Every agent lives at /agents/ and their name. If an agent’s name changes, the old address takes visitors to the new one. An address under /agents/ that matches no agent opens the finder instead of an error.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Search engines are told what to skip.</strong> The site map lists pages and current agents only. Finder searches, review links and agents with no current listing are marked so search engines leave them out.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Fast, plain pages.</strong> Pages are built on the server, so the words are there without waiting for scripts. Each page has one main heading, and the site uses the system’s own fonts, so there’s nothing extra to download.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">AI answers and voice</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The AI answers in search results draw on the same pages search engines already index, so what helps search helps them: clear pages, accurate facts and the structured data above. No special file or markup is needed for them. For questions like “an insurance agent near me”, spoken or typed, the business listing for each office matters as much as the website, so keeping those listings in step with the agent system is part of the work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a real build would add</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A look at what your visitors actually search for, to tune results and find gaps.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A hosted search service, if the site will hold many documents, forms or articles to search.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Descriptions for every page, and your company’s details (logo and social profiles) for search engines.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A routine that keeps each office’s business listing in step with the agent system.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Site search uses core WordPress search for pages, with agents taken out of the main query. A custom server-rendered block, Agent matches, sits in the Search results template and runs the agent finder’s own search service on the search words, so the finder, its REST route, WP-CLI and site search all give the same answer. Search pages aren’t cached, because agent results change after a sync.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The structured data is schema.org JSON-LD printed in the page head: an InsuranceAgency for each office and a Person for the agent, read from the synced agent data the page itself renders from. It leaves out ratings (search engines don’t show stars a business publishes about itself) and opening hours (the hours are free text in the demo data). The site map is core’s, with agents who have no current listing and the users list left out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/agent-matches/render.php">The Agent matches block</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/templates/search.html">The Search results template</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/Hooks.php">Search hooks: agents out of page results, no caching, noindex</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Seo/AgentGraph.php">The structured data for each agent</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
