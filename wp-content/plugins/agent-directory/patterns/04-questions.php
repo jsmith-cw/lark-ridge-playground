@@ -24,8 +24,8 @@ $question = static function ( string $q, string $a ): string {
 <!-- /wp:accordion-item -->';
 };
 ?>
-<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Questions for this agent', 'agent-directory' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"name":"<?php esc_attr_e( 'Questions for this agent', 'agent-directory' ); ?>"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Questions people ask us', 'agent-directory' ); ?></h2>
 <!-- /wp:heading -->
 

@@ -27,10 +27,9 @@ defined( 'ABSPATH' ) || exit;
  * core offers to swap a pattern for another one from the same category.
  *
  * The category is also a section set (the Section Sets plugin): the "Add to
- * this profile" box and the Previous and Next section buttons offer it, along
- * with any pattern a content manager files under Profile sections in the Site
- * Editor. Keep the slug: placed sections have it saved in their markup, and
- * the buttons find their set by it.
+ * this profile" box offers it, along with any pattern a content manager files
+ * under Profile sections in the Site Editor. Keep the slug: placed sections
+ * have it saved in their markup.
  */
 final class ProfileSections {
 

@@ -1,6 +1,6 @@
 <!--
 Title: Add a section with one click
-Summary: Use the Add a section box to drop in a ready-made section, flip through the others in place, and add your own section to the box.
+Summary: Use the Add a section box to drop in a ready-made section, and add your own section to the box.
 -->
 <!-- wp:paragraph -->
 <p>Agent profiles and the starter landing pages end with a box of ready-made sections. Click one and it lands on the page, already designed. Each box offers one set of sections: <strong>Profile sections</strong> on agent profiles, <strong>Lark Ridge sections</strong> on landing pages. The box shows only in the editor, never on the live page.</p>
@@ -16,9 +16,9 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Click <strong>Quick facts</strong>. It lands just above the box, and the box stays put for the next one. <strong>Licensed for</strong> already shows Karen’s lines of business from the agent system.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Click the new section once to select it. Its toolbar has two arrows, <strong>Previous section</strong> and <strong>Next section</strong>; hover over one to see which section it shows. Click the right arrow a few times: the section swaps in place for What we help with, then Client stories, at full size on the page.</li>
+<li>Change its words right on the page. Click <strong>What we help with</strong> too: each section you click lands above the box, in the order you click them.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Stop on the one you want and change its words right on the page. Swapping replaces the section and the words in it, so choose before you write. If you swap by mistake, <strong>Undo</strong> brings your words back.</li>
+<li>Changed your mind about one? Select it, open the <strong>Options</strong> menu (the three dots in its toolbar) and choose <strong>Delete</strong>, or press <strong>Undo</strong> right after placing it. Then click a different one in the box.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>On a landing page, the box is at the end of the page and called <strong>Add a section</strong>. Start one from <a href="/wp-admin/post-new.php?post_type=page">Pages &gt; Add Page</a> and a starter layout, then try it the same way.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
@@ -44,7 +44,7 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Decide on <strong>Synced</strong>. Turn it off and every page gets its own copy to change freely. Leave it on and every page shares one copy: change it once and it changes everywhere. Then press <strong>Add</strong>.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Open another profile. Your section is in the box, after the built-in ones, and the arrows include it. A synced section says <strong>(synced)</strong> after its name.</li>
+<li>Open another profile. Your section is in the box, after the built-in ones. A synced section says <strong>(synced)</strong> after its name.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
@@ -84,7 +84,7 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>The drop button in a section’s toolbar changes its colors: each click moves to the next one, such as Dark band or Warm tile. The section’s text changes with it and stays readable. For quieter text, such as a line under a heading, give the paragraph the <strong>Muted</strong> style (in its block settings, under Styles) rather than picking a gray from the color list: a gray chosen for a white section can all but disappear on a dark one.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>The box and the arrows never show on the live page. Visitors see only the sections you placed.</li>
+<li>The box never shows on the live page. Visitors see only the sections you placed.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>Browse all patterns</strong> at the bottom of the box opens the full pattern list on the same set, with room to search.</li>
 <!-- /wp:list-item --></ul>
@@ -107,7 +107,7 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Each set becomes a variation of the block, so the inserter offers it by name. The Previous and Next buttons recognize a placed section the way core’s Change design does, by the pattern name and categories core saves on it. In the page’s content, the box is a single block comment that saves no markup, so the live page prints nothing for it.</p>
+<p>Each set becomes a variation of the block, so the inserter offers it by name. There are no buttons to swap a placed section for another: an earlier version had Previous and Next arrows on a placed section, and in testing people read them as a way to move it and lost the words they’d typed when it was replaced. In the page’s content, the box is a single block comment that saves no markup, so the live page prints nothing for it.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -127,8 +127,6 @@ Summary: Use the Add a section box to drop in a ready-made section, flip through
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/README.md">How section sets work</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/includes/Sets.php">How a set is declared</a></li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/section-sets/src/picker/shuffle.js">The Previous and Next buttons</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/themes/lark-ridge/patterns/affiliation-disclosure.php">How the footer finds the affiliation disclosure</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->

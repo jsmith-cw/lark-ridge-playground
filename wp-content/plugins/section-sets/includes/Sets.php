@@ -101,8 +101,7 @@ final class Sets {
 	}
 
 	/**
-	 * The sets, for the box's "Sections from" menu and the Previous and Next
-	 * buttons.
+	 * The sets, for the box's "Sections from" menu and the sections it offers.
 	 */
 	public static function editor_data(): void {
 		$handle = generate_block_asset_handle( self::BLOCK, 'editorScript' );

@@ -1,6 +1,6 @@
 # Section Sets
 
-An editor-only **Add a section** box that offers the patterns in one pattern category, one click each, plus **Previous** and **Next** buttons in a placed section's toolbar that swap it for its neighbor in the set. The box saves nothing to the live page.
+An editor-only **Add a section** box that offers the patterns in one pattern category, one click each. The box saves nothing to the live page.
 
 A set is a core pattern category. Nothing here stores which patterns belong to it:
 
@@ -27,7 +27,7 @@ Each set becomes a variation of the `section-sets/picker` block, so editors inse
 
 - Theme and plugin patterns come first, in registration order, then the content team's.
 - Synced patterns show with "(synced)" after their title, and are placed as a reference to the shared pattern.
-- The Previous and Next buttons recognize a placed section the way core's Change design does, by the pattern name and categories core saves on it.
+- There are no buttons to swap a placed section for another. An earlier version had Previous and Next arrows in a placed section's toolbar; in testing, people read them as a way to move the section, and lost the words they'd typed when it was replaced.
 
 ## Build
 

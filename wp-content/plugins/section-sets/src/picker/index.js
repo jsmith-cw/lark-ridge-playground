@@ -1,13 +1,15 @@
 /**
- * The "Add a section" box, and the Previous and Next section buttons that go
- * with it. The buttons ride in this block's editor script because it loads
- * in every block editor, which is where the buttons are needed.
+ * The "Add a section" box.
+ *
+ * There are no buttons to swap a placed section for another in its set: in
+ * testing, people read Previous and Next arrows on a section as a way to move
+ * it, and lost the words they'd typed when it was replaced. To try a
+ * different section, Undo or remove it and click another in the box.
  */
 import { registerBlockType } from '@wordpress/blocks';
 
 import metadata from './block.json';
 import Edit from './edit';
-import './shuffle';
 import './editor.css';
 
 registerBlockType( metadata.name, {

@@ -22,8 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * The section is the registered pattern, with Karen's links in place of the
  * placeholders, saved the way core saves a pattern placed from the "Add to
  * this profile" box: just above the box, with the pattern's name and category
- * in its metadata, so it edits as a content-only section and takes Previous
- * and Next.
+ * in its metadata, so it edits as a content-only section.
  *
  * Like the sync, this adds and never takes back: it runs once per profile,
  * recorded in post meta, so if Marketing removes or changes the section, a

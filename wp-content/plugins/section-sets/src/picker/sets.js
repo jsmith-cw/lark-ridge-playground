@@ -1,6 +1,5 @@
 /**
- * Section sets as the editor knows them: used by the "Add a section" box and
- * by the Previous and Next section buttons.
+ * Section sets as the editor knows them, for the "Add a section" box.
  *
  * A set is a pattern category declared with the `section_sets` PHP filter
  * (see includes/Sets.php). Its sections are whatever core lists in that

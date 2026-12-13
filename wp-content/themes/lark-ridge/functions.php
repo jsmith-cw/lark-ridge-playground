@@ -429,9 +429,8 @@ function setup_log( string $message, bool $warn = false ): void {
 
 /**
  * Lark Ridge sections as a section set (the Section Sets plugin), so an "Add a
- * section" box on a page offers them one click each, and a placed section
- * gets Previous and Next buttons to flip through the others. The starter
- * pages end with that box. A pattern a content manager files under Lark Ridge
+ * section" box on a page offers them one click each. The starter pages end
+ * with that box. A pattern a content manager files under Lark Ridge
  * sections in the Site Editor joins the set too. Without the plugin, nothing
  * changes.
  *
