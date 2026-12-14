@@ -1,0 +1,147 @@
+<!--
+Title: See missed searches and teach the finder
+Summary: What visitors searched for and didn’t find, how to turn a missed search into a search rule, and where the searches point to a place that needs an agent.
+-->
+<!-- wp:paragraph -->
+<p>Every search that finds no agent is a visitor who may leave. The site keeps a short list of those searches, so Marketing can see the words people use, teach the finder what they mean, and spot towns where no agent is nearby. Both screens are under <strong>Agents</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Steps</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open <a href="/wp-admin/edit.php?post_type=agent&amp;page=agent-directory-missed-searches">Agents &gt; Missed searches</a>. The <strong>No results</strong> tab lists searches that found no agent, most searched first, with how many came in the last 30 days and the 30 days before.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>On the <strong>crop hail</strong> row, press <strong>Add a rule</strong>. <strong>Search rules</strong> opens with “crop hail” filled in.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Choose <strong>Search for this instead</strong>, type <strong>crop</strong> and press <strong>Add rule</strong>. The rule works on the site straight away.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Search the finder for <a href="/find-an-agent/?q=crop+hail">crop hail</a>. It lists every agent who writes crop insurance, and each card says <strong>Search rule: crop hail means crop</strong>. Site search gives the same answer.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Go back to <strong>Missed searches</strong>. The crop hail row now says <strong>Rule added</strong>, like the car insurance row.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open the <strong>Had to widen</strong> tab. These are town and ZIP code searches with no agent within 25 miles, such as Harvey and Ashley, with the nearest agent’s distance.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>You won’t add rows yourself by searching while signed in: searches by your team aren’t counted, so testing the finder never fills the list. Sign out, or use a private window, to see a search arrive.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What you’ll see</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Two kinds of search rule.</strong> <strong>Search for this instead</strong> answers as if the visitor had typed something else: a line of business for an everyday term (“car insurance” means “auto”), or the right spelling of a town (“manot” means “Minot”). <strong>Show this agent</strong> answers with one agent you choose, such as Karen Ostlie for the misspelling “karen ostley”.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A rule matches the whole search only.</strong> Capitals and punctuation don’t matter, so “Crop Hail!” uses the crop hail rule. Extra words do: “crop hail damage” is searched as before. A rule can’t change a search that works today unless someone writes a rule for those exact words.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Results say why.</strong> Every card a rule found says which rule found it, the way other cards say “Nickname: Will for William”. A search a rule answers is no longer counted as missed.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Had to widen points to places, not words.</strong> A town or ZIP code that keeps showing up there has no agent close by. A rule can’t fix that: it’s a question for whoever recruits and places agents.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>What’s kept, and for how long.</strong> Each search keeps only the words (in lowercase, without punctuation), the date, what the finder found, and whether it came from the agent finder or site search. Nothing about the visitor is stored: no address, account, browser or page. Searches are deleted after 90 days.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>What counts.</strong> A finder search counts when the visitor presses Search, follows a link in the results, changes the distance or opens a search link. Results that appear while someone is still typing count only when they press Search, so half-typed words (“Far” on the way to Fargo) don’t fill the list. A site search counts only when it found nothing at all on the site.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why it matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Visitors don’t use the company’s words. They type “car insurance”, “crop hail” or a name spelled the way it sounds. The list shows those words as they arrive, and a rule fixes each one in a minute, with no developer and no change to how any other search works. The places that had to widen give the business a map of where agents are missed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a real build would add</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Filtering out automated traffic, so searches by bots and crawlers don’t reach the list.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Counting searches that are typed and read but never submitted, and counting a reloaded or shared search once per visit.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The same figures in your analytics tool, next to the search events the site already sends.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 class="wp-block-heading" id="for-developers">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Missed searches live in a custom table, <code>{prefix}agent_directory_missed_searches</code>, created with <code>dbDelta</code> when a version option changes. Its columns are plain (BIGINT, VARCHAR, DATETIME, a primary key and two plain keys) so it also runs on SQLite in WordPress Playground. A row is written when the agent finder block or the Agent matches block renders an answer for a visitor that found no agent, or a town or ZIP code search with no line of business filter that widened past the default 25 miles. Nothing is written for WP-CLI, cron, admin, Ajax or REST requests (the block editor previews through REST), preview and review links, anyone who can <code>edit_posts</code>, or a fetch the finder makes while the visitor is typing: <code>view.js</code> sends those with an <code>X-Agent-Finder-Typing</code> header and passes the HTML to the Interactivity router, then fetches the page once more without it when the visitor presses Search. A reload of the same search counts again; there is no visitor identifier to tell them apart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Rules are one autoloaded option, a short list of rows the finder reads on every search. They are applied inside <code>Finder::search()</code>, the search service the finder block, site search, the REST route and <code>wp agents search</code> share, so all four give the same answer. A rule matches the whole query after the finder’s own reading (<code>clean_query()</code>, then <code>Text::normalize()</code>), never part of one, so a query no rule matches takes exactly the path it took before rules existed. A “search for instead” rule runs its target on a copy of the finder with no rules, so a chain of rules applies once and can’t loop. <code>wp agents search-check</code> covers rules with its own rules, put in place with the <code>agent_directory_search_rules</code> filter, and checks that every other scenario gets the same answer with and without rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A daily WP-Cron event deletes rows older than 90 days, and the Missed searches screen deletes them too when it opens. Both screens and every action need <code>publish_pages</code> (Editors and Administrators; the Reviewer role doesn’t have it), with a nonce on every form. <code>wp agents setup-pages</code> adds the sample searches and the car insurance rule once, and records that it did, so they never come back after being cleared.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where it lives:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/MissedSearches.php">What counts as a visitor’s search, and the daily clean-up</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/Log.php">The missed searches table</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/Rules.php">Where search rules are kept</a> and <a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/Finder.php">where they’re applied</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/MissedSearchesPage.php">The Missed searches screen</a> and <a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/SearchRulesPage.php">the Search rules screen</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/MissedSearches/DemoData.php">The sample searches and rule</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/src/blocks/finder/view.js">The finder’s in-place search, which marks results fetched while typing</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/jsmith-cw/lark-ridge-playground/blob/main/wp-content/plugins/agent-directory/includes/Search/Scenarios.php">The search rules checks</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

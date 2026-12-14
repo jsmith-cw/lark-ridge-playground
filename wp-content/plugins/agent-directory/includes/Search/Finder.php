@@ -58,6 +58,17 @@ defined( 'ABSPATH' ) || exit;
  * departed profile's finder link lands on this same answer.
  *
  * Results are complete: nothing is cut off or paged.
+ *
+ * Search rules come first (Agents > Search rules, see MissedSearches\Rules).
+ * A rule matches only the whole search, read the way names are read
+ * (Text::normalize(): case, accents and punctuation don't matter), so a
+ * search that matches no rule takes the path above, unchanged, and no rule
+ * can change a search that already works unless someone writes one for that
+ * exact phrase. A "search for instead" rule answers as if the visitor had
+ * typed its target, read without rules, so a rule pointing at another
+ * rule's phrase applies once and never loops. A "show an agent" rule lists
+ * that one agent, whatever the finder's line filter. Every result a rule
+ * produced says so in its `why`, and the answer carries `rule`.
  */
 final class Finder {
 
@@ -71,16 +82,35 @@ final class Finder {
 	public const MAX_LENGTH = 100;
 
 	/**
-	 * @param array<int, array> $agents   Searchable agents, from AgentIndex::all().
-	 * @param Places            $places   Towns and ZIP codes.
-	 * @param array<int, array> $departed Departed agents, from AgentIndex::departed(), only to say there is no current listing for them.
+	 * @param array<int, array>    $agents   Searchable agents, from AgentIndex::all().
+	 * @param Places               $places   Towns and ZIP codes.
+	 * @param array<int, array>    $departed Departed agents, from AgentIndex::departed(), only to say there is no current listing for them.
+	 * @param array<string, array> $rules    Search rules keyed by rule_key() of their phrase, from MissedSearches\Rules::for_finder().
 	 */
-	public function __construct( private array $agents, private Places $places, private array $departed = array() ) {}
+	public function __construct( private array $agents, private Places $places, private array $departed = array(), private array $rules = array() ) {}
 
 	public static function instance(): self {
 		static $places = null;
 		$places ??= Places::from_file( DIR . '/data/zip-centroids.json' );
-		return new self( AgentIndex::all(), $places, AgentIndex::departed() );
+		return new self( AgentIndex::all(), $places, AgentIndex::departed(), \AgentDirectory\MissedSearches\Rules::for_finder() );
+	}
+
+	/**
+	 * The same finder with no search rules: what a search finds on its own.
+	 */
+	public function without_rules(): self {
+		$plain        = clone $this;
+		$plain->rules = array();
+		return $plain;
+	}
+
+	/**
+	 * How a search is compared with a rule's phrase: cleaned as the finder
+	 * keeps it, then read as names are (lowercase, no accents, punctuation as
+	 * spaces). "  Crop-Hail! " and "crop hail" are the same phrase.
+	 */
+	public static function rule_key( string $query ): string {
+		return Text::normalize( self::clean_query( $query ) );
 	}
 
 	/**
@@ -142,8 +172,14 @@ final class Finder {
 	 * } `radius` is the distance actually searched; it is larger than `radius_requested` when the search widened.
 	 * `beyond` is true when a filtered search found nobody within 100 miles and lists the nearest instead.
 	 * `others` are agents a filtered name search matched who don't write the line.
+	 * `rule` (phrase, type, target, why) is there only when a search rule answered; see by_rule().
 	 */
 	public function search( string $query, int $radius = self::DEFAULT_RADIUS, array $lines = array(), bool $list = false ): array {
+		$ruled = $this->rules ? $this->by_rule( $query, $radius, $lines, $list ) : null;
+		if ( null !== $ruled ) {
+			return $ruled;
+		}
+
 		$query  = self::clean_query( $query );
 		$radius = self::radius( $radius );
 		$lines  = self::lines( $lines );
@@ -198,6 +234,69 @@ final class Finder {
 		}
 
 		return $this->by_name( $answer, $name_query );
+	}
+
+	/**
+	 * The answer from a search rule for the whole search, or null when no
+	 * rule matches (or a "show an agent" rule's agent isn't listed now), so
+	 * the search goes on as usual.
+	 *
+	 * @param string[] $lines Line slugs.
+	 */
+	private function by_rule( string $query, int $radius, array $lines, bool $list ): ?array {
+		$rule = $this->rules[ self::rule_key( $query ) ] ?? null;
+		if ( null === $rule ) {
+			return null;
+		}
+		$plain  = $this->without_rules();
+		$phrase = (string) $rule['phrase'];
+
+		if ( 'agent' === $rule['type'] ) {
+			$agent = null;
+			foreach ( $this->agents as $candidate ) {
+				if ( '' !== (string) $rule['agent'] && $candidate['source_id'] === $rule['agent'] ) {
+					$agent = $candidate;
+					break;
+				}
+			}
+			if ( null === $agent ) {
+				return null;
+			}
+			/* translators: %s: the search phrase a rule answers. */
+			$why           = sprintf( __( 'Search rule: chosen for “%s”', 'agent-directory' ), $phrase );
+			$item          = $this->item( $agent, null );
+			$item['group'] = 'match';
+			$item['match'] = 'rule';
+			$item['why']   = $why;
+
+			// The empty answer's shape, without a line filter: the chosen agent is shown whatever lines they write.
+			$answer            = $plain->search( '', $radius );
+			$answer['query']   = self::clean_query( $query );
+			$answer['mode']    = 'rule';
+			$answer['status']  = 'results';
+			$answer['results'] = self::finish( array( $item ) );
+			/* translators: %s: what the visitor searched for. */
+			$answer['summary'] = sprintf( __( 'The agent for “%s”', 'agent-directory' ), $answer['query'] );
+		} else {
+			$target = (string) $rule['target'];
+			/* translators: 1: the search phrase a rule answers, 2: the search it stands for. */
+			$why    = sprintf( __( 'Search rule: %1$s means %2$s', 'agent-directory' ), $phrase, $target );
+			$answer = $plain->search( $target, $radius, $lines, $list );
+			foreach ( array( 'results', 'others' ) as $group ) {
+				foreach ( $answer[ $group ] as &$item ) {
+					$item['why'] = $why;
+				}
+				unset( $item );
+			}
+		}
+
+		$answer['rule'] = array(
+			'phrase' => $phrase,
+			'type'   => 'agent' === $rule['type'] ? 'agent' : 'search',
+			'target' => 'agent' === $rule['type'] ? (string) $rule['agent'] : (string) $rule['target'],
+			'why'    => $why,
+		);
+		return $answer;
 	}
 
 	/**

@@ -54,6 +54,8 @@ final class Plugin {
 		Analytics\Analytics::register();
 		// Job openings from the HR system's job feed, and the Careers page.
 		Careers\Careers::register();
+		// Agents > Missed searches and Agents > Search rules: what visitors didn't find, and what the team taught the finder.
+		MissedSearches\MissedSearches::register();
 	}
 
 	/**
@@ -104,6 +106,7 @@ final class Plugin {
 	}
 
 	public static function deactivate(): void {
+		wp_clear_scheduled_hook( MissedSearches\MissedSearches::PURGE_EVENT );
 		flush_rewrite_rules();
 	}
 }

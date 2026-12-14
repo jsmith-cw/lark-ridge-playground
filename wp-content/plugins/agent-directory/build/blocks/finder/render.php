@@ -16,6 +16,7 @@
  * @var WP_Block $block      Block instance.
  */
 
+use AgentDirectory\MissedSearches\MissedSearches;
 use AgentDirectory\Plugin;
 use AgentDirectory\Review\ReviewState;
 use AgentDirectory\Review\ShareView;
@@ -53,6 +54,8 @@ if ( isset( $_GET['line'] ) && is_string( $_GET['line'] ) ) {
 
 // "List agents before a search": with nothing typed, list every agent this finder shows.
 $agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_finder_radius, $agent_finder_lines, ! empty( $attributes['listBeforeSearch'] ) );
+// Agents > Missed searches: logged only if it found no agent or had to look farther, and this is a visitor's search.
+MissedSearches::record( $agent_finder, 'finder' );
 /*
  * Searches stay on the page the finder is on, at the address that page
  * needs: ?page_id= for a draft or pending page, the review link for a review
@@ -260,6 +263,8 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 			<?php endif; ?>
 			<?php if ( 'line' === $agent_finder['mode'] ) : ?>
 				<p class="agent-finder__note"><?php echo esc_html( $agent_finder['message'] ); ?></p>
+			<?php elseif ( 'rule' === $agent_finder['mode'] ) : ?>
+				<?php // One agent a search rule chose: the card says why, so no note. ?>
 			<?php elseif ( 'list' === $agent_finder['mode'] ) : ?>
 				<p class="agent-finder__note"><?php esc_html_e( 'By last name. Search a name, or a town or ZIP code to see who’s nearest.', 'agent-directory' ); ?></p>
 			<?php elseif ( 'name' === $agent_finder['mode'] ) : ?>

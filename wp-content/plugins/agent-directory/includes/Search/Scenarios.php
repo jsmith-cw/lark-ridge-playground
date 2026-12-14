@@ -22,6 +22,11 @@ defined( 'ABSPATH' ) || exit;
  * when the search widened, the departed agent named, and which agents are
  * marked as writing the same lines as that agent.
  *
+ * The search rules scenarios (R) run on rules() below, not the site's own
+ * rules: `wp agents search-check` puts them in place with the
+ * MissedSearches\Rules filter for the whole run, so a rule someone adds or
+ * deletes under Agents > Search rules can't change the result.
+ *
  * When a scenario changes here, regenerate the tables in the test plan with
  * `wp agents search-check --format=markdown`.
  */
@@ -121,6 +126,46 @@ final class Scenarios {
 			self::make( 'I6', 'Line names', 'A line with more words after it', 'Auto insurance', 'none', array(), array(), 'Not a line name, so it is searched as a name, as before.', array( 'mode' => 'name' ) ),
 			self::make( 'I7', 'Line names', 'A first name that isn\'t a line', 'Bill', 'results', array( 'Bill Hagen, Jamestown: exact' ), array( 'Jill Ness, Cooperstown: close_spelling' ), 'Names are unaffected.', array( 'mode' => 'name' ) ),
 			self::make( 'I8', 'Line names', 'A town that isn\'t a line', 'Center', 'results', array( 'Molly Herr, Washburn: nearby, 18 mi to Washburn', 'Kayla Bachmeier, Beulah: nearby, 20 mi to Hazen' ), array(), 'Towns are unaffected.', array( 'mode' => 'place' ) ),
+
+			// Search rules (Agents > Search rules), run on rules() rather than the site's own.
+			self::make( 'R1', 'Search rules', 'A "search for instead" rule', 'hail damage', 'results', $farm_ranch, array(), 'Answered as if the visitor had typed "farm and ranch", and every result says which rule found it.', array( 'mode' => 'line', 'rule' => 'Search rule: hail damage means farm and ranch' ) ),
+			self::make( 'R2', 'Search rules', 'Capitals, spaces and punctuation don\'t matter', '  HAIL-Damage! ', 'results', $farm_ranch, array(), 'Read the way the finder reads every search, so it matches the same rule as R1.', array( 'mode' => 'line', 'rule' => 'Search rule: hail damage means farm and ranch' ) ),
+			self::make( 'R3', 'Search rules', 'A "show an agent" rule', 'our rugby agent', 'results', array( 'Karen Ostlie, Rugby: rule' ), array(), 'Lists the one agent the rule chose, saying why.', array( 'mode' => 'rule', 'rule' => 'Search rule: chosen for “our rugby agent”' ) ),
+			self::make( 'R4', 'Search rules', 'An agent rule read the same way', 'Our  Rugby-Agent', 'results', array( 'Karen Ostlie, Rugby: rule' ), array(), '', array( 'mode' => 'rule', 'rule' => 'Search rule: chosen for “our rugby agent”' ) ),
+			self::make( 'R5', 'Search rules', 'A rule that points at another rule\'s search applies once', 'loop check one', 'none', array(), array(), '"loop check one" means "loop check two", which has a rule of its own (Minot). Rules apply once, so this is the finder\'s own answer for "loop check two": no agent, and no loop.', array( 'mode' => 'name', 'rule' => 'Search rule: loop check one means loop check two' ) ),
+			self::make( 'R6', 'Search rules', 'More words than the rule\'s search', 'hail damage claim', 'none', array(), array(), 'A rule matches the whole search only, so this is searched as before, as a name.', array( 'mode' => 'name', 'rule' => false ) ),
+		);
+	}
+
+	/**
+	 * The rules the R scenarios run on, in place of the site's own.
+	 *
+	 * The agent is Karen Ostlie, by agent system ID (data/agents.json).
+	 *
+	 * @return array<int, array{phrase: string, type: string, target?: string, agent?: string}>
+	 */
+	public static function rules(): array {
+		return array(
+			array(
+				'phrase' => 'hail damage',
+				'type'   => 'search',
+				'target' => 'farm and ranch',
+			),
+			array(
+				'phrase' => 'our rugby agent',
+				'type'   => 'agent',
+				'agent'  => 'AGT-1029',
+			),
+			array(
+				'phrase' => 'loop check one',
+				'type'   => 'search',
+				'target' => 'loop check two',
+			),
+			array(
+				'phrase' => 'loop check two',
+				'type'   => 'search',
+				'target' => 'Minot',
+			),
 		);
 	}
 
@@ -212,6 +257,17 @@ final class Scenarios {
 				$alternatives = array_column( $answer['alternatives'], 'query' );
 				if ( $alternatives !== $also['alternatives'] ) {
 					$problems[] = 'alternatives were [' . implode( ', ', $alternatives ) . ']';
+				}
+			}
+			if ( array_key_exists( 'rule', $also ) ) {
+				$rule = $answer['rule']['why'] ?? false;
+				if ( $rule !== $also['rule'] ) {
+					$problems[] = false === $rule ? 'no rule applied' : sprintf( 'rule "%s"', $rule );
+				}
+				foreach ( false === $also['rule'] ? array() : $answer['results'] as $item ) {
+					if ( $item['why'] !== $also['rule'] ) {
+						$problems[] = sprintf( '%s says "%s"', $item['name'], $item['why'] );
+					}
 				}
 			}
 			foreach ( $also['other_towns'] ?? array() as $name => $towns ) {
@@ -384,7 +440,7 @@ final class Scenarios {
 
 		// 4. Every result links to the agent's canonical profile URL and says why it matched.
 		$problems = array();
-		$codes    = array_merge( array_values( NameMatcher::CODES ), array( 'nearby', 'listed' ) );
+		$codes    = array_merge( array_values( NameMatcher::CODES ), array( 'nearby', 'listed', 'rule' ) );
 		foreach ( $seen as $answer ) {
 			foreach ( array_merge( $answer['results'], $answer['others'], $answer['suggestions'] ) as $item ) {
 				if ( (string) get_permalink( $item['id'] ) !== $item['url'] || ! str_contains( $item['url'], '/agents/' ) ) {
@@ -559,6 +615,34 @@ final class Scenarios {
 			$problems[] = sprintf( 'the main search for "quote" returned [%s]', implode( ', ', $types ) );
 		}
 		$out[] = self::invariant( 'Site search shows the finder\'s agents (up to the block\'s limit, linked to the finder) only when it finds one, and the main results leave agents out', $problems );
+
+		// 10. Search rules: a search no rule matches gets the same answer as with no rules at all, and a rule gives the same answer in the REST route, the finder block and site search.
+		$problems = array();
+		$plain    = $finder->without_rules();
+		foreach ( self::all() as $scenario ) {
+			if ( 'Search rules' === $scenario['area'] ) {
+				continue;
+			}
+			$args = array( $scenario['query'], $scenario['radius'] ? $scenario['radius'] : Finder::DEFAULT_RADIUS, $scenario['lines'], ! empty( $scenario['also']['list'] ) );
+			if ( wp_json_encode( $finder->search( ...$args ) ) !== wp_json_encode( $plain->search( ...$args ) ) ) {
+				$problems[] = sprintf( '"%s" changed with rules in place', $scenario['query'] );
+			}
+		}
+		foreach ( array( 'hail damage', 'our rugby agent' ) as $query ) {
+			$request = new \WP_REST_Request( 'GET', '/' . Hooks::REST_NAMESPACE . '/search' );
+			$request->set_query_params( array( 'q' => $query ) );
+			$data = json_decode( (string) wp_json_encode( rest_do_request( $request )->get_data() ), true );
+			if ( ! isset( $data['rule'] ) || json_decode( (string) wp_json_encode( $finder->search( $query ) ), true ) !== $data ) {
+				$problems[] = sprintf( 'the REST route did not give the rule\'s answer for "%s"', $query );
+			}
+		}
+		if ( $finder_page && ! str_contains( self::render( array(), array( 'q' => 'our rugby agent' ), $finder_page ), 'Search rule: chosen for “our rugby agent”' ) ) {
+			$problems[] = 'the finder block does not show why a rule\'s agent is listed';
+		}
+		if ( ! str_contains( self::render_matches( 'hail damage' ), 'Search rule: hail damage means farm and ranch' ) ) {
+			$problems[] = 'site search does not show the rule\'s answer';
+		}
+		$out[] = self::invariant( 'A search no rule matches is answered exactly as without rules, and a rule gives the same answer in the REST route, the finder block and site search', $problems );
 
 		return $out;
 	}

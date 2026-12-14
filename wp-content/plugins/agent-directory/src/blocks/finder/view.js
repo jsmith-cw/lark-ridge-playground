@@ -6,6 +6,12 @@
  * swap in its results region, which also updates the address bar, so every
  * search keeps a shareable URL and Back works. Without JavaScript the form
  * simply submits and the page reloads with the same results.
+ *
+ * Results fetched while the visitor is still typing carry the
+ * X-Agent-Finder-Typing header, so the server doesn't log a half-typed
+ * word ("Far" on the way to Fargo) as a missed search (see
+ * includes/MissedSearches). Pressing Search on results that typing brought
+ * in fetches them once more without the header, so the finished search counts.
  */
 import { store, getContext, getElement } from '@wordpress/interactivity';
 
@@ -19,6 +25,8 @@ let latest = 0;
 // updates once a page arrives: typing "Far", then back to "" before Far's
 // results land, must still ask for "" so Far's late results don't win.
 let current = window.location.href;
+// Addresses whose results were fetched while typing, and not yet searched for.
+const typed = new Set();
 
 const { state } = store( 'agent-directory/finder', {
 	state: {
@@ -41,7 +49,11 @@ const { state } = store( 'agent-directory/finder', {
 			window.clearTimeout( typingTimer );
 			// Typing replaces the history entry instead of adding one per letter.
 			typingTimer = window.setTimeout(
-				() => search( urlFromForm( form ), { replace: true } ),
+				() =>
+					search( urlFromForm( form ), {
+						replace: true,
+						typing: true,
+					} ),
 				TYPING_DELAY
 			);
 		},
@@ -142,8 +154,32 @@ function syncFields( url ) {
 	}
 }
 
-async function search( href, { replace, focusSummary = false } ) {
-	if ( href === current && ! focusSummary ) {
+/**
+ * Fetches a finder page while the visitor is still typing, marked so the
+ * server doesn't count it as a finished search.
+ *
+ * @param {string} href The search's address.
+ * @return {Promise<string>} The page's HTML.
+ */
+async function fetchWhileTyping( href ) {
+	const response = await window.fetch( href, {
+		headers: { 'X-Agent-Finder-Typing': '1' },
+	} );
+	const type = response.headers.get( 'content-type' ) ?? '';
+	if ( ! response.ok || ! type.includes( 'text/html' ) ) {
+		throw new Error( 'Not a finder page' );
+	}
+	return response.text();
+}
+
+async function search(
+	href,
+	{ replace, focusSummary = false, typing = false }
+) {
+	// A search for results that typing already brought in: fetch them again,
+	// unmarked, so the server counts the finished search once.
+	const recount = ! typing && typed.has( href );
+	if ( href === current && ! focusSummary && ! recount ) {
 		return;
 	}
 	current = href;
@@ -153,10 +189,17 @@ async function search( href, { replace, focusSummary = false } ) {
 		const { actions: router } = await import(
 			'@wordpress/interactivity-router'
 		);
-		await router.navigate( href, {
-			replace,
-			screenReaderAnnouncement: false,
-		} );
+		const options = { replace, screenReaderAnnouncement: false };
+		if ( recount ) {
+			options.force = true;
+			typed.delete( href );
+		} else if ( typing && ! typed.has( href ) ) {
+			// The router uses this HTML instead of fetching the page itself.
+			options.html = await fetchWhileTyping( href );
+			options.force = true;
+			typed.add( href );
+		}
+		await router.navigate( href, options );
 	} catch ( error ) {
 		// If in-place navigation fails for any reason, load the page normally.
 		window.location.assign( href );
@@ -166,19 +209,20 @@ async function search( href, { replace, focusSummary = false } ) {
 		return; // A newer search is on its way; let it speak.
 	}
 	state.busy = false;
-	// For the analytics script (includes/Analytics): this search's results have landed.
-	document.dispatchEvent(
-		new CustomEvent( 'agent-directory:finder-results', {
-			detail: { href },
-		} )
-	);
-
 	const region = document.querySelector( REGION );
 	const summary = region?.querySelector( '[data-finder-summary]' );
-	const text = region?.dataset.announce?.trim() ?? '';
-	// Repeat announcements must differ, or screen readers stay silent.
-	state.announcement =
-		text === state.announcement ? `${ text } ` : text;
+	// A recount brings back the results already on screen: nothing new to track or announce.
+	if ( ! recount ) {
+		// For the analytics script (includes/Analytics): this search's results have landed.
+		document.dispatchEvent(
+			new CustomEvent( 'agent-directory:finder-results', {
+				detail: { href },
+			} )
+		);
+		const text = region?.dataset.announce?.trim() ?? '';
+		// Repeat announcements must differ, or screen readers stay silent.
+		state.announcement = text === state.announcement ? `${ text } ` : text;
+	}
 	if ( focusSummary && summary ) {
 		summary.focus();
 	}

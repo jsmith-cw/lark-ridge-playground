@@ -17,6 +17,7 @@
  * @var WP_Block $block      Block instance.
  */
 
+use AgentDirectory\MissedSearches\MissedSearches;
 use AgentDirectory\Plugin;
 use AgentDirectory\Search\AgentCard;
 use AgentDirectory\Search\Finder;
@@ -31,6 +32,8 @@ if ( '' === $agent_matches_query ) {
 	return;
 }
 $agent_matches = Finder::instance()->search( $agent_matches_query );
+// Agents > Missed searches: logged only if it found no agent or had to look farther, and this is a visitor's search.
+MissedSearches::record( $agent_matches, 'site' );
 if ( ! $agent_matches['results'] && ! $agent_matches['suggestions'] && 'departed' !== $agent_matches['mode'] ) {
 	return;
 }

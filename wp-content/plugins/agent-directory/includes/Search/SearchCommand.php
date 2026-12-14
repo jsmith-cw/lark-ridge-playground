@@ -7,6 +7,7 @@
 
 namespace AgentDirectory\Search;
 
+use AgentDirectory\MissedSearches\Rules;
 use WP_CLI;
 
 defined( 'ABSPATH' ) || exit;
@@ -64,6 +65,9 @@ final class SearchCommand {
 		if ( $answer['message'] ) {
 			WP_CLI::line( $answer['message'] );
 		}
+		if ( isset( $answer['rule'] ) ) {
+			WP_CLI::line( $answer['rule']['why'] . ' (Agents > Search rules)' );
+		}
 		$rows = array_merge( $answer['results'], array_map( static fn( $item ) => array( 'group' => 'other line' ) + $item, $answer['others'] ), $answer['suggestions'] );
 		if ( $rows ) {
 			WP_CLI\Utils\format_items( 'table', $rows, array( 'group', 'match', 'name', 'town', 'distance', 'why', 'url' ) );
@@ -104,7 +108,12 @@ final class SearchCommand {
 	 */
 	public static function check( array $args, array $assoc_args ): void {
 		$format = $assoc_args['format'] ?? 'table';
+		// The search rules scenarios run on rules of their own, never the
+		// site's, for the whole run (the REST route and blocks included).
+		$rules = static fn(): array => Scenarios::rules();
+		add_filter( Rules::FILTER, $rules, PHP_INT_MAX );
 		$report = Scenarios::run( Finder::instance() );
+		remove_filter( Rules::FILTER, $rules, PHP_INT_MAX );
 
 		if ( 'markdown' === $format ) {
 			WP_CLI::line( Scenarios::markdown( $report ) );
