@@ -121,21 +121,28 @@ body .wp-block-cover.is-style-hero-field-band {
 	color: var(--wp--custom--band--text);
 }
 
-body .wp-block-cover.is-style-hero-field-band .wp-block-cover__image-background,
-body .wp-block-cover.is-style-hero-field-band .wp-block-cover__background {
+body .wp-block-cover.is-style-hero-field-band .wp-block-cover__image-background {
 	display: none;
 }
 
-body .wp-block-cover.is-style-hero-field-band::after {
-	content: "";
+/*
+ * The field rows are drawn on the Cover's own overlay layer
+ * (.wp-block-cover__background), pinned to the bottom of the band. Not on a
+ * ::after: the block editor draws its selection and "editable" outlines with
+ * ::after on block wrappers (top: 0 and the rest), which pulled the rows to
+ * the top of the hero whenever it or a block inside it was selected.
+ * !important where core's overlay rules and the overlay color's preset
+ * class (both more specific, or !important themselves) would win, as for
+ * Photo's scrim below.
+ */
+body .wp-block-cover.is-style-hero-field-band .wp-block-cover__background {
 	display: block;
 	position: absolute;
 	inset: auto 0 0 0;
 	height: 7rem;
 	min-height: 0;
-	font-size: inherit;
-	background-color: var(--wp--custom--band--action);
-	opacity: 0.4;
+	background: var(--wp--custom--band--action) !important;
+	opacity: 0.4 !important;
 	pointer-events: none;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 1H1200'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M600 0L-660 112M600 0L-480 112M600 0L-300 112M600 0L-120 112M600 0L60 112M600 0L240 112M600 0L420 112M600 0L600 112M600 0L780 112M600 0L960 112M600 0L1140 112M600 0L1320 112M600 0L1500 112M600 0L1680 112M600 0L1860 112'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 1H1200'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M600 0L-660 112M600 0L-480 112M600 0L-300 112M600 0L-120 112M600 0L60 112M600 0L240 112M600 0L420 112M600 0L600 112M600 0L780 112M600 0L960 112M600 0L1140 112M600 0L1320 112M600 0L1500 112M600 0L1680 112M600 0L1860 112'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
