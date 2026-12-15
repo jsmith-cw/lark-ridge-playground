@@ -97,6 +97,9 @@ const { state } = store( 'agent-directory/finder', {
 		syncFromUrl() {
 			current = window.location.href;
 			syncFields( new URL( window.location.href ) );
+			// The router restores the results after this runs; then take
+			// their line of business, as after any search.
+			window.setTimeout( syncLine, 0 );
 		},
 	},
 } );
@@ -107,6 +110,21 @@ function field( form, name ) {
 
 function finderForm() {
 	return document.querySelector( '.agent-finder__form' );
+}
+
+/**
+ * Sets the form's line of business from the results on screen (data-line,
+ * from render.php). A search that is itself a line of business ("farm and
+ * ranch") becomes the filter there, so the next town or name typed stays
+ * within that line. The form is outside the region the router swaps, so it
+ * has to be told.
+ */
+function syncLine() {
+	const line = field( finderForm(), 'line' );
+	const value = document.querySelector( REGION )?.dataset.line;
+	if ( line && undefined !== value ) {
+		line.value = value;
+	}
 }
 
 function urlFromForm( form ) {
@@ -209,6 +227,7 @@ async function search(
 		return; // A newer search is on its way; let it speak.
 	}
 	state.busy = false;
+	syncLine();
 	const region = document.querySelector( REGION );
 	const summary = region?.querySelector( '[data-finder-summary]' );
 	// A recount brings back the results already on screen: nothing new to track or announce.

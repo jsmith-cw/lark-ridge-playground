@@ -508,6 +508,12 @@ final class Scenarios {
 			if ( ! preg_match( '/agent-finder__filter">.*?href="([^"]+)"/s', $html, $link ) || str_contains( html_entity_decode( $link[1] ), 'line=' ) ) {
 				$problems[] = 'Show all agents on a ?line= link does not drop the filter';
 			}
+			// A search that is a line of business becomes the filter, so the
+			// next town or name typed stays within that line.
+			$html = self::render( array(), array( 'q' => 'farm and ranch' ), $finder_page );
+			if ( ! preg_match( '/name="line" value="farm-ranch"/', $html ) || ! str_contains( $html, 'data-line="farm-ranch"' ) ) {
+				$problems[] = 'a search for a line of business ("farm and ranch") is not carried into the next search as the filter';
+			}
 			$html = self::render( array(), array( 'q' => 'dale kvamme' ), $finder_page );
 			if ( ! str_contains( $html, 'We couldn’t find a current listing for Dale Kvamme.' ) || ! preg_match( '/class="agent-card__note">Writes the same lines as Dale Kvamme</', $html ) ) {
 				$problems[] = 'a departed agent\'s name does not show the headline and the same-lines note on the page';
@@ -544,7 +550,7 @@ final class Scenarios {
 			}
 			wp_delete_post( $draft, true );
 		}
-		$out[] = self::invariant( 'The finder keeps its line filter and the page\'s own address (a draft\'s ?page_id=, a review link) in every search, and shows a departed agent\'s same-lines note', $problems );
+		$out[] = self::invariant( 'The finder keeps its line filter (from a link, or a search that names a line) and the page\'s own address (a draft\'s ?page_id=, a review link) in every search, and shows a departed agent\'s same-lines note', $problems );
 
 		// 8. A line's label or slug, or several joined by "and", lists exactly the agents who write any of them; no other search is read as a line.
 		$problems = array();

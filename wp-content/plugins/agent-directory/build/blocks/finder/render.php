@@ -57,6 +57,14 @@ $agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_
 // Agents > Missed searches: logged only if it found no agent or had to look farther, and this is a visitor's search.
 MissedSearches::record( $agent_finder, 'finder' );
 /*
+ * The line of business the form carries into the next search. A search
+ * that is itself a line of business ("farm and ranch") becomes the filter,
+ * so a town or name typed next narrows within that line instead of starting
+ * over with every agent. The text stays in the box as typed. Links in the
+ * results keep $agent_finder_line_arg (the closure above captured it).
+ */
+$agent_finder_form_line = 'line' === $agent_finder['mode'] ? implode( ',', $agent_finder['lines'] ) : $agent_finder_line_arg;
+/*
  * Searches stay on the page the finder is on, at the address that page
  * needs: ?page_id= for a draft or pending page, the review link for a review
  * copy. Without it, a search on a pending page would go to /?q=..., the
@@ -219,7 +227,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					<?php endif; ?>
 					data-wp-on--input="actions.type"
 				/>
-				<input type="hidden" name="line" value="<?php echo esc_attr( $agent_finder_line_arg ); ?>" />
+				<input type="hidden" name="line" value="<?php echo esc_attr( $agent_finder_form_line ); ?>" />
 			</div>
 			<?php if ( $agent_finder_show_rd ) : ?>
 				<div class="agent-finder__field agent-finder__field--radius">
@@ -248,6 +256,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 		data-wp-bind--aria-busy="state.busy"
 		data-status="<?php echo esc_attr( $agent_finder['status'] ); ?>"
 		data-mode="<?php echo esc_attr( $agent_finder['mode'] ); ?>"
+		data-line="<?php echo esc_attr( $agent_finder_form_line ); ?>"
 		data-announce="<?php echo esc_attr( $agent_finder_announce ); ?>"
 	>
 		<?php if ( '' !== $agent_finder_filter ) : ?>
