@@ -9,8 +9,10 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useMemo } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
-import { cloneBlock, createBlock } from '@wordpress/blocks';
+import { cloneBlock, createBlock, parse } from '@wordpress/blocks';
 import { store as blockEditorStore } from '@wordpress/block-editor';
+import { store as coreStore } from '@wordpress/core-data';
+import { store as editorStore } from '@wordpress/editor';
 
 /** @type {Array<{category: string, label: string, title: string, instructions: string}>} */
 export const SETS = window.sectionSets || [];
@@ -26,6 +28,25 @@ const isUserPattern = ( pattern ) => typeof pattern.id === 'number';
 // stores an empty status for synced ones).
 export const isSyncedPattern = ( pattern ) =>
 	isUserPattern( pattern ) && pattern.syncStatus !== 'unsynced';
+
+// A registered pattern from the REST list, with its blocks parsed once, on
+// first use, like the ones core's allowed-pattern list hands out.
+const withBlocks = new WeakMap();
+const parsed = ( pattern ) => {
+	if ( ! withBlocks.has( pattern ) ) {
+		let blocks;
+		withBlocks.set( pattern, {
+			...pattern,
+			get blocks() {
+				blocks ??= parse( pattern.content, {
+					__unstableSkipMigrationLogs: true,
+				} );
+				return blocks;
+			},
+		} );
+	}
+	return withBlocks.get( pattern );
+};
 
 /**
  * The patterns in one set, allowed at a spot: theme and plugin patterns first,
@@ -48,12 +69,50 @@ export function useSetSections( category, rootClientId ) {
 				: null,
 		[ category, rootClientId ]
 	);
+	// With "Show template" on, core filters patterns by the template's post
+	// type (wp_template), not the post being edited, so sections registered
+	// for one post type (the agent profile set) drop out of the list above.
+	// The REST list of registered patterns isn't filtered that way, so the
+	// box adds back the set's patterns meant for the post being edited.
+	const { registered, postType } = useSelect(
+		( select ) =>
+			category
+				? {
+						registered: select( coreStore ).getBlockPatterns(),
+						postType: select( editorStore ).getCurrentPostType(),
+					}
+				: {},
+		[ category ]
+	);
 	return useMemo( () => {
 		const inSet = ( allowed || [] ).filter( ( pattern ) =>
 			pattern.categories?.includes( category )
 		);
+		const designed = inSet.filter(
+			( pattern ) => ! isUserPattern( pattern )
+		);
+		const byName = new Map(
+			designed.map( ( pattern ) => [ pattern.name, pattern ] )
+		);
+		// Registration order, from the REST list, with core's own entry when
+		// it allowed the pattern; then any it allowed that the list lacks.
+		const ordered = ( registered || [] )
+			.filter( ( pattern ) => pattern.categories?.includes( category ) )
+			.map( ( pattern ) => {
+				if ( byName.has( pattern.name ) ) {
+					return byName.get( pattern.name );
+				}
+				const forThisPost =
+					pattern.inserter !== false &&
+					Array.isArray( pattern.postTypes ) &&
+					pattern.postTypes.includes( postType );
+				return forThisPost ? parsed( pattern ) : null;
+			} )
+			.filter( Boolean );
+		const listed = new Set( ordered.map( ( pattern ) => pattern.name ) );
 		return [
-			...inSet.filter( ( pattern ) => ! isUserPattern( pattern ) ),
+			...ordered,
+			...designed.filter( ( pattern ) => ! listed.has( pattern.name ) ),
 			...inSet.filter( isUserPattern ),
 		].map( ( pattern ) =>
 			isSyncedPattern( pattern )
@@ -71,7 +130,7 @@ export function useSetSections( category, rootClientId ) {
 					}
 				: pattern
 		);
-	}, [ allowed, category ] );
+	}, [ allowed, category, registered, postType ] );
 }
 
 /**
