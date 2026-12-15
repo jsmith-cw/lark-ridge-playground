@@ -16,6 +16,7 @@
  * @var WP_Block $block      Block instance.
  */
 
+use AgentDirectory\AgentMeta;
 use AgentDirectory\MissedSearches\MissedSearches;
 use AgentDirectory\Plugin;
 use AgentDirectory\Review\ReviewState;
@@ -57,13 +58,34 @@ $agent_finder         = Finder::instance()->search( $agent_finder_query, $agent_
 // Agents > Missed searches: logged only if it found no agent or had to look farther, and this is a visitor's search.
 MissedSearches::record( $agent_finder, 'finder' );
 /*
- * The line of business the form carries into the next search. A search
- * that is itself a line of business ("farm and ranch") becomes the filter,
- * so a town or name typed next narrows within that line instead of starting
- * over with every agent. The text stays in the box as typed. Links in the
- * results keep $agent_finder_line_arg (the closure above captured it).
+ * The line of business the form carries into the next search, as ?line=:
+ * the lines in effect, or "all" (nothing, when the page has no filter of its
+ * own) for every agent. A search that is itself a line of business ("farm
+ * and ranch") becomes the filter, so a town or name typed next narrows within
+ * that line instead of starting over with every agent. The text stays in the
+ * box as typed. Links in the results keep $agent_finder_line_arg (the
+ * closure above captured it).
  */
-$agent_finder_form_line = 'line' === $agent_finder['mode'] ? implode( ',', $agent_finder['lines'] ) : $agent_finder_line_arg;
+$agent_finder_effective = 'line' === $agent_finder['mode'] ? $agent_finder['lines'] : $agent_finder_lines;
+$agent_finder_all_line  = $agent_finder_page_lines ? 'all' : '';
+$agent_finder_form_line = $agent_finder_effective ? implode( ',', $agent_finder_effective ) : $agent_finder_all_line;
+
+/*
+ * The Coverage menu (the block's "Let visitors choose coverage" setting): the
+ * same filter, shown and changeable beside Distance. All coverage, the page's
+ * own pair of lines when it has more than one (Home and auto), each line,
+ * and any other combination in effect (a search for "home and auto").
+ */
+$agent_finder_show_cov = ! empty( $attributes['showCoverage'] );
+$agent_finder_cov      = array( $agent_finder_all_line => __( 'All coverage', 'agent-directory' ) );
+if ( count( $agent_finder_page_lines ) > 1 ) {
+	$agent_finder_cov[ implode( ',', $agent_finder_page_lines ) ] = ucfirst( Finder::lines_label( $agent_finder_page_lines ) );
+}
+if ( count( $agent_finder_effective ) > 1 ) {
+	$agent_finder_cov[ $agent_finder_form_line ] = ucfirst( Finder::lines_label( $agent_finder_effective ) );
+}
+$agent_finder_cov      += AgentMeta::LINES;
+$agent_finder_cov_label = $agent_finder_cov[ $agent_finder_form_line ] ?? '';
 /*
  * Searches stay on the page the finder is on, at the address that page
  * needs: ?page_id= for a draft or pending page, the review link for a review
@@ -227,7 +249,9 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 					<?php endif; ?>
 					data-wp-on--input="actions.type"
 				/>
-				<input type="hidden" name="line" value="<?php echo esc_attr( $agent_finder_form_line ); ?>" />
+				<?php if ( ! $agent_finder_show_cov ) : ?>
+					<input type="hidden" name="line" value="<?php echo esc_attr( $agent_finder_form_line ); ?>" />
+				<?php endif; ?>
 			</div>
 			<?php if ( $agent_finder_show_rd ) : ?>
 				<div class="agent-finder__field agent-finder__field--radius">
@@ -240,6 +264,16 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 								echo esc_html( sprintf( __( 'Within %d miles', 'agent-directory' ), $agent_finder_option ) );
 								?>
 							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+			<?php endif; ?>
+			<?php if ( $agent_finder_show_cov ) : ?>
+				<div class="agent-finder__field agent-finder__field--coverage">
+					<label class="agent-finder__label" for="<?php echo esc_attr( $agent_finder_id ); ?>-line"><?php esc_html_e( 'Coverage', 'agent-directory' ); ?></label>
+					<select class="agent-finder__input" id="<?php echo esc_attr( $agent_finder_id ); ?>-line" name="line" data-wp-on--change="actions.changeLine">
+						<?php foreach ( $agent_finder_cov as $agent_finder_cov_value => $agent_finder_cov_text ) : ?>
+							<option value="<?php echo esc_attr( (string) $agent_finder_cov_value ); ?>" <?php selected( (string) $agent_finder_cov_value, $agent_finder_form_line ); ?>><?php echo esc_html( $agent_finder_cov_text ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -257,6 +291,7 @@ $agent_finder_wrapper = get_block_wrapper_attributes( array( 'class' => 'agent-f
 		data-status="<?php echo esc_attr( $agent_finder['status'] ); ?>"
 		data-mode="<?php echo esc_attr( $agent_finder['mode'] ); ?>"
 		data-line="<?php echo esc_attr( $agent_finder_form_line ); ?>"
+		data-line-label="<?php echo esc_attr( $agent_finder_cov_label ); ?>"
 		data-announce="<?php echo esc_attr( $agent_finder_announce ); ?>"
 	>
 		<?php if ( '' !== $agent_finder_filter ) : ?>

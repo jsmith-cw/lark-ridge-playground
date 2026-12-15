@@ -502,8 +502,11 @@ final class Scenarios {
 			if ( ! str_contains( $html, 'farm and ranch insurance within' ) ) {
 				$problems[] = '?line=farm-ranch on Find an agent did not filter the results';
 			}
-			if ( ! preg_match( '/name="line" value="farm-ranch"/', $html ) ) {
+			if ( 'farm-ranch' !== self::form_line( $html ) ) {
 				$problems[] = 'the ?line= filter is not carried into the next search';
+			}
+			if ( ! str_contains( $html, 'name="line" data-wp-on--change' ) ) {
+				$problems[] = 'the finder does not show the Coverage menu by default';
 			}
 			if ( ! preg_match( '/agent-finder__filter">.*?href="([^"]+)"/s', $html, $link ) || str_contains( html_entity_decode( $link[1] ), 'line=' ) ) {
 				$problems[] = 'Show all agents on a ?line= link does not drop the filter';
@@ -511,8 +514,13 @@ final class Scenarios {
 			// A search that is a line of business becomes the filter, so the
 			// next town or name typed stays within that line.
 			$html = self::render( array(), array( 'q' => 'farm and ranch' ), $finder_page );
-			if ( ! preg_match( '/name="line" value="farm-ranch"/', $html ) || ! str_contains( $html, 'data-line="farm-ranch"' ) ) {
+			if ( 'farm-ranch' !== self::form_line( $html ) || ! str_contains( $html, 'data-line="farm-ranch"' ) ) {
 				$problems[] = 'a search for a line of business ("farm and ranch") is not carried into the next search as the filter';
+			}
+			// With the Coverage menu turned off, the filter still rides along, hidden.
+			$html = self::render( array( 'showCoverage' => false ), array( 'q' => 'farm and ranch' ), $finder_page );
+			if ( ! preg_match( '/<input type="hidden" name="line" value="farm-ranch"/', $html ) || str_contains( $html, 'agent-finder__field--coverage' ) ) {
+				$problems[] = 'with the Coverage menu off, the line filter is not kept in a hidden field';
 			}
 			$html = self::render( array(), array( 'q' => 'dale kvamme' ), $finder_page );
 			if ( ! str_contains( $html, 'We couldn’t find a current listing for Dale Kvamme.' ) || ! preg_match( '/class="agent-card__note">Writes the same lines as Dale Kvamme</', $html ) ) {
@@ -690,6 +698,18 @@ final class Scenarios {
 	 * @param \WP_Post $page   The page the block is on.
 	 * @param string   $review A review link's key, as if the page were opened with it.
 	 */
+	/**
+	 * The line of business a rendered finder's form sends with the next
+	 * search: the Coverage menu's selected option, or the hidden field when
+	 * the menu is off.
+	 */
+	private static function form_line( string $html ): ?string {
+		if ( preg_match( '/<select[^>]*name="line".*?<\/select>/s', $html, $menu ) ) {
+			return preg_match( '/<option value="([^"]*)"\s+selected/', $menu[0], $chosen ) ? html_entity_decode( $chosen[1] ) : null;
+		}
+		return preg_match( '/<input type="hidden" name="line" value="([^"]*)"/', $html, $hidden ) ? html_entity_decode( $hidden[1] ) : null;
+	}
+
 	private static function render( array $attrs, array $get, \WP_Post $page, string $review = '' ): string {
 		global $wp_query, $post;
 		$saved = array( $wp_query, $post, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Saved and restored, not read.

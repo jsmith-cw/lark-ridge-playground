@@ -31,6 +31,10 @@
 			"type": "boolean",
 			"default": true
 		},
+		"showCoverage": {
+			"type": "boolean",
+			"default": true
+		},
 		"searchAsYouType": {
 			"type": "boolean",
 			"default": true

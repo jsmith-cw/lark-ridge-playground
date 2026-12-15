@@ -74,6 +74,18 @@ const { state } = store( 'agent-directory/finder', {
 			search( urlFromForm( form ), { replace: false } );
 		},
 
+		changeLine( event ) {
+			const form = event.target.form;
+			// With nothing typed, keep the choice for the next search, unless
+			// this finder lists its agents before a search: then list again.
+			const mode = document.querySelector( REGION )?.dataset.mode;
+			if ( ! field( form, 'q' )?.value.trim() && mode !== 'list' ) {
+				return;
+			}
+			window.clearTimeout( typingTimer );
+			search( urlFromForm( form ), { replace: false } );
+		},
+
 		// Links inside the results, such as "Agents near Bismarck" for a misspelled town.
 		follow( event ) {
 			if (
@@ -113,18 +125,25 @@ function finderForm() {
 }
 
 /**
- * Sets the form's line of business from the results on screen (data-line,
- * from render.php). A search that is itself a line of business ("farm and
- * ranch") becomes the filter there, so the next town or name typed stays
- * within that line. The form is outside the region the router swaps, so it
- * has to be told.
+ * Sets the form's line of business (the Coverage menu, or a hidden field
+ * when the menu is off) from the results on screen (data-line, from
+ * render.php). A search that is itself a line of business ("farm and ranch")
+ * becomes the filter there, so the menu shows it and the next town or name
+ * typed stays within that line. The form is outside the region the router
+ * swaps, so it has to be told.
  */
 function syncLine() {
 	const line = field( finderForm(), 'line' );
-	const value = document.querySelector( REGION )?.dataset.line;
-	if ( line && undefined !== value ) {
-		line.value = value;
+	const region = document.querySelector( REGION );
+	const value = region?.dataset.line;
+	if ( ! line || undefined === value ) {
+		return;
 	}
+	// A combination the menu doesn't list yet, such as a search for "home and auto".
+	if ( line.options && ! [ ...line.options ].some( ( o ) => o.value === value ) ) {
+		line.add( new Option( region.dataset.lineLabel || value, value ), 1 );
+	}
+	line.value = value;
 }
 
 function urlFromForm( form ) {

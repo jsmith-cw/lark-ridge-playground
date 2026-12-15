@@ -93,6 +93,10 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'showCoverage' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
 			'searchAsYouType' => array(
 				'type' => 'boolean',
 				'default' => true

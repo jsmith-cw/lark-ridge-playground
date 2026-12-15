@@ -64,6 +64,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		buttonText,
 		defaultRadius,
 		showRadius,
+		showCoverage,
 		searchAsYouType,
 		lines,
 		listBeforeSearch,
@@ -213,6 +214,21 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
+							'Let visitors choose coverage',
+							'agent-directory'
+						) }
+						help={ __(
+							'Shows a Coverage menu next to the search box, starting on the lines checked above, or All coverage. Visitors can change it, and searching for a line of business, such as “farm and ranch”, sets it too.',
+							'agent-directory'
+						) }
+						checked={ showCoverage }
+						onChange={ ( value ) =>
+							setAttributes( { showCoverage: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
 							'List agents before a search',
 							'agent-directory'
 						) }
@@ -290,6 +306,20 @@ export default function Edit( { attributes, setAttributes } ) {
 										__( 'Within %d miles', 'agent-directory' ),
 										defaultRadius
 									) }
+								</span>
+							</div>
+						) }
+						{ showCoverage && (
+							<div className="agent-finder__field agent-finder__field--coverage">
+								<span className="agent-finder__label">
+									{ __( 'Coverage', 'agent-directory' ) }
+								</span>
+								<span className="agent-finder__input agent-finder__input--preview">
+									{ lines.length
+										? linesLabel( lines ).replace( /^./, ( c ) =>
+												c.toUpperCase()
+										  )
+										: __( 'All coverage', 'agent-directory' ) }
 								</span>
 							</div>
 						) }
