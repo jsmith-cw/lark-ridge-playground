@@ -37,6 +37,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			SyncPage::register();
+			Admin\AgentList::register();
 		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

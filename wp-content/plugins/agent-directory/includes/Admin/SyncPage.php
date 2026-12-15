@@ -290,23 +290,28 @@ final class SyncPage {
 					<?php if ( is_array( $last ) ) : ?>
 						<?php
 						$timestamp = strtotime( $last['time'] . ' UTC' );
-						self::definition_list(
-							array(
-								__( 'When', 'agent-directory' )            => sprintf(
-									/* translators: 1: time ago, 2: date and time. */
-									__( '%1$s ago (%2$s)', 'agent-directory' ),
-									human_time_diff( $timestamp ),
-									wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp )
-								),
-								__( 'Agents received', 'agent-directory' ) => (string) $last['total'],
-								// A CLI sync with --publish publishes new agents instead of drafting them.
-								( empty( $last['publish'] ) ? __( 'Added as drafts', 'agent-directory' ) : __( 'Added and published', 'agent-directory' ) ) => (string) $last['counts']['created'],
-								__( 'Updated', 'agent-directory' )         => (string) ( $last['counts']['updated'] + $last['counts']['renamed'] ),
-								__( 'Up to date', 'agent-directory' )      => (string) $last['counts']['unchanged'],
-								__( 'In WordPress, not in the agent system', 'agent-directory' ) => (string) $last['counts']['missing'],
-								__( 'Marked departed (not in the agent system)', 'agent-directory' ) => (string) ( $last['counts']['removed'] ?? 0 ),
-							)
+						$rows      = array(
+							__( 'When', 'agent-directory' )            => sprintf(
+								/* translators: 1: time ago, 2: date and time. */
+								__( '%1$s ago (%2$s)', 'agent-directory' ),
+								human_time_diff( $timestamp ),
+								wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp )
+							),
+							__( 'Agents received', 'agent-directory' ) => (string) $last['total'],
+							// A CLI sync with --publish publishes new agents instead of drafting them.
+							( empty( $last['publish'] ) ? __( 'Added as drafts', 'agent-directory' ) : __( 'Added and published', 'agent-directory' ) ) => (string) $last['counts']['created'],
+							__( 'Updated', 'agent-directory' )         => (string) ( $last['counts']['updated'] + $last['counts']['renamed'] ),
+							__( 'Up to date', 'agent-directory' )      => (string) $last['counts']['unchanged'],
+							__( 'In WordPress, not in the agent system', 'agent-directory' ) => (string) $last['counts']['missing'],
+							__( 'Marked departed (not in the agent system)', 'agent-directory' ) => (string) ( $last['counts']['removed'] ?? 0 ),
 						);
+						// Syncs from before this count existed don't have it; leave the row out rather than show a wrong 0.
+						if ( isset( $last['departed'] ) ) {
+							$rows = array_slice( $rows, 0, 5, true )
+								+ array( __( 'Departed in the agent system', 'agent-directory' ) => (string) $last['departed'] )
+								+ array_slice( $rows, 5, null, true );
+						}
+						self::definition_list( $rows );
 						?>
 						<?php if ( '' !== Syncer::removal_note( $last ) ) : ?>
 							<p><?php echo esc_html( Syncer::removal_note( $last ) ); ?></p>

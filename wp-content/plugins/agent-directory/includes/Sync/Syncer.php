@@ -179,6 +179,9 @@ final class Syncer {
 			// Why agents missing from the source were not marked departed: '' (they were, or none were missing), 'empty' or 'too_many'.
 			'removal_stopped' => $stopped,
 			'total'           => count( $records ),
+			// Records the agent system itself sends as departed. Not in counts, which
+			// say what the sync did; removed counts the agents it marked departed.
+			'departed'        => count( array_filter( $records, static fn( $record ) => 'departed' === $record->status ) ),
 			'agents'          => $rows,
 		);
 
