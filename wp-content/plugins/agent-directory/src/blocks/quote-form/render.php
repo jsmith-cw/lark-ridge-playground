@@ -139,10 +139,13 @@ $agent_directory_steps = array(
 						<?php
 						echo wp_kses(
 							sprintf(
-								/* translators: 1: agent name, 2: town. */
-								__( 'Your request goes to <strong>%1$s</strong> in %2$s.', 'agent-directory' ),
+								$agent_directory_agent['town_count'] > 1
+									/* translators: 1: agent name, 2: their office towns, such as "Rugby, Towner and Bottineau". */
+									? __( 'Your request goes to <strong>%1$s</strong>, with offices in %2$s.', 'agent-directory' )
+									/* translators: 1: agent name, 2: town. */
+									: __( 'Your request goes to <strong>%1$s</strong> in %2$s.', 'agent-directory' ),
 								esc_html( $agent_directory_agent['name'] ),
-								esc_html( $agent_directory_agent['town'] )
+								esc_html( $agent_directory_agent['towns'] )
 							),
 							array( 'strong' => array() )
 						);

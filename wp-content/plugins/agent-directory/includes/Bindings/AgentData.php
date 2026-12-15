@@ -118,7 +118,7 @@ final class AgentData {
 	 *
 	 * @param string[] $towns Town names.
 	 */
-	private static function town_list( array $towns ): string {
+	public static function town_list( array $towns ): string {
 		$last = array_pop( $towns );
 		/* translators: 1: towns before the last, comma-separated, 2: the last town. */
 		return $towns ? sprintf( __( '%1$s and %2$s', 'agent-directory' ), implode( ', ', $towns ), $last ) : (string) $last;

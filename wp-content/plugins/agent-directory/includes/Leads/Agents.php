@@ -78,15 +78,24 @@ final class Agents {
 	/**
 	 * What a lead and the confirmation say about an agent.
 	 *
-	 * @return array{source_id: string, name: string, first_name: string, town: string, phone: string, phone_link: string, email: string, profile_url: string}
+	 * town is the primary office ("Rugby, ND"), the one routing measures and
+	 * names. towns names every office town ("Rugby, Towner and Bottineau"),
+	 * for the quote form and its confirmation: a visitor sent from a profile
+	 * hasn't given a ZIP yet, so no one office is "theirs".
+	 *
+	 * @return array{source_id: string, name: string, first_name: string, town: string, towns: string, town_count: int, phone: string, phone_link: string, email: string, profile_url: string}
 	 */
 	public static function summary( int $post_id ): array {
-		$values = AgentData::values( $post_id );
+		$values  = AgentData::values( $post_id );
+		$offices = array_values( (array) get_post_meta( $post_id, 'agent_offices', true ) );
+		$towns   = array_values( array_unique( array_filter( array_map( static fn( $office ) => (string) ( $office['city'] ?? '' ), $offices ) ) ) );
 		return array(
 			'source_id'   => $values['agent_source_id'],
 			'name'        => $values['agent_display_name'],
 			'first_name'  => '' !== $values['agent_preferred_name'] ? $values['agent_preferred_name'] : $values['agent_first_name'],
 			'town'        => $values['agent_primary_office_city'],
+			'towns'       => count( $towns ) > 1 ? AgentData::town_list( $towns ) : $values['agent_primary_office_city'],
+			'town_count'  => count( $towns ),
 			'phone'       => $values['agent_phone_display'],
 			'phone_link'  => $values['agent_phone_link'],
 			'email'       => $values['agent_email'],

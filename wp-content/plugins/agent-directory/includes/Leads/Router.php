@@ -167,14 +167,14 @@ final class Router {
 				/* translators: 1: agent name, 2: town. */
 				__( 'It\'s %1$s\'s turn. Their office is in %2$s.', 'agent-directory' ),
 				$agent['name'],
-				$agent['town']
+				$pick['town']
 			)
 			: sprintf(
 				/* translators: 1: agent name, 2: distance, 3: town. */
 				__( 'It\'s %1$s\'s turn. Their office is %2$s away, in %3$s.', 'agent-directory' ),
 				$agent['name'],
 				self::miles_label( $pick['distance'] ),
-				$agent['town']
+				$pick['town']
 			);
 
 		if ( $commit ) {
@@ -206,7 +206,7 @@ final class Router {
 			'method'  => 'round_robin',
 			'agent'   => $agent,
 			/* translators: 1: agent name, 2: town. */
-			'summary' => sprintf( __( 'Sent to %1$s in %2$s by round robin.', 'agent-directory' ), $agent['name'], $agent['town'] ),
+			'summary' => sprintf( __( 'Sent to %1$s in %2$s by round robin.', 'agent-directory' ), $agent['name'], $pick['town'] ),
 			'steps'   => $steps,
 			'pool'    => $rows,
 			'zip'     => $place,
@@ -215,6 +215,9 @@ final class Router {
 
 	/**
 	 * Every active agent with how many of the lines they write and their nearest office's distance.
+	 * town is the office that distance was measured to, so the explanation and
+	 * the table never pair one office's distance with another office's town;
+	 * with no ZIP to measure from, it is the primary office.
 	 *
 	 * @param string[]   $lines Chosen lines.
 	 * @param array|null $place Located ZIP.
@@ -226,20 +229,24 @@ final class Router {
 			$values   = \AgentDirectory\Bindings\AgentData::values( $post_id );
 			$offices  = (array) get_post_meta( $post_id, 'agent_offices', true );
 			$distance = null;
+			$town     = $values['agent_primary_office_city'];
 			if ( $place ) {
 				foreach ( $offices as $office ) {
 					if ( empty( $office['lat'] ) || empty( $office['lng'] ) ) {
 						continue;
 					}
-					$miles    = ZipLocator::miles( $place['lat'], $place['lng'], (float) $office['lat'], (float) $office['lng'] );
-					$distance = null === $distance ? $miles : min( $distance, $miles );
+					$miles = ZipLocator::miles( $place['lat'], $place['lng'], (float) $office['lat'], (float) $office['lng'] );
+					if ( null === $distance || $miles < $distance ) {
+						$distance = $miles;
+						$town     = implode( ', ', array_filter( array( $office['city'] ?? '', $office['state'] ?? '' ) ) );
+					}
 				}
 			}
 			$out[] = array(
 				'post_id'   => $post_id,
 				'source_id' => $values['agent_source_id'],
 				'name'      => $values['agent_display_name'],
-				'town'      => $values['agent_primary_office_city'],
+				'town'      => $town,
 				'covers'    => count( array_intersect( $lines, (array) get_post_meta( $post_id, 'agent_lines', true ) ) ),
 				'distance'  => $distance,
 			);

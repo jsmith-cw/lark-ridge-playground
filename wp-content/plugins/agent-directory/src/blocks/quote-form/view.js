@@ -160,7 +160,7 @@ function confirmation( context, response, body ) {
 		heading: context.messages.thanks.replace( '%s', body.first_name ),
 		hasAgent: !! agent,
 		agentName: agent?.name ?? '',
-		agentTown: agent?.town ?? '',
+		agentTown: agent?.towns ?? '',
 		agentPhone: agent?.phone ?? '',
 		agentPhoneTo: agent?.phone_link ?? '',
 		agentProfile: agent?.profile_url ?? '',
